@@ -4,7 +4,7 @@ Read `RECOVERY-STATE.md` first (rules, decisions, progress at the time of loss).
 
 ## 0. First five actions after any context reset
 1. `git -C /home/claude/foodsafe pull`; if the folder is missing, `git clone https://github.com/hemzvva/foodsafe /home/claude/foodsafe` (repo `hemzvva/foodsafe`, branch `main`, push access attached via the add-repo tool).
-2. Read `RECOVERY-STATE.md`, this file, and `FoodSafe-Build-Kit/PROGRESS.md` (the stage log, once it exists).
+2. Read `OWNER-RULES.md`, `RECOVERY-STATE.md` (section 8 is the newest state), this file, `DOUBT-LOG.md`, and `FoodSafe-Build-Kit/PROGRESS.md` (the stage log, once it exists). Stage 1 has its own recipe: `_rebuild/STAGE1-STITCH-PLAN.md`.
 3. Rebuild the task widget (TaskCreate) from section 5, marking finished stages complete.
 4. Run the kit's checks (section 6) before writing anything new, to see the true state.
 5. Continue at the first unfinished stage. Never trust a remembered state over the files.
@@ -13,6 +13,7 @@ Read `RECOVERY-STATE.md` first (rules, decisions, progress at the time of loss).
 - **Nothing exists until it is pushed.** The sandbox can be reset after inactivity. Commit and push after every finished file group (at least every stage, better every few files). Also copy each stage zip to `/mnt/user-data/outputs/` and send it with SendUserFile.
 - Work inside the repo: kit root = `/home/claude/foodsafe/FoodSafe-Build-Kit/`. The surviving design package stays at `/home/claude/foodsafe/FoodSafe-Project/` and is copied into the kit as `design-package/` at the end.
 - No sub-agents. Do the work directly.
+- Before any long pause, and whenever the owner asks, push everything: kit, notes, scratch tools and renders (`_rebuild/`). Raw chat transcripts are not pushed.
 - When the harness says the user has not heard from me, send one short SendUserMessage line, then continue.
 - Keep the task widget accurate (TaskUpdate as each stage finishes).
 - Be honest in every status line: say what is done, what is not, what is unverified.
@@ -45,7 +46,7 @@ OpenCode will only write code. It gets: the kit zip (decisions, specs, task card
 
 ## 4. Conventions (re-create exactly; the checker and oracle depend on them)
 **Tags in docs:** `[SHOWN: NN:element-id]` or `[SHOWN: «verbatim mockup string»]`; `[DERIVED: reason of at least 15 characters]`; `[NECESSARY: reason]`; `[DECISION D-xx]`; `[REMOVED D-xx]`. Guillemets only around verbatim mockup strings. Ingredient names and examples go in backticks. Never write the literal `[SHOWN: ...]` in running prose.
-**Id schemes:** decisions `D-X-nn` (cross-cutting) and `D-NN-k` (per screen); rules `R-NN-k`; business rules `B-01..B-27`; invariants `I-nn`; platform facts `V-nn` (each with source and read-date); open items `U-nn`; acceptance `A-NN-k`; tap budgets `TB-n`; navigation `N-nn`; journeys `J-n`; motion `M-nn`; delight `DM-n`; mockup inconsistencies `MI-nn`; edge states `E-nn`; surfaces `S-01..S-19` (no S-10, S-11); backlog `BL-nn`; content rules `RC-nn`; task cards `T-nn`.
+**Id schemes:** decisions `D-X-nn` (cross-cutting) and `D-NN-k` (per screen); rules `R-NN-k`; business rules `B-01..B-27`; invariants `I-nn`; platform facts `V-nn` (each with source and read-date); open items `U-nn`; acceptance `A-NN-k`; tap budgets `TB-n`; navigation `N-nn`; journeys `J-n`; motion `M-nn`; delight `DM-n`; mockup inconsistencies `MI-nn`; edge states `E-nn`; surfaces `S-01..S-19` (no S-10, S-11); backlog `BL-nn`; content rules `RC-nn`; typography rules `TY-nn`; task cards `T-nn`.
 **Checker** (`tools/factcheck_kit.py <file.md>`): errors on undefined decision/acceptance ids, guillemet strings absent from `replica-texts.json`, DERIVED without a 15-character reason, a literal `[SHOWN:` in prose; warnings on the vague words TBD, TODO, probably, maybe, presumably, "and so on", "should be fine", "roughly the same", etc.
 **Core API conventions C-1..C-13:** C-1 value types with explicit public init, Sendable and Equatable; C-2 no decimal literals with a point, no `Double` in amount rules (timer seconds are the one Double); C-3 one rounding helper, half up (`NSDecimalRound` with `.plain`); C-4 check the text shape before `parseDecimal` (never call `Decimal(string:)` elsewhere; use locale `en_US_POSIX`); C-5 text built from integers; C-6 time and ids are parameters (no `Date()`, `Calendar.current`, `TimeZone.current`, `Locale.current`, `ProcessInfo`, `UUID()` inside Core); C-7 total orders; names compared by scalar order of `lowercased()`; C-8 no traps; C-9 `/// B-nn` doc comment on each rule function; C-10 pure functions; C-11 one error type `ContentError`; C-12 internal by default; C-13 text builders in Core are literals by design.
 **Layering:** `FoodSafeCore <- Data <- Services <- Features <- App`. Core sources in `Types, Content, Rules, Support, Field`.

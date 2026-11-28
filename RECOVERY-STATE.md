@@ -45,11 +45,38 @@ Not started or unfinished: task cards T-04..T-26 (T-09, T-10, T-10b next); missi
 6. Prompts, checks, final zip, master prompt.
 Keep it lean: one precise doc per topic, no duplicated rules, every id defined once.
 
-## 8. Added after the rebuild began (read this too)
-Owner messages received during the rebuild, in force:
-- "recheck every prompt i sent u beside the continuation messages for any rules and other stuff i told u, mark them intelligently into a file in github" -> write `OWNER-RULES.md` (repo root). The earliest prompts no longer exist verbatim; the ledger is rebuilt from notes, summaries, memory and this repo, and says so.
-- The owner attached a zip, "test_for_foodsafe.zip", made on another iOS app-builder platform: "i liked the things it generated so much, learn from it, use it if u can or want". It is mostly ART (22 watercolor dish illustrations, 64 transparent cutouts, a paper texture) plus 7 text files of SwiftUI/Python code (sketch UI shapes, a drawn icon set, ingredient catalog, 22 recipes, swap groups, SwiftData models, an art-generation script). Unzipped copy: `reference-attachments/test-for-foodsafe/`. Review notes: `_rebuild/review/`.
-- The owner wants a variety of fonts, not one: Patrick Hand Regular, Caveat Brush Regular, Kalam Regular, Kalam Light, Kalam Bold. Fetched from Google's font repository (SIL OFL 1.1, embedding allowed) into `FoodSafe-Build-Kit/assets/fonts/` with licences; facts in `_rebuild/review/fonts/probe.json`. The mockup font (Purisa) is replaced.
-- "upload everything into github, with zip unzipped, and push everything u made": every zip that is received or built also lives unzipped in this repo. Push after every finished group.
-- "resume with doubt driven development for better quality content": write each doubt before the claim, give it a test (run it, read a primary source, compile it) or mark the claim `confirm`, and log it in `DOUBT-LOG.md` (repo root). Distilled results go to the kit's facts file.
-State: Stage 0 done and pushed. Stage 1 (rules oracle) has its segments in `_rebuild/segs/` (not yet stitched or run). Tasks #66 (rules ledger) and #67 (test-app and fonts review) are in progress. The kit has no zip yet.
+## 8. State after the rebuild began (read this too)
+
+**The owner's rules are in `OWNER-RULES.md` (repo root): the ledger, with strength, status and where each is enforced. Read it before acting.** The method rule is doubt-driven development: `DOUBT-LOG.md` (repo root) holds each doubt, its test and result.
+
+### Done and pushed
+- Stage 0 (intake, checker, read-first skeleton).
+- The owner's test zip ("test_for_foodsafe.zip", made on another iOS app-builder platform) unzipped in `reference-attachments/test-for-foodsafe/`; it is mostly art (22 watercolour dishes, 64 cutouts, a paper texture) plus 7 text files of SwiftUI and Python. Review notes: `_rebuild/review/`.
+- Art imported into the kit with stable ids: `FoodSafe-Build-Kit/assets/art/` (93 files, manifest, `ART-README.md` with provenance, rules of use and open items).
+- Five OFL fonts in `FoodSafe-Build-Kit/assets/fonts/` with licences and `fonts-manifest.json`; the mockup font is replaced.
+- The friend's design and build plan reviewed claim by claim: `_rebuild/review/FRIEND-PLAN-REVIEW.md` (its tokens came from our own `design.md`; counts, tiers, rounding and tilts were wrong; text-colour darkening, numerals rule, screen-awake, contextual notification ask, CI screenshots and a validator checklist were adopted).
+- `02-DESIGN/tokens.json` and `COLOUR.md` (green fill `#47705A` because the mockup's `#527B5E` gives 4.40:1 against its label), `02-DESIGN/TYPOGRAPHY.md` (21 roles over five faces; rules TY-01..TY-13).
+- `DOUBT-LOG.md`, `OWNER-RULES.md`, `_rebuild/STAGE1-STITCH-PLAN.md`, `_rebuild/evidence/` (renders and scratch tools behind the decisions).
+
+### Decisions made in this phase
+- Typography: Patrick Hand for reading and metadata, Kalam Bold for titles, item names and buttons, Kalam Regular for labels, Kalam Light (20 pt or larger only) for notes and tagline, Caveat Brush for wordmark, badges, big amounts and timer digits. Digits are never set in Kalam. Timers draw fixed-width digit cells. Kalam multi-line text uses `.lineHeight(.multiple(factor: 1.25))` (iOS 26.0+).
+- Colour: flat cream `#F6EAD7`; 41 allowed text/surface pairs, all at 4.5:1 or better; pairs live in component variants.
+- Art: the owner's generated set is production art v1 (terms of the other platform and AI-art copyright are `confirm`); cutouts only on cream surfaces; six line-art cutouts need regeneration; eight new recipes have no dish art yet; cooking scene and app icon not made.
+- Test-app ideas adopted: seeded-wobble `SketchRect` and `SketchCircle`, a press style (scale 0.97), `.sensoryFeedback(.selection)`, a code-drawn `Glyph` set (46 glyphs; weak: gear, reset, cutlery, offline), per-recipe-line swap lists with a cook-class check, 22 recipes as the base of the 30-recipe database (they need safe-doneness lines per step, a rice cooling rule, and `kale-white-bean` renamed `kale-chickpea`).
+- Platform facts checked against sources (see `DOUBT-LOG.md` D-028..D-034): iOS 26.1 minimum (reach figures there), AlarmKit with fixed-date alert-only alarms (reliability open), macOS 26 runner with Xcode 26.6 and the iOS 26.5 simulator, food-safe temperatures and the rice rule.
+
+### Next steps, in order
+1. Stage 1 (task S1): assemble and run the oracle by `_rebuild/STAGE1-STITCH-PLAN.md`; then `CORE-API.md`, `BUSINESS-RULES.md`, task cards T-09, T-10, T-10b.
+2. Kit documents that still must carry this phase's decisions: a reference copy of the test-app code with its review; `FACTS-VERIFIED.md`; the 13 mockup screens (candidate folder `FoodSafe-Build-Kit/02-DESIGN/reference/mockup/`, 1.6 MB); update `02-DESIGN/preview/type-system.html` (quantity role, titles, measured palette); add the `TY-nn` id family to the plan (section 4 of `PLAN-REBUILD.md`).
+3. `kit_check.py` must exempt by exact path the three OFL licence texts from the e-mail scan (they carry the font authors' addresses); `validate_content.py` must check: strings inside the font-safe character set, no digit in recipe titles and ingredient names, ingredients exist, tokens both ways, swap ids exist, art exists for every id, unit matches the dimension, swap cook-class.
+4. Stages 2 to 6 of `PLAN-REBUILD.md` section 5. The kit docs must reflect: multi-font typography, adopted test-app ideas, verified and rejected friend-plan items, a CI screenshot job, a demo-data launch argument (debug only), safe-doneness and rice rules, per-line swaps, favourites, screen-awake while cooking, an Undo bar, the contextual notification ask.
+5. Facts still to verify with sources: FoodKeeper shelf-life data (else `confirm`), App Store Connect upload and the Xcode SDK requirement, silent-switch behaviour of notifications, AI-art terms. Device tests that only a phone can close: AlarmKit reliability, `UIAppFonts` registration, Kalam line box, custom tab-label font.
+
+### Task list to rebuild after a reset (TaskCreate, by name)
+S1 Core rules and proof (in progress); S2 product docs; S3 plan and agent files; S4 engineering and design docs; S5 store pack and owner guide; S6 prompts, kit_check, final zip and reply. Finished: owner-rules ledger; friend-plan review; DOUBT-LOG, TYPOGRAPHY and ART-README. In progress: test zip and fonts review (remaining: the type preview fix and the kit copy of the test-app review).
+
+### Additions to the final reply (beyond `PLAN-REBUILD.md` section 9)
+- Ask for the owner's iPhone model and iOS version; they decide the minimum iOS (26.1 reaches 79% of all devices and 86% of devices from the last four years in Apple's published figures; iOS 18 is the owner-veto alternative, which would need a second timer path).
+- Veto items: native three tabs against the mockup's five-slot bar; the optional-ingredient rule and tier meaning; Add-button placement; type sizes about 1.2 to 1.3 times the mockup's.
+- Art: the line-art cutouts to regenerate, the eight dishes still missing, the cilantro and parsley and two-apple pairs for the owner's eyes, the AI-art terms to read.
+- The correction owed about the food-waste study.

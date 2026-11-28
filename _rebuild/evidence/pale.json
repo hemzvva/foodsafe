@@ -1,0 +1,702 @@
+[
+ {
+  "opaque_px": 60034,
+  "mean_rgb": "#DEA354",
+  "median_contrast": 1.8,
+  "share_below_1.3": 0.038,
+  "outline_share_ge_3": 0.111,
+  "p10_contrast": 1.39,
+  "p90_contrast": 3.22,
+  "file": "ingredients/ing-orange.png"
+ },
+ {
+  "opaque_px": 53260,
+  "mean_rgb": "#E9953D",
+  "median_contrast": 1.95,
+  "share_below_1.3": 0.019,
+  "outline_share_ge_3": 0.12,
+  "p10_contrast": 1.48,
+  "p90_contrast": 3.36,
+  "file": "ingredients/ing-cheddar.png"
+ },
+ {
+  "opaque_px": 35535,
+  "mean_rgb": "#DDB165",
+  "median_contrast": 1.59,
+  "share_below_1.3": 0.161,
+  "outline_share_ge_3": 0.121,
+  "p10_contrast": 1.26,
+  "p90_contrast": 3.61,
+  "file": "ingredients/ing-broth.png"
+ },
+ {
+  "opaque_px": 38261,
+  "mean_rgb": "#DFB859",
+  "median_contrast": 1.41,
+  "share_below_1.3": 0.313,
+  "outline_share_ge_3": 0.13,
+  "p10_contrast": 1.16,
+  "p90_contrast": 4.4,
+  "file": "ingredients/ing-banana.png"
+ },
+ {
+  "opaque_px": 35862,
+  "mean_rgb": "#D5BE4E",
+  "median_contrast": 1.42,
+  "share_below_1.3": 0.397,
+  "outline_share_ge_3": 0.143,
+  "p10_contrast": 1.07,
+  "p90_contrast": 4.05,
+  "file": "ingredients/ing-lemon.png"
+ },
+ {
+  "opaque_px": 53743,
+  "mean_rgb": "#CF9565",
+  "median_contrast": 2.04,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.178,
+  "p10_contrast": 1.54,
+  "p90_contrast": 5.02,
+  "file": "ingredients/ing-egg.png"
+ },
+ {
+  "opaque_px": 27316,
+  "mean_rgb": "#DA8F6C",
+  "median_contrast": 1.99,
+  "share_below_1.3": 0.002,
+  "outline_share_ge_3": 0.214,
+  "p10_contrast": 1.53,
+  "p90_contrast": 5.23,
+  "file": "ingredients/ing-salmon.png"
+ },
+ {
+  "opaque_px": 60684,
+  "mean_rgb": "#CCB65E",
+  "median_contrast": 1.28,
+  "share_below_1.3": 0.511,
+  "outline_share_ge_3": 0.24,
+  "p10_contrast": 1.05,
+  "p90_contrast": 7.98,
+  "file": "spots/spot-tips.png"
+ },
+ {
+  "opaque_px": 26313,
+  "mean_rgb": "#C79B6A",
+  "median_contrast": 1.88,
+  "share_below_1.3": 0.017,
+  "outline_share_ge_3": 0.241,
+  "p10_contrast": 1.43,
+  "p90_contrast": 5.94,
+  "file": "ingredients/ing-ginger.png"
+ },
+ {
+  "opaque_px": 33824,
+  "mean_rgb": "#BC976A",
+  "median_contrast": 2.01,
+  "share_below_1.3": 0.018,
+  "outline_share_ge_3": 0.269,
+  "p10_contrast": 1.42,
+  "p90_contrast": 6.99,
+  "file": "spots/spot-empty-kitchen.png"
+ },
+ {
+  "opaque_px": 36605,
+  "mean_rgb": "#A2A561",
+  "median_contrast": 2.09,
+  "share_below_1.3": 0.039,
+  "outline_share_ge_3": 0.272,
+  "p10_contrast": 1.4,
+  "p90_contrast": 5.34,
+  "file": "ingredients/ing-basil.png"
+ },
+ {
+  "opaque_px": 39948,
+  "mean_rgb": "#97A56C",
+  "median_contrast": 2.1,
+  "share_below_1.3": 0.053,
+  "outline_share_ge_3": 0.272,
+  "p10_contrast": 1.39,
+  "p90_contrast": 6.24,
+  "file": "ingredients/ing-broccoli.png"
+ },
+ {
+  "opaque_px": 25326,
+  "mean_rgb": "#B4936E",
+  "median_contrast": 2.05,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.274,
+  "p10_contrast": 1.54,
+  "p90_contrast": 8.65,
+  "file": "ingredients/ing-flour.png"
+ },
+ {
+  "opaque_px": 32975,
+  "mean_rgb": "#9AAA5E",
+  "median_contrast": 1.98,
+  "share_below_1.3": 0.065,
+  "outline_share_ge_3": 0.277,
+  "p10_contrast": 1.36,
+  "p90_contrast": 5.31,
+  "file": "ingredients/ing-cilantro.png"
+ },
+ {
+  "opaque_px": 26143,
+  "mean_rgb": "#C9963E",
+  "median_contrast": 2.06,
+  "share_below_1.3": 0.045,
+  "outline_share_ge_3": 0.278,
+  "p10_contrast": 1.38,
+  "p90_contrast": 6.75,
+  "file": "ingredients/ing-olive-oil.png"
+ },
+ {
+  "opaque_px": 33267,
+  "mean_rgb": "#B6A166",
+  "median_contrast": 1.91,
+  "share_below_1.3": 0.131,
+  "outline_share_ge_3": 0.283,
+  "p10_contrast": 1.26,
+  "p90_contrast": 7.02,
+  "file": "spots/spot-bell.png"
+ },
+ {
+  "opaque_px": 30232,
+  "mean_rgb": "#9FAA54",
+  "median_contrast": 1.96,
+  "share_below_1.3": 0.094,
+  "outline_share_ge_3": 0.284,
+  "p10_contrast": 1.31,
+  "p90_contrast": 5.47,
+  "file": "ingredients/ing-lime.png"
+ },
+ {
+  "opaque_px": 22024,
+  "mean_rgb": "#BC9851",
+  "median_contrast": 2.1,
+  "share_below_1.3": 0.053,
+  "outline_share_ge_3": 0.289,
+  "p10_contrast": 1.39,
+  "p90_contrast": 5.83,
+  "file": "ingredients/ing-carrot.png"
+ },
+ {
+  "opaque_px": 27452,
+  "mean_rgb": "#CA8C44",
+  "median_contrast": 2.2,
+  "share_below_1.3": 0.035,
+  "outline_share_ge_3": 0.306,
+  "p10_contrast": 1.45,
+  "p90_contrast": 6.7,
+  "file": "ingredients/ing-vinegar.png"
+ },
+ {
+  "opaque_px": 24219,
+  "mean_rgb": "#C68C45",
+  "median_contrast": 2.28,
+  "share_below_1.3": 0.01,
+  "outline_share_ge_3": 0.312,
+  "p10_contrast": 1.54,
+  "p90_contrast": 6.21,
+  "file": "ingredients/ing-honey.png"
+ },
+ {
+  "opaque_px": 31815,
+  "mean_rgb": "#C28E5C",
+  "median_contrast": 2.31,
+  "share_below_1.3": 0.026,
+  "outline_share_ge_3": 0.313,
+  "p10_contrast": 1.44,
+  "p90_contrast": 6.86,
+  "file": "categories/cat-others.png"
+ },
+ {
+  "opaque_px": 23727,
+  "mean_rgb": "#D08E6E",
+  "median_contrast": 1.79,
+  "share_below_1.3": 0.004,
+  "outline_share_ge_3": 0.314,
+  "p10_contrast": 1.46,
+  "p90_contrast": 7.73,
+  "file": "ingredients/ing-shrimp.png"
+ },
+ {
+  "opaque_px": 55027,
+  "mean_rgb": "#BE885B",
+  "median_contrast": 2.4,
+  "share_below_1.3": 0.011,
+  "outline_share_ge_3": 0.316,
+  "p10_contrast": 1.55,
+  "p90_contrast": 8.69,
+  "file": "spots/spot-no-recipes.png"
+ },
+ {
+  "opaque_px": 41768,
+  "mean_rgb": "#9D9662",
+  "median_contrast": 2.23,
+  "share_below_1.3": 0.005,
+  "outline_share_ge_3": 0.322,
+  "p10_contrast": 1.55,
+  "p90_contrast": 7.69,
+  "file": "categories/cat-vegetables.png"
+ },
+ {
+  "opaque_px": 28346,
+  "mean_rgb": "#C68D4F",
+  "median_contrast": 2.31,
+  "share_below_1.3": 0.022,
+  "outline_share_ge_3": 0.33,
+  "p10_contrast": 1.46,
+  "p90_contrast": 6.73,
+  "file": "ingredients/ing-onion.png"
+ },
+ {
+  "opaque_px": 23564,
+  "mean_rgb": "#9D9F65",
+  "median_contrast": 2.2,
+  "share_below_1.3": 0.009,
+  "outline_share_ge_3": 0.334,
+  "p10_contrast": 1.45,
+  "p90_contrast": 6.12,
+  "file": "ingredients/ing-celery.png"
+ },
+ {
+  "opaque_px": 34222,
+  "mean_rgb": "#B48D65",
+  "median_contrast": 2.16,
+  "share_below_1.3": 0.009,
+  "outline_share_ge_3": 0.335,
+  "p10_contrast": 1.51,
+  "p90_contrast": 8.71,
+  "file": "ingredients/ing-chickpeas.png"
+ },
+ {
+  "opaque_px": 21738,
+  "mean_rgb": "#A4957B",
+  "median_contrast": 2.21,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.345,
+  "p10_contrast": 1.57,
+  "p90_contrast": 6.45,
+  "file": "ingredients/ing-jar.png"
+ },
+ {
+  "opaque_px": 47207,
+  "mean_rgb": "#BE8859",
+  "median_contrast": 2.52,
+  "share_below_1.3": 0.004,
+  "outline_share_ge_3": 0.362,
+  "p10_contrast": 1.6,
+  "p90_contrast": 5.62,
+  "file": "ingredients/ing-potato.png"
+ },
+ {
+  "opaque_px": 23797,
+  "mean_rgb": "#9A9754",
+  "median_contrast": 2.47,
+  "share_below_1.3": 0.029,
+  "outline_share_ge_3": 0.371,
+  "p10_contrast": 1.44,
+  "p90_contrast": 7.62,
+  "file": "ingredients/ing-peas.png"
+ },
+ {
+  "opaque_px": 6486,
+  "mean_rgb": "#BC916C",
+  "median_contrast": 2.01,
+  "share_below_1.3": 0.04,
+  "outline_share_ge_3": 0.382,
+  "p10_contrast": 1.36,
+  "p90_contrast": 7.47,
+  "file": "ingredients/ing-chicken-breast.png"
+ },
+ {
+  "opaque_px": 3835,
+  "mean_rgb": "#B89D6B",
+  "median_contrast": 1.66,
+  "share_below_1.3": 0.119,
+  "outline_share_ge_3": 0.383,
+  "p10_contrast": 1.29,
+  "p90_contrast": 6.99,
+  "file": "ingredients/ing-butter.png"
+ },
+ {
+  "opaque_px": 21709,
+  "mean_rgb": "#B69058",
+  "median_contrast": 2.38,
+  "share_below_1.3": 0.029,
+  "outline_share_ge_3": 0.384,
+  "p10_contrast": 1.42,
+  "p90_contrast": 6.68,
+  "file": "ingredients/ing-pasta.png"
+ },
+ {
+  "opaque_px": 29823,
+  "mean_rgb": "#A08965",
+  "median_contrast": 2.51,
+  "share_below_1.3": 0.002,
+  "outline_share_ge_3": 0.393,
+  "p10_contrast": 1.71,
+  "p90_contrast": 8.69,
+  "file": "ingredients/ing-oats.png"
+ },
+ {
+  "opaque_px": 7046,
+  "mean_rgb": "#918E84",
+  "median_contrast": 2.08,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.418,
+  "p10_contrast": 1.8,
+  "p90_contrast": 6.98,
+  "file": "ingredients/ing-rice.png"
+ },
+ {
+  "opaque_px": 71208,
+  "mean_rgb": "#A48A51",
+  "median_contrast": 2.46,
+  "share_below_1.3": 0.03,
+  "outline_share_ge_3": 0.419,
+  "p10_contrast": 1.4,
+  "p90_contrast": 10.24,
+  "file": "spots/spot-welcome.png"
+ },
+ {
+  "opaque_px": 24775,
+  "mean_rgb": "#88965D",
+  "median_contrast": 2.56,
+  "share_below_1.3": 0.047,
+  "outline_share_ge_3": 0.427,
+  "p10_contrast": 1.42,
+  "p90_contrast": 7.94,
+  "file": "ingredients/ing-zucchini.png"
+ },
+ {
+  "opaque_px": 23566,
+  "mean_rgb": "#A18264",
+  "median_contrast": 2.51,
+  "share_below_1.3": 0.004,
+  "outline_share_ge_3": 0.429,
+  "p10_contrast": 1.54,
+  "p90_contrast": 11.88,
+  "file": "ingredients/ing-cream.png"
+ },
+ {
+  "opaque_px": 32025,
+  "mean_rgb": "#AA8360",
+  "median_contrast": 2.74,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.434,
+  "p10_contrast": 1.75,
+  "p90_contrast": 7.94,
+  "file": "ingredients/ing-mushroom.png"
+ },
+ {
+  "opaque_px": 25250,
+  "mean_rgb": "#9C8267",
+  "median_contrast": 2.76,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.44,
+  "p10_contrast": 1.76,
+  "p90_contrast": 9.48,
+  "file": "ingredients/ing-yogurt.png"
+ },
+ {
+  "opaque_px": 55346,
+  "mean_rgb": "#A5824E",
+  "median_contrast": 2.75,
+  "share_below_1.3": 0.005,
+  "outline_share_ge_3": 0.454,
+  "p10_contrast": 1.67,
+  "p90_contrast": 8.86,
+  "file": "spots/spot-done.png"
+ },
+ {
+  "opaque_px": 15507,
+  "mean_rgb": "#B68B53",
+  "median_contrast": 2.77,
+  "share_below_1.3": 0.039,
+  "outline_share_ge_3": 0.456,
+  "p10_contrast": 1.44,
+  "p90_contrast": 6.2,
+  "file": "categories/cat-grains.png"
+ },
+ {
+  "opaque_px": 47297,
+  "mean_rgb": "#859165",
+  "median_contrast": 2.8,
+  "share_below_1.3": 0.006,
+  "outline_share_ge_3": 0.46,
+  "p10_contrast": 1.62,
+  "p90_contrast": 7.2,
+  "file": "ingredients/ing-kale.png"
+ },
+ {
+  "opaque_px": 34441,
+  "mean_rgb": "#B07F45",
+  "median_contrast": 2.89,
+  "share_below_1.3": 0.007,
+  "outline_share_ge_3": 0.472,
+  "p10_contrast": 1.69,
+  "p90_contrast": 7.64,
+  "file": "ingredients/ing-cumin.png"
+ },
+ {
+  "opaque_px": 19120,
+  "mean_rgb": "#81924E",
+  "median_contrast": 2.93,
+  "share_below_1.3": 0.002,
+  "outline_share_ge_3": 0.481,
+  "p10_contrast": 1.72,
+  "p90_contrast": 6.21,
+  "file": "ingredients/ing-parsley.png"
+ },
+ {
+  "opaque_px": 33373,
+  "mean_rgb": "#AB7F57",
+  "median_contrast": 2.95,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.489,
+  "p10_contrast": 1.63,
+  "p90_contrast": 8.34,
+  "file": "ingredients/ing-salt.png"
+ },
+ {
+  "opaque_px": 10707,
+  "mean_rgb": "#A9845B",
+  "median_contrast": 3.07,
+  "share_below_1.3": 0.003,
+  "outline_share_ge_3": 0.507,
+  "p10_contrast": 1.49,
+  "p90_contrast": 7.75,
+  "file": "ingredients/ing-tortilla.png"
+ },
+ {
+  "opaque_px": 49288,
+  "mean_rgb": "#C86D52",
+  "median_contrast": 3.08,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.521,
+  "p10_contrast": 1.94,
+  "p90_contrast": 5.73,
+  "file": "ingredients/ing-apple.png"
+ },
+ {
+  "opaque_px": 52630,
+  "mean_rgb": "#C46F35",
+  "median_contrast": 3.18,
+  "share_below_1.3": 0.041,
+  "outline_share_ge_3": 0.527,
+  "p10_contrast": 1.5,
+  "p90_contrast": 7.51,
+  "file": "ingredients/ing-bell-pepper.png"
+ },
+ {
+  "opaque_px": 27986,
+  "mean_rgb": "#A67751",
+  "median_contrast": 3.17,
+  "share_below_1.3": 0.002,
+  "outline_share_ge_3": 0.531,
+  "p10_contrast": 1.7,
+  "p90_contrast": 9.68,
+  "file": "ingredients/ing-bread.png"
+ },
+ {
+  "opaque_px": 28584,
+  "mean_rgb": "#96704C",
+  "median_contrast": 3.53,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.569,
+  "p10_contrast": 1.8,
+  "p90_contrast": 12.42,
+  "file": "ingredients/ing-lentils.png"
+ },
+ {
+  "opaque_px": 12597,
+  "mean_rgb": "#997E61",
+  "median_contrast": 4.02,
+  "share_below_1.3": 0.007,
+  "outline_share_ge_3": 0.577,
+  "p10_contrast": 1.46,
+  "p90_contrast": 9.29,
+  "file": "ingredients/ing-sugar.png"
+ },
+ {
+  "opaque_px": 34626,
+  "mean_rgb": "#A46042",
+  "median_contrast": 4.45,
+  "share_below_1.3": 0.019,
+  "outline_share_ge_3": 0.612,
+  "p10_contrast": 1.72,
+  "p90_contrast": 12.02,
+  "file": "ingredients/ing-chili-flakes.png"
+ },
+ {
+  "opaque_px": 51156,
+  "mean_rgb": "#C4624C",
+  "median_contrast": 3.39,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.612,
+  "p10_contrast": 1.94,
+  "p90_contrast": 7.27,
+  "file": "categories/cat-fruits.png"
+ },
+ {
+  "opaque_px": 40213,
+  "mean_rgb": "#6F7E4C",
+  "median_contrast": 3.72,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.619,
+  "p10_contrast": 1.85,
+  "p90_contrast": 10.3,
+  "file": "ingredients/ing-spinach.png"
+ },
+ {
+  "opaque_px": 47415,
+  "mean_rgb": "#C26041",
+  "median_contrast": 3.49,
+  "share_below_1.3": 0.001,
+  "outline_share_ge_3": 0.629,
+  "p10_contrast": 2.04,
+  "p90_contrast": 6.74,
+  "file": "ingredients/ing-tomato.png"
+ },
+ {
+  "opaque_px": 10954,
+  "mean_rgb": "#8E7359",
+  "median_contrast": 3.96,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.637,
+  "p10_contrast": 1.93,
+  "p90_contrast": 9.42,
+  "file": "ingredients/ing-garlic.png"
+ },
+ {
+  "opaque_px": 15677,
+  "mean_rgb": "#AD6258",
+  "median_contrast": 3.92,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.645,
+  "p10_contrast": 1.94,
+  "p90_contrast": 9.27,
+  "file": "ingredients/ing-ground-beef.png"
+ },
+ {
+  "opaque_px": 46275,
+  "mean_rgb": "#747348",
+  "median_contrast": 4.92,
+  "share_below_1.3": 0.059,
+  "outline_share_ge_3": 0.656,
+  "p10_contrast": 1.46,
+  "p90_contrast": 13.84,
+  "file": "ingredients/ing-avocado.png"
+ },
+ {
+  "opaque_px": 16573,
+  "mean_rgb": "#936B4B",
+  "median_contrast": 4.36,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.656,
+  "p10_contrast": 1.78,
+  "p90_contrast": 10.81,
+  "file": "ingredients/ing-coconut-milk.png"
+ },
+ {
+  "opaque_px": 52339,
+  "mean_rgb": "#A4603E",
+  "median_contrast": 4.26,
+  "share_below_1.3": 0.003,
+  "outline_share_ge_3": 0.668,
+  "p10_contrast": 1.7,
+  "p90_contrast": 11.4,
+  "file": "ingredients/ing-curry-paste.png"
+ },
+ {
+  "opaque_px": 3986,
+  "mean_rgb": "#846F59",
+  "median_contrast": 4.64,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.689,
+  "p10_contrast": 1.88,
+  "p90_contrast": 9.85,
+  "file": "ingredients/ing-tofu.png"
+ },
+ {
+  "opaque_px": 55078,
+  "mean_rgb": "#846549",
+  "median_contrast": 4.49,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.696,
+  "p10_contrast": 2.02,
+  "p90_contrast": 13.73,
+  "file": "ingredients/ing-black-pepper.png"
+ },
+ {
+  "opaque_px": 31161,
+  "mean_rgb": "#615552",
+  "median_contrast": 7.04,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.773,
+  "p10_contrast": 2.07,
+  "p90_contrast": 16.73,
+  "file": "ingredients/ing-black-beans.png"
+ },
+ {
+  "opaque_px": 24303,
+  "mean_rgb": "#865331",
+  "median_contrast": 5.9,
+  "share_below_1.3": 0.048,
+  "outline_share_ge_3": 0.774,
+  "p10_contrast": 1.87,
+  "p90_contrast": 16.24,
+  "file": "ingredients/ing-soy-sauce.png"
+ },
+ {
+  "opaque_px": 2118,
+  "mean_rgb": "#856247",
+  "median_contrast": 5.4,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.842,
+  "p10_contrast": 2.19,
+  "p90_contrast": 8.94,
+  "file": "ingredients/ing-milk.png"
+ },
+ {
+  "opaque_px": 29478,
+  "mean_rgb": "#98493D",
+  "median_contrast": 5.58,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.877,
+  "p10_contrast": 2.85,
+  "p90_contrast": 11.09,
+  "file": "categories/cat-proteins.png"
+ },
+ {
+  "opaque_px": 3178,
+  "mean_rgb": "#80644C",
+  "median_contrast": 5.09,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.882,
+  "p10_contrast": 2.9,
+  "p90_contrast": 7.88,
+  "file": "categories/cat-dairy.png"
+ },
+ {
+  "opaque_px": 3209,
+  "mean_rgb": "#745943",
+  "median_contrast": 5.76,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.944,
+  "p10_contrast": 3.34,
+  "p90_contrast": 10.04,
+  "file": "ingredients/ing-mozzarella.png"
+ },
+ {
+  "opaque_px": 5195,
+  "mean_rgb": "#564437",
+  "median_contrast": 8.94,
+  "share_below_1.3": 0.0,
+  "outline_share_ge_3": 0.967,
+  "p10_contrast": 4.44,
+  "p90_contrast": 13.48,
+  "file": "ingredients/ing-feta.png"
+ }
+]
