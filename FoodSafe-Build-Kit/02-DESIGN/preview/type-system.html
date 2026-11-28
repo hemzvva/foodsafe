@@ -3,110 +3,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FoodSafe type system preview</title>
 <style>
-/* Preview only: 1 CSS px = 1 iPhone point. Fonts are the files in assets/fonts (relative path from this file). */
+/* Preview only. 1 CSS px = 1 iPhone point at the default text size. Roles, sizes and colours follow 02-DESIGN/TYPOGRAPHY.md,
+   COLOUR.md and tokens.json. Fonts and art are the kit's files, by relative path from this file. This page is a picture of the
+   intended look; the Swift code is built from the documents, not from this CSS. */
 @font-face { font-family: "Patrick Hand"; src: url("../../assets/fonts/PatrickHand-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Caveat Brush"; src: url("../../assets/fonts/CaveatBrush-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Kalam"; src: url("../../assets/fonts/Kalam-Light.ttf"); font-weight: 300; }
 @font-face { font-family: "Kalam"; src: url("../../assets/fonts/Kalam-Regular.ttf"); font-weight: 400; }
 @font-face { font-family: "Kalam"; src: url("../../assets/fonts/Kalam-Bold.ttf"); font-weight: 700; }
-:root { --paper:#F3ECDC; --card:#FBF7EE; --sunk:#EEE6D3; --ink:#2C3830; --soft:#5F5B4E; --green:#3D6B4C; --greenDeep:#2F5A3D;
-        --onGreen:#FBF7EE; --coralText:#9E3A25; --coralWash:#F7DBCE; --line:#3A4337; --greenWash:#DCE7D1; }
+:root {
+  --paper:#F6EAD7; --card:#FAF1DE; --sunk:#EDE4D3; --green:#47705A;
+  --greenWash:#DCE4C4; --coralWash:#F8D8CB; --amberWash:#FBE6C7; --blueWash:#DAE9EC;
+  --ink:#282E28; --soft:#6B604F; --greenDeep:#2E6A4F; --coralText:#9E4033; --amberText:#8A5A14; --blueText:#3A6680; --onGreen:#FBF4E5;
+  --lineStrong:#827460; --lineSoft:#BFB19A;
+}
 * { box-sizing: border-box; margin: 0; }
 body { background:#d9d0bb; font-family:"Patrick Hand"; color:var(--ink); padding:16px; display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start; }
 .phone { width:390px; height:844px; background:var(--paper); border-radius:44px; border:1px solid #bbb; overflow:hidden; position:relative; padding:56px 16px 0; }
-.status { position:absolute; top:14px; left:28px; font:700 16px "Kalam"; }
-/* roles */
-.brand   { font:400 40px/1.1 "Caveat Brush"; }
-.display { font:400 34px/1.1 "Caveat Brush"; }
-.title   { font:700 24px/1.25 "Kalam"; }
-.title3  { font:700 18px/1.3 "Kalam"; }
-.headline{ font:700 16px/1.3 "Kalam"; }
-.button  { font:700 18px/1.2 "Kalam"; }
-.body    { font:400 18px/1.3 "Patrick Hand"; }
-.bodyL   { font:400 22px/1.32 "Patrick Hand"; }
-.callout { font:400 16px/1.3 "Patrick Hand"; }
-.caption { font:400 14px/1.25 "Patrick Hand"; }
-.quantity{ font:400 16px/1.3 "Kalam"; }
-.note    { font:300 20px/1.3 "Kalam"; }
-.sticker { font:400 20px/1 "Caveat Brush"; }
-.cell { display:inline-block; text-align:center; }
-.card { background:var(--card); border:1.2px solid rgba(58,67,55,.55); border-radius:16px; padding:10px 12px; margin-bottom:10px; display:flex; gap:12px; align-items:center; }
+.status { position:absolute; top:14px; left:28px; font:600 16px/1 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+
+/* the 21 roles (TYPOGRAPHY.md section 3). Kalam text carries line-height 1.25 (rule TY-09); the other two faces keep their own. */
+.wordmarkHero    { font:400 64px "Caveat Brush"; color:var(--greenDeep); }
+.wordmark        { font:400 40px "Caveat Brush"; color:var(--greenDeep); }
+.screenTitle     { font:700 30px/1.25 "Kalam"; }
+.recipeTitle     { font:700 34px/1.25 "Kalam"; }
+.sectionTitle    { font:700 21px/1.25 "Kalam"; }
+.itemTitle       { font:700 18px/1.25 "Kalam"; }
+.button          { font:700 18px/1.25 "Kalam"; }
+.secondaryAction { font:700 16px/1.25 "Kalam"; color:var(--greenDeep); }
+.label           { font:400 16px/1.25 "Kalam"; }
+.body            { font:400 18px "Patrick Hand"; }
+.reading         { font:400 22px "Patrick Hand"; }
+.field           { font:400 18px "Patrick Hand"; }
+.metadata        { font:400 15px "Patrick Hand"; color:var(--soft); }
+.caption         { font:400 14px "Patrick Hand"; color:var(--soft); }
+.tabLabel        { font:400 12px "Patrick Hand"; color:var(--soft); }
+.note            { font:300 20px/1.25 "Kalam"; }
+.tagline         { font:300 22px/1.25 "Kalam"; color:var(--greenDeep); }
+.badge           { font:400 18px "Caveat Brush"; border-radius:13px; padding:1px 12px 2px; display:inline-block; }
+.amountDisplay   { font:400 28px "Caveat Brush"; }
+.timerDigits     { font:400 64px "Caveat Brush"; }
+.timerDigitsSmall{ font:400 28px "Caveat Brush"; }
+.ink { color:var(--ink); }
+.amt { color:var(--ink); }                     /* an amount inside a metadata line: same face and size, ink instead of inkSoft */
+.expiring { background:var(--coralWash); color:var(--coralText); }
+.ready { background:var(--greenWash); color:var(--greenDeep); }
+.cells .cell { display:inline-block; text-align:center; width:.48em; }      /* digit cell = 0.48 x size */
+.cells .colon { display:inline-block; text-align:center; width:.22em; }     /* colon cell = 0.22 x size */
+
+.title { transform:rotate(-0.6deg); margin:0 0 12px; text-align:center; }
+.search { height:40px; border-radius:14px; border:1.2px solid rgba(130,116,96,.6); background:var(--card); padding:8px 14px; color:var(--soft); margin-bottom:12px; }
+.chips { display:flex; gap:8px; margin-bottom:14px; }
+.chip { border-radius:20px; border:1.2px solid rgba(130,116,96,.5); background:var(--card); padding:5px 14px; }
+.chip.on { background:var(--green); color:var(--onGreen); border-color:var(--greenDeep); }
+.card { background:var(--card); border:1.2px solid rgba(130,116,96,.52); border-radius:16px; padding:10px 12px; margin-bottom:10px; display:flex; gap:12px; align-items:center; }
 .card img { width:56px; height:56px; }
 .grow { flex:1; min-width:0; }
 .row { display:flex; justify-content:space-between; align-items:baseline; }
-.badge { background:var(--coralWash); color:var(--coralText); border-radius:14px; padding:3px 12px 4px; }
-.chip { display:inline-block; border-radius:21px; padding:7px 16px; border:1.2px solid rgba(58,67,55,.45); background:var(--card); margin-right:6px; }
-.chip.on { background:var(--green); color:var(--onGreen); border-color:var(--greenDeep); }
 .btn { background:var(--green); color:var(--onGreen); border:1.3px solid var(--greenDeep); border-radius:14px; height:50px; display:flex; align-items:center; justify-content:center; margin-top:12px; }
-.btn.alt { background:var(--card); color:var(--ink); border-color:rgba(58,67,55,.5); }
-.ing { display:flex; justify-content:space-between; align-items:baseline; padding:7px 0; border-bottom:1px dashed rgba(58,67,55,.25); }
-.ing .l { display:flex; gap:10px; align-items:center; } .ing img { width:28px; height:28px; }
+.btn.alt { background:var(--card); color:var(--ink); border-color:rgba(130,116,96,.6); }
+.ing { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px dashed rgba(130,116,96,.35); }
+.ing .l { display:flex; gap:10px; align-items:center; } .ing img { width:30px; height:30px; }
 .tip { background:var(--sunk); border-radius:16px; padding:12px 14px; margin-top:12px; }
-.hero { width:100%; height:200px; object-fit:cover; border-radius:16px; }
-.timer { text-align:center; margin:18px 0 6px; font:400 64px/1.1 "Caveat Brush"; }
-.timer .cell { width:.48em; } .timer .colon { display:inline-block; width:.22em; text-align:center; }
-.bar { height:12px; border-radius:6px; background:var(--sunk); border:1px solid rgba(58,67,55,.4); overflow:hidden; } .bar i { display:block; height:100%; width:38%; background:var(--green); }
-.spec { width:390px; padding:12px; background:var(--card); border-radius:12px; font-size:13px; }
-.spec table { border-collapse:collapse; width:100%; } .spec td { padding:4px 6px; border-bottom:1px solid #ddd; vertical-align:baseline; }
+.hero { width:100%; height:190px; object-fit:cover; border-radius:16px; }
+.bar { height:12px; border-radius:6px; background:var(--sunk); border:1px solid rgba(130,116,96,.5); overflow:hidden; } .bar i { display:block; height:100%; width:38%; background:var(--green); }
+.tabs { position:absolute; left:0; right:0; bottom:0; height:74px; background:var(--card); border-top:1px solid rgba(130,116,96,.4); display:flex; justify-content:space-around; padding-top:10px; }
+.spec { width:420px; padding:14px; background:var(--card); border-radius:12px; }
+.spec h2 { font:700 18px/1.25 "Kalam"; margin-bottom:6px; }
+.spec table { border-collapse:collapse; width:100%; } .spec td { padding:5px 6px; border-bottom:1px solid #ddd; vertical-align:baseline; font:400 13px/1.3 -apple-system, "Helvetica Neue", Arial, sans-serif; color:#444; }
+.spec td:first-child { white-space:nowrap; color:var(--ink); }
+.swatch { display:inline-block; width:44px; height:28px; border-radius:6px; border:1px solid #bbb; vertical-align:middle; margin-right:4px; }
 </style></head><body>
 
+<!-- Inventory: screenTitle, field, label, itemTitle, metadata, badge, note, tabLabel -->
 <div class="phone"><div class="status">9:41</div>
-  <div class="display">Inventory</div>
-  <div style="margin:10px 0 12px"><span class="chip on headline">All</span><span class="chip headline">Fridge</span><span class="chip headline">Pantry</span><span class="chip headline">Freezer</span></div>
+  <div class="title screenTitle">Inventory</div>
+  <div class="search field">Search…</div>
+  <div class="chips"><span class="chip on label">All</span><span class="chip label">Fridge</span><span class="chip label">Pantry</span><span class="chip label">Freezer</span></div>
   <div class="card"><img src="../../assets/art/ingredients/ing-tomato.png" alt="">
-    <div class="grow"><div class="row"><span class="title3">Tomatoes</span><span class="badge sticker">Soon</span></div>
-      <div class="callout">500 g · Fridge</div><div class="callout" style="color:var(--coralText)">Expires in 2 days</div></div></div>
+    <div class="grow"><div class="row"><span class="itemTitle">Tomatoes</span><span class="badge expiring">Soon</span></div>
+      <div class="metadata"><span class="amt">500 g</span> · Fridge</div><div class="metadata" style="color:var(--coralText)">Expires in 2 days</div></div></div>
   <div class="card"><img src="../../assets/art/ingredients/ing-egg.png" alt="">
-    <div class="grow"><div class="row"><span class="title3">Eggs</span><span class="quantity">6 pcs</span></div>
-      <div class="callout">Fridge</div><div class="callout">Expires in 5 days</div></div></div>
+    <div class="grow"><div class="row"><span class="itemTitle">Eggs</span></div>
+      <div class="metadata"><span class="amt">6 pcs</span> · Fridge</div><div class="metadata">Expires in 5 days</div></div></div>
   <div class="card"><img src="../../assets/art/ingredients/ing-spinach.png" alt="">
-    <div class="grow"><div class="row"><span class="title3">Spinach</span><span class="badge sticker">Soon</span></div>
-      <div class="callout">200 g · Fridge</div><div class="callout" style="color:var(--coralText)">Expires tomorrow</div></div></div>
+    <div class="grow"><div class="row"><span class="itemTitle">Spinach</span><span class="badge expiring">Soon</span></div>
+      <div class="metadata"><span class="amt">200 g</span> · Fridge</div><div class="metadata" style="color:var(--coralText)">Expires tomorrow</div></div></div>
   <div class="card"><img src="../../assets/art/ingredients/ing-olive-oil.png" alt="">
-    <div class="grow"><div class="row"><span class="title3">Olive oil</span><span class="quantity">1 L</span></div>
-      <div class="callout">Pantry</div><div class="callout">Expires in 1 year</div></div></div>
+    <div class="grow"><div class="row"><span class="itemTitle">Olive oil</span></div>
+      <div class="metadata"><span class="amt">1 L</span> · Pantry</div><div class="metadata">Expires in 1 year</div></div></div>
   <div class="note" style="margin-top:14px">Use the soonest first: tomatoes and spinach.</div>
+  <div class="tabs"><span class="tabLabel">Home</span><span class="tabLabel" style="color:var(--greenDeep)">Inventory</span><span class="tabLabel">Recipes</span></div>
 </div>
 
+<!-- Recipe detail: recipeTitle, badge (ready), metadata, sectionTitle, body, note, button -->
 <div class="phone"><div class="status">9:41</div>
   <img class="hero" src="../../assets/art/dishes/dish-tomato-pasta.jpg" alt="" style="margin-top:-8px">
-  <div class="title" style="font-size:28px;margin-top:10px">Tomato Pasta</div>
-  <div style="margin:6px 0 8px"><span class="chip headline" style="padding:3px 12px;background:var(--greenWash);border-color:var(--green)">Ready now</span> <span class="callout">15 min · 3 servings</span></div>
-  <div class="title3" style="margin:8px 0 2px">Ingredients</div>
-  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-pasta.png" alt=""><span class="body">Pasta</span></span><span class="quantity">300 g</span></div>
-  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-tomato.png" alt=""><span class="body">Tomatoes</span></span><span class="quantity">400 g</span></div>
-  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-olive-oil.png" alt=""><span class="body">Olive oil</span></span><span class="quantity">30 ml</span></div>
-  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-garlic.png" alt=""><span class="body">Garlic</span></span><span class="quantity">2 cloves</span></div>
-  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-basil.png" alt=""><span class="body">Basil <span class="caption">(optional)</span></span></span><span class="quantity">10 g</span></div>
-  <div class="tip"><div class="headline">Tip</div><div class="note">Riper tomatoes make the sweetest sauce, so use the ones that need using.</div></div>
+  <div class="recipeTitle" style="margin-top:10px">Tomato Pasta</div>
+  <div style="margin:6px 0 8px;display:flex;gap:10px;align-items:center"><span class="badge ready">Ready now</span><span class="metadata">15 min · 3 servings</span></div>
+  <div class="sectionTitle" style="margin:8px 0 2px">Ingredients</div>
+  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-pasta.png" alt=""><span class="body">Pasta</span></span><span class="body">300 g</span></div>
+  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-tomato.png" alt=""><span class="body">Tomatoes</span></span><span class="body">400 g</span></div>
+  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-olive-oil.png" alt=""><span class="body">Olive oil</span></span><span class="body">30 ml</span></div>
+  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-garlic.png" alt=""><span class="body">Garlic</span></span><span class="body">2 cloves</span></div>
+  <div class="ing"><span class="l"><img src="../../assets/art/ingredients/ing-basil.png" alt=""><span class="body">Basil <span class="caption">(optional)</span></span></span><span class="body">10 g</span></div>
+  <div class="tip"><div class="itemTitle">Tip</div><div class="note">Riper tomatoes make the sweetest sauce, so use the ones that need using.</div></div>
   <div class="btn button">Start cooking</div>
 </div>
 
+<!-- Cooking step: metadata (digits stay out of Kalam), sectionTitle, reading, timerDigits in fixed cells, button, secondaryAction, note -->
 <div class="phone"><div class="status">9:41</div>
-  <div class="callout" style="color:var(--soft)">Tomato Pasta · Step 2 of 5</div>
-  <div class="display" style="font-size:30px;margin:4px 0 10px">Cook the pasta</div>
-  <div class="bodyL">Bring a large pot of salted water to a boil. Add the pasta and cook for 8 to 10 minutes, or as the package says.</div>
-  <div class="timer"><span class="cell">0</span><span class="cell">0</span><span class="colon">:</span><span class="cell">3</span><span class="cell">4</span></div>
+  <div class="metadata">Tomato Pasta · Step 2 of 5</div>
+  <div class="sectionTitle" style="margin:6px 0 10px">Cook the pasta</div>
+  <div class="reading">Bring a large pot of salted water to a boil. Add the pasta and cook for 8 to 10 minutes, or as the package says.</div>
+  <div class="timerDigits cells" style="text-align:center;margin:18px 0 0"><span class="cell">0</span><span class="cell">3</span><span class="colon">:</span><span class="cell">4</span><span class="cell">1</span></div>
   <div class="caption" style="text-align:center;margin-bottom:8px">left</div>
   <div class="bar"><i></i></div>
-  <div class="callout" style="margin-top:14px;display:flex;gap:6px;align-items:baseline"><span class="quantity">300 g</span><span>pasta</span> <span style="color:var(--soft)">·</span> <span class="quantity">3</span><span>servings</span></div>
+  <div class="metadata" style="margin-top:14px"><span class="amt">300 g</span> pasta · <span class="amt">3</span> servings</div>
   <div class="btn button" style="margin-top:22px">Start timer</div>
   <div style="display:flex;gap:10px"><div class="btn alt button" style="flex:1">Back</div><div class="btn button" style="flex:1">Next step</div></div>
+  <div style="text-align:center;margin-top:14px" class="secondaryAction">Skip this step</div>
   <div class="note" style="margin-top:16px;text-align:center">Salt the water well. It should taste like the sea.</div>
 </div>
 
-<div class="spec"><b style="font:700 16px Kalam">Roles in this preview</b><table>
-<tr><td class="brand" style="font-size:26px">Brand</td><td>Caveat Brush 40 / wordmark, big empty states</td></tr>
-<tr><td class="display" style="font-size:26px">Display</td><td>Caveat Brush 34 / screen titles, timer digits</td></tr>
-<tr><td class="title">Title</td><td>Kalam Bold 24 / recipe and sheet titles</td></tr>
-<tr><td class="title3">Title 3</td><td>Kalam Bold 18 / row and card titles</td></tr>
-<tr><td class="headline">Headline</td><td>Kalam Bold 16 / chips, segments, section labels</td></tr>
-<tr><td class="body">Body</td><td>Patrick Hand 18 / reading text, ingredient names</td></tr>
-<tr><td class="bodyL">Step text</td><td>Patrick Hand 22 / cooking steps</td></tr>
-<tr><td class="callout">Callout</td><td>Patrick Hand 16 / second lines</td></tr>
-<tr><td class="caption">Caption</td><td>Patrick Hand 14 / smallest text</td></tr>
-<tr><td class="quantity">250 g</td><td>Kalam Regular 16 / amounts</td></tr>
-<tr><td class="note">Note</td><td>Kalam Light 20 / tips (20 pt or larger only)</td></tr>
-<tr><td class="sticker">Soon</td><td>Caveat Brush 20 / badges</td></tr>
-</table></div>
+<!-- Welcome: wordmarkHero, tagline, reading, button -->
+<div class="phone"><div class="status">9:41</div>
+  <div style="text-align:center;margin-top:30px"><img src="../../assets/art/spots/spot-welcome.png" alt="" style="width:240px;height:240px"></div>
+  <div class="wordmarkHero" style="text-align:center;line-height:1.1">FoodSafe</div>
+  <div class="tagline" style="text-align:center;margin-top:4px">Cook what you have</div>
+  <div class="reading" style="text-align:center;margin-top:18px">Know what is in your kitchen, use it before it goes off, and find something good to cook.</div>
+  <div class="btn button" style="margin-top:26px">Get started</div>
+</div>
+
+<div class="spec">
+  <h2>The 21 roles (points at the default text size)</h2>
+  <table>
+  <tr><td><span class="wordmarkHero" style="font-size:30px">wordmarkHero</span></td><td>Caveat Brush 64, .largeTitle</td></tr>
+  <tr><td><span class="wordmark">wordmark</span></td><td>Caveat Brush 40, .largeTitle</td></tr>
+  <tr><td><span class="screenTitle">screenTitle</span></td><td>Kalam Bold 30, .title</td></tr>
+  <tr><td><span class="recipeTitle">recipeTitle</span></td><td>Kalam Bold 34, .largeTitle</td></tr>
+  <tr><td><span class="sectionTitle">sectionTitle</span></td><td>Kalam Bold 21, .title3</td></tr>
+  <tr><td><span class="itemTitle">itemTitle</span></td><td>Kalam Bold 18, .headline</td></tr>
+  <tr><td><span class="button" style="color:var(--ink)">button</span></td><td>Kalam Bold 18, .headline</td></tr>
+  <tr><td><span class="secondaryAction">secondaryAction</span></td><td>Kalam Bold 16, .callout</td></tr>
+  <tr><td><span class="label">label</span></td><td>Kalam Regular 16, .callout</td></tr>
+  <tr><td><span class="body">body</span></td><td>Patrick Hand 18, .body</td></tr>
+  <tr><td><span class="reading">reading</span></td><td>Patrick Hand 22, .title3</td></tr>
+  <tr><td><span class="field">field</span></td><td>Patrick Hand 18, .body</td></tr>
+  <tr><td><span class="metadata">metadata</span></td><td>Patrick Hand 15, .subheadline</td></tr>
+  <tr><td><span class="caption">caption</span></td><td>Patrick Hand 14, .footnote</td></tr>
+  <tr><td><span class="tabLabel">tabLabel</span></td><td>Patrick Hand 12, .caption (the one role under 14)</td></tr>
+  <tr><td><span class="note">note</span></td><td>Kalam Light 20, .title3 (never below 20)</td></tr>
+  <tr><td><span class="tagline">tagline</span></td><td>Kalam Light 22, .title3 (never below 20)</td></tr>
+  <tr><td><span class="badge expiring">badge</span></td><td>Caveat Brush 18, .callout</td></tr>
+  <tr><td><span class="amountDisplay">amountDisplay</span></td><td>Caveat Brush 28, .title</td></tr>
+  <tr><td><span class="timerDigits cells" style="font-size:30px"><span class="cell">0</span><span class="cell">3</span><span class="colon">:</span><span class="cell">4</span><span class="cell">1</span></span></td><td>timerDigits: Caveat Brush 64, .largeTitle, fixed cells</td></tr>
+  <tr><td><span class="timerDigitsSmall cells"><span class="cell">0</span><span class="cell">3</span><span class="colon">:</span><span class="cell">4</span><span class="cell">1</span></span></td><td>timerDigitsSmall: Caveat Brush 28, .title, fixed cells</td></tr>
+  </table>
+  <h2 style="margin-top:14px">Why digits never use Kalam (rule TY-04)</h2>
+  <table>
+  <tr><td style="font:400 24px 'Kalam'">1 I l | 0 O 5 S</td><td>Kalam Regular: the 1, I, l and bar look alike</td></tr>
+  <tr><td style="font:400 24px 'Patrick Hand'">1 I l | 0 O 5 S</td><td>Patrick Hand</td></tr>
+  <tr><td style="font:400 24px 'Caveat Brush'">1 I l | 0 O 5 S</td><td>Caveat Brush</td></tr>
+  </table>
+  <h2 style="margin-top:14px">Palette (tokens.json)</h2>
+  <div style="font:400 12px -apple-system, Arial, sans-serif; line-height:2.2">
+    <span class="swatch" style="background:#F6EAD7"></span>paper
+    <span class="swatch" style="background:#FAF1DE"></span>card
+    <span class="swatch" style="background:#EDE4D3"></span>cardSunk
+    <span class="swatch" style="background:#47705A"></span>green<br>
+    <span class="swatch" style="background:#DCE4C4"></span>greenWash
+    <span class="swatch" style="background:#F8D8CB"></span>coralWash
+    <span class="swatch" style="background:#FBE6C7"></span>amberWash
+    <span class="swatch" style="background:#DAE9EC"></span>blueWash
+  </div>
+</div>
 </body></html>
