@@ -2,7 +2,7 @@
 Usage: python3 -I make_fonts_manifest.py <repo-root>
 Every number is read from the font files themselves; nothing is typed by hand except the source facts at the top.
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 
@@ -16,6 +16,10 @@ FILES = [
  ("PatrickHand-Regular.ttf", "licenses/PatrickHand-OFL.txt"), ("CaveatBrush-Regular.ttf", "licenses/CaveatBrush-OFL.txt"),
  ("Kalam-Light.ttf", "licenses/Kalam-OFL.txt"), ("Kalam-Regular.ttf", "licenses/Kalam-OFL.txt"), ("Kalam-Bold.ttf", "licenses/Kalam-OFL.txt"),
 ]
+def no_email(text):
+    """The fonts' copyright lines carry the authors' e-mail addresses; the kit keeps none outside the licence texts."""
+    return re.sub(r"\s*\([^)]*@[^)]*\)", "", text)
+
 def ranges(cps):
     cps = sorted(cps); out = []; s = p = None
     for c in cps:
@@ -36,7 +40,7 @@ for fn, lic in FILES:
     upm = f["head"].unitsPerEm
     fonts.append(dict(
         file=fn, postscript_name=g(6), family=g(1), style=g(2), full_name=g(4), weight_class=os2.usWeightClass,
-        bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), version=g(5).split(";")[0], copyright=g(0),
+        bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), version=g(5).split(";")[0], copyright=no_email(g(0)), copyright_email_omitted=(no_email(g(0)) != g(0)),
         license="SIL Open Font License 1.1", license_file=lic, embedding_fsType=os2.fsType, units_per_em=upm,
         line_height_em=round((hh.ascent - hh.descent + hh.lineGap) / upm, 3), ascent=hh.ascent, descent=hh.descent, line_gap=hh.lineGap,
         x_height_measured=round(sum(top(c) for c in "xzvw") / 4), cap_height_measured=round(sum(top(c) for c in "HEIT") / 4),

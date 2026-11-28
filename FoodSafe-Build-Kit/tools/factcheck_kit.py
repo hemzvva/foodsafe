@@ -39,7 +39,7 @@ from pathlib import Path
 ID_FAMILIES = [
     r"D-X-\d+", r"D-\d\d-\d+", r"R-\d\d-\d+", r"A-\d\d-\d+", r"B-\d\d", r"I-\d\d", r"V-\d+", r"U-\d+",
     r"TB-\d+", r"N-\d\d", r"J-\d+", r"M-\d\d", r"DM-\d+", r"MI-\d\d", r"E-\d\d", r"S-\d\d", r"BL-\d\d",
-    r"RC-\d\d", r"T-\d\d[a-z]?", r"C-\d+",
+    r"RC-\d\d", r"T-\d\d[a-z]?", r"C-\d+", r"TY-\d\d",
 ]
 ID_BODY = "(?:" + "|".join(ID_FAMILIES) + ")"
 ID_RE = re.compile(r"(?<![A-Za-z0-9-])" + ID_BODY + r"(?![A-Za-z0-9])")
@@ -285,6 +285,8 @@ SELF_DEFS = [
     "B-02, B-03 and I-01 — grouped definition",
 ]
 
+AT = "@"  # the test e-mail addresses are built from parts, so this file holds no real-looking address
+
 SELF_GOOD = [
     ("Uses D-X-01 and `B-01` in S-01 for T-09; acceptance A-01-1, rules R-05-2, B-02, B-03, I-01.", []),
     ("[SHOWN: «Good food.»] [SHOWN: 01:wordmark] [SHOWN: 05:based-on] [SHOWN: 01:tagline-1; 01:wordmark]", []),
@@ -295,7 +297,7 @@ SELF_GOOD = [
     ("[SHOWN: ...] and probably maybe TBD inside a plain fence", []),
     ("```", []),
     ("```text nocheck", []),
-    ("D-X-98 person@gmail.com", []),
+    ("D-X-98 person" + AT + "gmail.com", []),
     ("```", []),
     ("The word maybe is exempt here. <!-- fc:ignore -->", []),
     ("Provenance: read on 2026-01-01.", []),
@@ -315,7 +317,7 @@ SELF_BAD = [
     ("[DECISION foo]", ["TAG-MALFORMED"]),
     ("[REMOVED]", ["TAG-MALFORMED"]),
     ("[DERIVED no colon]", ["TAG-MALFORMED"]),
-    ("Write to person@gmail.com.", ["EMAIL"]),
+    ("Write to person" + AT + "gmail.com.", ["EMAIL"]),
     ("This is probably fine, TBD.", ["VAGUE", "VAGUE"]),
     ("Done on 2026-03-04.", ["DATE"]),
     ("Needed by tomorrow, no deadline.", ["PRESSURE", "PRESSURE"]),
