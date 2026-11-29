@@ -64,14 +64,15 @@ def q2(x: F) -> F:
 
 
 def dec(v: F) -> str:
-    """Exact decimal string of a fraction whose denominator divides a power of ten."""
+    """Exact decimal string of a non-negative fraction whose denominator divides 10**6 (at most six decimals). A negative number or a
+    longer decimal is a bug of the caller (no rule writes either), so the function refuses instead of writing something."""
+    if v < 0:
+        raise ValueError("a negative number is never written: %s" % v)
     n, d = v.numerator, v.denominator
     for k in range(0, 7):
         if (n * 10 ** k) % d == 0:
-            x = n * 10 ** k // d
-            s = str(abs(x)).rjust(k + 1, "0")
-            ip, fp = (s[:-k], s[-k:]) if k else (s, "")
-            return ("-" if x < 0 else "") + ip + ("." + fp if k else "")
+            s = str(n * 10 ** k // d).rjust(k + 1, "0")
+            return s[:-k] + "." + s[-k:] if k else s
     raise ValueError("not a short decimal: %s" % v)
 
 
@@ -276,14 +277,6 @@ class Match:
     def n_optional(self) -> int:
         return sum(1 for s, _ in self.status if s == "missingOptional")
 
-    @property
-    def n_swap(self) -> int:
-        return sum(1 for s, _ in self.status if s == "swap")
-
-    @property
-    def n_have(self) -> int:
-        return sum(1 for s, _ in self.status if s == "have")
-
 
 def use_first_ingredients(items: List[Item], today: date) -> set:
     return {r.ingredient for r in items
@@ -315,13 +308,10 @@ def match_recipe(content: Content, r: Recipe, servings: int, items: List[Item], 
                     break
         status.append(("swap", found) if found else ("missing", None))
     n_missing = sum(1 for s, _ in status if s == "missing")
-    n_swap = sum(1 for s, _ in status if s == "swap")
     # D-X-69: an optional line never changes the tier; only required lines decide it
-    if n_missing == 0 and n_swap == 0:
-        tier = "readyNow"
-    elif n_missing == 0 and n_swap >= 1:
-        tier = "smartSwap"
-    elif 1 <= n_missing <= K_MISSING:
+    if n_missing == 0:
+        tier = "smartSwap" if any(s == "swap" for s, _ in status) else "readyNow"
+    elif n_missing <= K_MISSING:
         tier = "almostReady"
     else:
         tier = None
@@ -337,7 +327,17 @@ def match_recipe(content: Content, r: Recipe, servings: int, items: List[Item], 
 
 
 TIER_ORDER = ["readyNow", "almostReady", "smartSwap", None]
-TIER_TITLE = {"readyNow": "Ready Now", "almostReady": "Almost Ready", "smartSwap": "Smart Swap", None: "Need a few things"}
+TIER_TITLE = {"readyNow": "Ready Now", "almostReady": "Almost Ready", "smartSwap": "Smart Swap"}  # the words of the three tabs of mockup 05
+
+
+def tier_title(tier: Optional[str]) -> str:
+    """B-09: the heading of one of the three tabs. A recipe in no tier (None) has no tab and no heading: asking for it is an error."""
+    return TIER_TITLE[tier]
+
+
+def tier_tab_text(tier: Optional[str], count: int) -> str:
+    """B-09: the label of a tier tab, the heading and the number of recipes in brackets: `Ready Now (2)`."""
+    return "%s (%d)" % (TIER_TITLE[tier], count)
 
 
 def order_matches(matches: List[Match]) -> List[Match]:
@@ -354,8 +354,9 @@ def suggestions(content: Content, items: List[Item], today: date, servings: Opti
 
 
 def cook_next(ordered: List[Match]) -> Optional[Match]:
+    """B-21: the first recipe of the order that has at least one line the person already has."""
     for m in ordered:
-        if m.n_have >= 1:
+        if any(s == "have" for s, _ in m.status):
             return m
     return None
 
@@ -631,7 +632,7 @@ def tally(events: List[Tuple[str, int, datetime]], now: datetime) -> Tuple[int, 
 
 
 # ----------------------------------------------------------------------------- B-19 / B-20 estimates and starters
-def starter_item(ing: Ing, today: date, item_id: str, added: int = 0) -> Item:
+def starter_item(ing: Ing, today: date, item_id: str, added: int) -> Item:
     return Item(item_id, ing.id, ing.name, ing.qty, ing.qty, ing.unit, ing.zone, today + timedelta(days=ing.shelf), added, True)
 
 
@@ -913,12 +914,9 @@ def stepper_up(v: F, unit: str) -> F:
 
 def stepper_down(v: F, unit: str) -> Optional[F]:
     if unit in ("g", "ml"):
-        step = 10 if v >= 10 else 1
-        if v - step > 0:
-            return v - step
-        if v - 1 > 0:
-            return v - 1
-        return None
+        if v > 10:
+            return v - 10
+        return v - 1 if v > 1 else None  # 10 itself steps to 9; 1 and below have no step down
     smallest = F(1, 10) if unit == "L" else F(1, 2)
     w = q2(v - smallest)
     return w if w >= smallest else None
@@ -977,7 +975,7 @@ def detail_text(raw: str) -> str:
     return "".join(ch if ch in _DETAIL_OK else "-" for ch in raw)[:EVENT_DETAIL_MAX]
 
 
-def event_line(epoch: int, code: str, detail: str = "") -> Optional[str]:
+def event_line(epoch: int, code: str, detail: str) -> Optional[str]:
     """B-26: one line of the log, `2026-04-18T09:21:07Z alarm.schedule ok`. None for a code outside the closed list: nothing is written."""
     if code not in EVENT_CODE_NAMES:
         return None
@@ -1112,6 +1110,14 @@ def report_cases() -> List[Tuple[str, dict]]:
         ("a reminder that is off and the zone at the west end", dict(REPORT_EXAMPLE, reminderMinute=None, tzOffsetMinutes=-720)),
         ("a negative count and a fractional size read unknown", dict(REPORT_EXAMPLE, items=-1, freeMB=1.5)),
         ("a boolean is not a count", dict(REPORT_EXAMPLE, items=True)),
+        ("a zone one minute past the west end reads unknown", dict(REPORT_EXAMPLE, tzOffsetMinutes=-721)),
+        ("the zone at the east end", dict(REPORT_EXAMPLE, tzOffsetMinutes=840)),
+        ("a zone of one minute west of UTC", dict(REPORT_EXAMPLE, tzOffsetMinutes=-1)),
+        ("a zone of 59 minutes east of UTC", dict(REPORT_EXAMPLE, tzOffsetMinutes=59)),
+        ("no offset from UTC", dict(REPORT_EXAMPLE, tzOffsetMinutes=0)),
+        ("a reminder below zero reads unknown", dict(REPORT_EXAMPLE, reminderMinute=-1)),
+        ("zero is a count and a size", dict(REPORT_EXAMPLE, items=0, freeMB=0)),
+        ("a negative free space reads unknown", dict(REPORT_EXAMPLE, freeMB=-1)),
     ]
 
 
@@ -1289,8 +1295,8 @@ def selftest() -> int:
         c.eq("B-01 %s" % exp, days_left(D(exp), t), want)
 
     # B-02 table
-    table = {-2: (True, True, "Expired"), 0: (True, True, "Soon"), 1: (True, True, "Soon"), 2: (False, True, "Soon"),
-             3: (False, False, "Soon"), 4: (False, False, None), 5: (False, False, None)}
+    table = {-2: (True, True, "Expired"), -1: (True, True, "Expired"), 0: (True, True, "Soon"), 1: (True, True, "Soon"), 2: (False, True, "Soon"),
+             3: (False, False, "Soon"), 4: (False, False, None), 5: (False, False, None), 30: (False, False, None)}
     for d_, (card, alert, bdg) in table.items():
         c.eq("B-02 card %d" % d_, in_expiring_card(d_), card)
         c.eq("B-02 alert %d" % d_, in_alert(d_), alert)
@@ -1299,7 +1305,7 @@ def selftest() -> int:
     # B-03
     for d_, want in [(2, "Exp: 2 days"), (60, "Exp: 2 months"), (364, "Exp: 12 months"), (365, "Exp: 1 year"),
                      (730, "Exp: 2 years"), (-1, "Expired 1 day ago"), (0, "Exp: today"), (1, "Exp: 1 day"), (59, "Exp: 59 days"),
-                     (-3, "Expired 3 days ago")]:
+                     (-3, "Expired 3 days ago"), (89, "Exp: 2 months"), (179, "Exp: 5 months"), (729, "Exp: 1 year"), (1000, "Exp: 2 years")]:
         c.eq("B-03 %d" % d_, expiry_text(d_), want)
     c.eq("B-03 estimate 2", expiry_text(2, True), "Exp: ~2 days")
     c.eq("B-03 estimate 180", expiry_text(180, True), "Exp: ~6 months")
@@ -1309,6 +1315,8 @@ def selftest() -> int:
     c.eq("B-03 expires in 2", expires_in_text(2), "Expires in 2 days")
     c.eq("B-03 expires in ~2", expires_in_text(2, True), "Expires in ~2 days")
     c.eq("B-03 expires today", expires_in_text(0), "Expires today")
+    c.eq("B-03 expires in, expired", [expires_in_text(-1), expires_in_text(-2), expires_in_text(-30, True)],
+         ["Expired 1 day ago", "Expired 2 days ago", "Expired 30 days ago"])
 
     # B-04 / B-05 table for Tomato Pasta
     pasta = next(r for r in content.recipes if r.id == "tomato-pasta")
@@ -1331,8 +1339,21 @@ def selftest() -> int:
                              ("2.25", "pcs", "2.5 pcs"), ("2.75", "pcs", "3 pcs"), ("2.24", "pcs", "2 pcs"), ("2.5", "cloves", "2.5 cloves")]:
         c.eq("B-05 %s %s" % (v_, unit_), amount_text(F(v_), unit_), want_)
     c.eq("B-05 3.25 g x 3 / 3 is exactly 3.25, a tie, and goes up (dividing first would give 3.2 g)", amount_text(scaled(F("3.25"), 3, 3), "g"), "3.3 g")
-    c.eq("B-05 the decimal text of a short fraction", [dec(F(5, 4)), dec(F(7)), dec(F(1, 8)), dec(F(-1, 2))], ["1.25", "7", "0.125", "-0.5"])
+    c.eq("B-05 the decimal text of a short fraction", [dec(F(5, 4)), dec(F(7)), dec(F(1, 8))], ["1.25", "7", "0.125"])
     c.raises("B-05 a third is not a short decimal", lambda: dec(F(1, 3)), ValueError)
+    c.eq("B-05 the decimal text of zero, of a whole number, of two decimals and of six decimals",
+         [dec(F(0)), dec(F(100)), dec(F(3, 2)), dec(F(1, 20)), dec(F(1, 10 ** 6))], ["0", "100", "1.5", "0.05", "0.000001"])
+    c.raises("B-05 a negative number is never written", lambda: dec(F(-3, 2)), ValueError)
+    c.raises("B-05 a negative number between minus one and zero is never written", lambda: dec(F(-1, 2)), ValueError)
+    c.raises("B-05 minus one is never written", lambda: dec(F(-1)), ValueError)
+    c.raises("B-05 seven decimals are refused", lambda: dec(F(1, 10 ** 7)), ValueError)
+    # the number that B-05 writes, as a number (B-07 and B-16 compare with it): computed by hand, at each edge of each unit
+    for v_, unit_, want_ in [("10.4", "g", "10"), ("9.96", "g", "10"), ("9.95", "g", "10"), ("9.94", "g", "9.9"), ("10.5", "g", "11"),
+                             ("9.5", "ml", "9.5"), ("0.995", "L", "1"), ("0.994", "L", "0.99"), ("1.004", "L", "1"), ("1.005", "L", "1.01"),
+                             ("1.2", "pcs", "1"), ("1.25", "pcs", "1.5"), ("1.74", "pcs", "1.5"), ("1.75", "pcs", "2"), ("0.2", "cloves", "0"),
+                             ("0.25", "cloves", "0.5"),
+                             ("9.94", "ml", "9.9"), ("9.96", "ml", "10"), ("10.4", "ml", "10"), ("10.5", "ml", "11"), ("0.05", "ml", "0.1"), ("1.24", "pcs", "1")]:
+        c.eq("B-05 the value that is written for %s %s" % (v_, unit_), dec(displayed(F(v_), unit_)), want_)
 
     # B-06
     c.eq("B-06 grams and millilitres are not comparable", comparable("g", "ml"), False)
@@ -1340,6 +1361,9 @@ def selftest() -> int:
     c.eq("B-06 pieces and cloves are not", comparable("pcs", "cloves"), False)
     c.eq("B-06 1 L is 1000 ml", convert(F(1), "L", "ml"), F(1000))
     c.eq("B-06 250 ml is 0.25 L", convert(F(250), "ml", "L"), F(1, 4))
+    c.eq("B-06 the same unit changes nothing", [convert(F(7), "g", "g"), convert(F(3), "pcs", "pcs"), convert(F(2), "cloves", "cloves"),
+                                               convert(F(1, 2), "L", "L"), convert(F(5), "ml", "ml")], [F(7), F(3), F(2), F(1, 2), F(5)])
+    c.eq("B-06 1500 ml is 1.5 L", convert(F(1500), "ml", "L"), F(3, 2))
     c.raises("B-06 grams to millilitres is refused", lambda: convert(F(1), "g", "ml"), AssertionError)
 
     # B-07: the line is tomatoes 400 g of a recipe for 3 servings (computed by hand; 400 x 4 / 3 = 533.33 is written 533 g)
@@ -1364,6 +1388,24 @@ def selftest() -> int:
     c.eq("B-07 1000 ml against 1 L is enough", available("olive-oil", F(1000), "ml", kit["K7"], t), True)
     c.eq("B-07 garlic in pieces answers a line in cloves", available("garlic", F(2), "cloves", kit["K7"], t), True)
     c.eq("B-07 no chicken in K6", available("chicken", F(200), "g", kit["K6"], t), False)
+    # the amount that is compared is the amount that is written (B-05), in every unit (computed by hand)
+    for label_, ing_, amount_, unit_, qty_, qunit_, want_ in [
+            ("cloves against cloves: 3 are enough for 2", "garlic", "2", "cloves", "3", "cloves", True),
+            ("cloves against cloves: 1 is short of 2", "garlic", "2", "cloves", "1", "cloves", False),
+            ("pieces against pieces: 1 is enough for 1", "egg", "1", "pcs", "1", "pcs", True),
+            ("10.4 g is written 10 g: 10 g are enough", "tomato", "10.4", "g", "10", "g", True),
+            ("10.5 g is written 11 g: 10 g are short", "tomato", "10.5", "g", "10", "g", False),
+            ("9.5 g is written 9.5 g: 9.5 g are enough", "tomato", "9.5", "g", "9.5", "g", True),
+            ("9.96 g is written 10 g: 10 g are enough", "tomato", "9.96", "g", "10", "g", True),
+            ("1.2 pieces are written 1: 1 is enough", "egg", "1.2", "pcs", "1", "pcs", True),
+            ("10.4 ml is written 10 ml: 10 ml are enough", "olive-oil", "10.4", "ml", "10", "ml", True),
+            ("10.5 ml is written 11 ml: 10 ml are short", "olive-oil", "10.5", "ml", "10", "ml", False),
+            ("9.94 ml is written 9.9 ml: 9.9 ml are enough", "olive-oil", "9.94", "ml", "9.9", "ml", True),
+            ("9.94 ml is written 9.9 ml: 9.8 ml are short", "olive-oil", "9.94", "ml", "9.8", "ml", False),
+            ("0.995 L is written 1 L: 1 L is enough", "olive-oil", "0.995", "L", "1", "L", True),
+            ("0.995 L is written 1 L: 0.99 L are short", "olive-oil", "0.995", "L", "0.99", "L", False),
+            ("0.994 L is written 0.99 L: 0.99 L are enough", "olive-oil", "0.994", "L", "0.99", "L", True)]:
+        c.eq("B-07 " + label_, available(ing_, F(amount_), unit_, [_item(1, ing_, content, qty_, qunit_, content.ings[ing_].zone, D("2026-05-01"))], t), want_)
 
     # B-08 on the kitchens (computed by hand from the recipes and rows of C1; a swap is written swap:<ingredient>)
     def shape(m_):
@@ -1417,6 +1459,9 @@ def selftest() -> int:
     o_exp = suggestions(cont2, two_spinach, t)
     c.eq("B-09 expired row is not use-first", [len(m.rescue) for m in o_exp], [0, 0])
     c.eq("B-09 fresh row still makes the line available", next(m for m in o_exp if m.recipe.id == "a").status[1], ("have", None))
+    for days_, want_ in [(0, 1), (2, 1), (3, 0)]:  # use-first is 0 to 2 days left: today counts, 3 days do not
+        o_uf = suggestions(cont2, [replace(spinach_soon, expiry=t + timedelta(days=days_)), pan, ri], t)
+        c.eq("B-09 spinach with %d days left: %d rescued" % (days_, want_), [len(m.rescue) for m in o_uf if m.recipe.id == "a"], [want_])
     # almost ready and smart swap follow ready now regardless of minutes
     # B-09 sort inside need-a-few-things uses required lines only
     # Home Cook-next line
@@ -1519,6 +1564,8 @@ def selftest() -> int:
     c.eq("A-02-1 K2 banner", h2.alert_count, 3)
     c.eq("A-02-1 K2 rows", h2.alert_rows, ["Ground Beef", "Spinach", "Mozzarella Cheese"])
     c.eq("A-02-8 K2 cards", (h2.expiring, h2.low, h2.almost), (2, 4, 2))
+    c.eq("A-02-8 K1 cards: two rows are 1 day away and none is low", (h1.expiring, h1.low, h1.almost), (2, 0, 0))
+    c.eq("K1 banner rows are the first three of four", h1.alert_rows, ["Ground Beef", "Spinach", "Mozzarella Cheese"])
     c.eq("A-04-5 K2 rows", len(kit["K2"]), 8)
     c.eq("A-04-6 search", [r.name for r in search_items(kit["K1"], "OIL", "pantry")], ["Olive Oil"])
     c.eq("K3 has the six mockup rows", [r.name for r in kit["K3"]], ["Tomatoes", "Eggs", "Spinach", "Pasta", "Olive Oil", "Chicken Breast"])
@@ -1591,6 +1638,14 @@ def selftest() -> int:
     dup = kit["K2"] + [_item(20, "tomato", content, 100, "g", "fridge", D("2026-04-22"))]
     c.eq("B-17 distinct names", [b for i, _, b in digest_schedule(dup, t, 9 * 60) if i == "digest-2026-04-22"],
          ["Close to their date: Tomatoes and Eggs."])
+    def named_row_(n, name, expiry):
+        return Item("00000000-0000-4000-8000-%012d" % n, None, name, F(1), F(1), "pcs", "fridge", D(expiry), n)
+    c.eq("B-17 the names of a day are ordered without regard to capital letters",
+         [b for i, _, b in digest_schedule([named_row_(91, "Banana", "2026-04-19"), named_row_(92, "apple", "2026-04-19")], t, 540) if i == "digest-2026-04-19"],
+         ["Close to their date: apple and Banana."])
+    c.eq("B-17 two spellings of one name: the one with the capital letter is written, whatever the order of the list",
+         [b for i, _, b in digest_schedule([named_row_(93, "milk", "2026-04-19"), named_row_(94, "Milk", "2026-04-19")], t, 540) if i == "digest-2026-04-19"],
+         ["Close to its date: Milk."])
     c.eq("B-17 one item makes three requests", len(digest_schedule([_item(30, "egg", content, 1, "pcs", "fridge", D("2026-06-01"))], D("2026-05-30"), 0)), 3)
     staggered = [_item(40 + k, "egg", content, 1, "pcs", "fridge", t + timedelta(days=k)) for k in range(16)]
     c.eq("B-17 at most 14 requests", len(digest_schedule(staggered, t, 0)), 14)
@@ -1617,7 +1672,7 @@ def selftest() -> int:
     c.eq("B-18 tally", tally(ev, now), (2, 1))
 
     # B-20 starter default
-    spin = starter_item(content.ings["spinach"], t, "x")
+    spin = starter_item(content.ings["spinach"], t, "x", 0)
     c.eq("B-20 starter row", (dec(spin.qty), dec(spin.start), spin.unit, spin.zone, spin.expiry.isoformat(), spin.estimate),
          ("250", "250", "g", "fridge", "2026-04-23", True))
 
@@ -1637,6 +1692,11 @@ def selftest() -> int:
     c.eq("B-22 idle 3900", "Start timer · " + idle_text(3900), "Start timer · 1 h 5 min")
     c.eq("B-22 idle 45", idle_text(45), "45 sec")
     c.eq("B-22 idle 3600", idle_text(3600), "1 h")
+    c.eq("B-22 idle at the minute edge", [idle_text(59), idle_text(60), idle_text(61), idle_text(119), idle_text(120)],
+         ["59 sec", "1 min", "1 min 1 sec", "1 min 59 sec", "2 min"])
+    c.eq("B-22 idle at the hour edge", [idle_text(3599), idle_text(3600), idle_text(3660), idle_text(7140), idle_text(86400)],
+         ["59 min 59 sec", "1 h", "1 h 1 min", "1 h 59 min", "24 h"])
+    c.eq("B-22 fill stays between 0 and 1, whatever the clock says", [fill(tm, 995), fill(tm, 1000), fill(tm, 1480), fill(tm, 3000)], [F(0), F(0), F(1), F(1)])
     c.eq("B-22 label at an hour", timer_label(start_timer(0, 3600), 0), "1:00:00 left")
     c.eq("B-22 label below an hour", timer_label(start_timer(0, 3600), 1), "59:59 left")
     c.eq("B-22 label rounds seconds up", timer_label(start_timer(0, 10), F(99, 10)), "00:01 left")
@@ -1677,6 +1737,19 @@ def selftest() -> int:
     c.eq("B-24 L down", stepper_down(F(1), "L"), F(9, 10))
     c.eq("B-24 pcs up", stepper_up(F(2), "pcs"), F(5, 2))
     c.eq("B-24 pcs down at smallest", stepper_down(F(1, 2), "pcs"), None)
+    c.eq("B-24 g: above 10 down by 10, 10 itself down to 9, below 10 down by 1, 1 and below have no step down",
+         [stepper_down(F(v), "g") for v in ("10.5", "11", "19", "20", "9.5", "2", "1", "0.5")],
+         [F("0.5"), F(1), F(9), F(10), F("8.5"), F(1), None, None])
+    c.eq("B-24 g: up from 9.5 and from 10.5", [stepper_up(F("9.5"), "g"), stepper_up(F("10.5"), "g")], [F("10.5"), F("20.5")])
+    c.eq("B-24 L, pieces and cloves: the smallest step is 0.1 L and half",
+         [stepper_down(F("0.2"), "L"), stepper_down(F("0.1"), "L"), stepper_down(F("1.5"), "pcs"), stepper_down(F(1), "pcs"),
+          stepper_down(F("0.5"), "cloves"), stepper_down(F(1), "cloves")], [F(1, 10), None, F(1), F(1, 2), None, F(1, 2)])
+    # the shorter form of the step down for g and ml is the same function as the first form (the long branches below are the old text)
+    for k_ in range(0, 801):
+        v_ = F(k_, 20)  # 0, 0.05, ... 40
+        step_ = 10 if v_ >= 10 else 1
+        old_ = v_ - step_ if v_ - step_ > 0 else (v_ - 1 if v_ - 1 > 0 else None)
+        c.eq("B-24 the step down of %s g is the first form" % v_, stepper_down(v_, "g"), old_)
 
     # B-27 the add picker (S-15, A-15-1, A-15-4, A-15-6, A-15-7), the owned line (S-03) and the shelf text
     for d_, want_ in [(0, "about 1 day"), (1, "about 1 day"), (2, "about 2 days"), (5, "about 5 days"), (59, "about 59 days"), (60, "about 2 months"),
@@ -1777,6 +1850,24 @@ def selftest() -> int:
     gp_ = next(p for p in props_ if p.kind == "presence")
     c.eq("B-16 presence: the row that expires first is offered", gp_.row, garlic_rows_[1].id)
     c.eq("B-16 presence: an expired row is not in the stock line", stock_line(gp_, rows_, t), "You have 2 pcs")
+    # presence rows that tie, one row in another kind, a row that expires today (computed by hand)
+    k7_rest_ = [r for r in kit["K7"] if r.ingredient != "garlic"]
+    pa_ = replace(_item(4, "garlic", content, 1, "pcs", "pantry", D("2026-05-08")), added=9)
+    pb_ = replace(_item(14, "garlic", content, 1, "pcs", "pantry", D("2026-05-08")), added=3)
+    c.eq("B-16 presence: one expiry, the earlier addedAt is offered, although its id is larger",
+         next(p for p in propose_deductions(content, pasta, 3, {}, k7_rest_ + [pa_, pb_], t) if p.kind == "presence").row, pb_.id)
+    pc_, pd_ = replace(pa_, added=5), replace(pb_, added=5)
+    c.eq("B-16 presence: one expiry and one addedAt, the smaller id is offered, whatever the order of the list",
+         next(p for p in propose_deductions(content, pasta, 3, {}, k7_rest_ + [pd_, pc_], t) if p.kind == "presence").row, pc_.id)
+    mixed_ = [_item(11, "tomato", content, 100, "g", "fridge", D("2026-04-25")), _item(12, "tomato", content, 2, "pcs", "fridge", D("2026-04-25"))]
+    c.eq("B-16 100 g and 2 pcs against 300 g: one row in another kind makes a presence line, offered on the first row",
+         [(p.kind, p.row, stock_line(p, mixed_, t)) for p in propose_deductions(content, one_line_, 3, {}, mixed_, t)],
+         [("presence", mixed_[0].id, "You have 100 g and 2 pcs")])
+    today_garlic_ = _item(3, "garlic", content, 2, "pcs", "pantry", D("2026-04-18"))
+    rows_today_ = k7_rest_ + [today_garlic_]
+    gp_today_ = next(p for p in propose_deductions(content, pasta, 3, {}, rows_today_, t) if p.kind == "presence")
+    c.eq("B-16 presence: a row that expires today is offered and is in the stock line", (gp_today_.row, stock_line(gp_today_, rows_today_, t)),
+         (today_garlic_.id, "You have 2 pcs"))
 
     # B-22: fractional seconds, long durations, and a timer that ends exactly now
     c.eq("B-22 0.75 s left reads one second", timer_label(start_timer(1000, 480), F("1479.25")), "00:01 left")
@@ -1816,8 +1907,42 @@ def selftest() -> int:
          [m.recipe.id for m in suggestions(c3_, pantry3_ + [c3row_(3, "vinegar", 250, "ml")], t)],
          ["fresh-pasta", "plain-pasta", "herb-pasta", "garlic-pasta", "lemon-pasta", "lime-pasta", "sour-pasta"])
 
+    # C4: the ties, the two optional lines, the headings of the tiers (computed by hand)
+    c4_ = build_c4()
+    rows4_ = [_item(1, "pasta", c4_, 500, "g", "pantry", D("2026-06-01")), _item(2, "salt", c4_, 500, "g", "pantry", D("2026-06-01"))]
+    c.eq("B-09 C4 the same title in lower case and the same minutes: the id decides, whatever the authored order",
+         [m.recipe.id for m in suggestions(c4_, rows4_, t)], ["alpha-pasta", "zeta-pasta", "topped-pasta"])
+    c.eq("B-08 C4 two optional lines that are missing are both named",
+         status_line(c4_, next(m for m in suggestions(c4_, rows4_, t) if m.recipe.id == "topped-pasta")), "Missing: basil (optional), chili (optional)")
+    c.eq("B-27 C4 two names that differ only in a capital letter: the smaller id first; capital letters do not order",
+         catalog_search(c4_, "a"), ["x2", "x3", "x1", "basil", "pasta", "salt"])
+    c.eq("B-09 the headings of the three tabs, in tier order (the words of the mockup)", [tier_title(k_) for k_ in TIER_ORDER[:3]],
+         ["Ready Now", "Almost Ready", "Smart Swap"])
+    c.eq("B-09 a tab reads the heading and the number of recipes in brackets (mockup: Ready Now (2), Almost Ready (1), Smart Swap (1))",
+         [tier_tab_text("readyNow", 2), tier_tab_text("almostReady", 1), tier_tab_text("smartSwap", 12)], ["Ready Now (2)", "Almost Ready (1)", "Smart Swap (12)"])
+    c.raises("B-09 a recipe in no tier has no heading", lambda: tier_title(None), KeyError)
+    # computed by hand: with only pasta every C4 recipe has one line that the person has (pasta) and one required line that is missing (salt),
+    # so all three are Almost Ready; alpha-pasta comes first (equal missing count and minutes with zeta-pasta, the id decides, topped-pasta has two more missing lines)
+    cn_pasta_ = cook_next(suggestions(c4_, rows4_[:1], t))
+    c.eq("B-21 cook-next: one line that the person has is enough", None if cn_pasta_ is None else cn_pasta_.recipe.id, "alpha-pasta")
+    c.eq("B-21 cook-next: in an empty kitchen no recipe has a line the person has", cook_next(suggestions(c4_, [], t)), None)
+    for q_, want_ in [("\r\negg\r\n", ["egg"]), ("egg\r", ["egg"]), ("\u00a0egg", []), ("\x0cegg", [])]:
+        c.eq("B-27 only space, tab, line feed and carriage return are trimmed from a query: %r" % q_, catalog_search(content, q_), want_)
+    c.eq("B-27 a custom row: the typed text is trimmed of the same four characters", [custom_item_name(content, "\r\nZzz\r\n"), custom_item_name(content, "\u00a0Zzz")],
+         ["Zzz", "\u00a0Zzz"])
+    c.eq("B-12 an inventory search trims the same four characters",
+         [[r.id for r in search_items(kit["K1"], q_)] for q_ in ("\r\noil\r\n", "oil\r", "\u00a0oil")], [[kit["K1"][4].id], [kit["K1"][4].id], []])
+    two_oils_ = [replace(owned(2, "olive-oil", 1, "L", "2026-05-01"), added=3), replace(owned(1, "olive-oil", 500, "ml", "2026-05-01"), added=9)]
+    c.eq("B-27 you have: one expiry, the earlier addedAt decides the unit, although its id is larger", you_have_text(two_oils_, "olive-oil"), "You have 1.5 L")
+    two_oils_ = [replace(owned(2, "olive-oil", 1, "L", "2026-05-01"), added=5), replace(owned(1, "olive-oil", 500, "ml", "2026-05-01"), added=5)]
+    c.eq("B-27 you have: one expiry and addedAt, the smaller id decides the unit", you_have_text(two_oils_, "olive-oil"), "You have 1500 ml")
+
     # B-26 the event log: the closed list, the date text, the lines
     c.eq("B-26 the closed list has 21 event codes", len(EVENT_CODES), 21)
+    c.eq("B-26 the closed list, in order", EVENT_CODE_NAMES,
+         ["app.launch", "app.memory", "store.open.fail", "store.save.fail", "content.load.fail", "starter.apply", "cook.start", "cook.finish",
+          "cook.discard", "timer.start", "timer.extend", "timer.finish", "alarm.auth", "alarm.schedule", "alarm.cancel", "digest.auth",
+          "digest.schedule", "diag.received", "report.open", "report.mail", "state.invalid"])
     c.eq("B-26 event codes are unique", len(set(EVENT_CODE_NAMES)), len(EVENT_CODE_NAMES))
     c.eq("B-26 event codes are lowercase words joined by dots", all(re.fullmatch(r"[a-z]+(\.[a-z]+)+", n_) is not None for n_ in EVENT_CODE_NAMES), True)
     for epoch_, want_ in [(0, "1970-01-01T00:00:00Z"), (86399, "1970-01-01T23:59:59Z"), (951782400, "2000-02-29T00:00:00Z"),
@@ -1829,12 +1954,14 @@ def selftest() -> int:
     c.eq("B-26 detail: a space and a line feed become one - each", detail_text("a b\nc"), "a-b-c")
     c.eq("B-26 detail: a letter with an accent is one scalar and becomes one -", detail_text("café"), "caf-")
     c.eq("B-26 detail: a bar cannot enter a line", detail_text("a|b"), "a-b")
+    c.eq("B-26 detail: the characters next to the allowed ranges are not allowed", detail_text("/@[`{ ~+,;"), "-" * 10)
+    c.eq("B-26 detail: a digit or a letter of another script is not allowed", detail_text("٣Ａ"), "--")
     c.eq("B-26 detail is cut at 64 scalars", len(detail_text("x" * 100)), 64)
     c.eq("B-26 an event line", event_line(1776504067, "alarm.schedule", "ok"), "2026-04-18T09:21:07Z alarm.schedule ok")
-    c.eq("B-26 an event line without a detail has no space at its end", event_line(1776504067, "app.launch"), "2026-04-18T09:21:07Z app.launch")
+    c.eq("B-26 an event line without a detail has no space at its end", event_line(1776504067, "app.launch", ""), "2026-04-18T09:21:07Z app.launch")
     c.eq("B-26 an event line with a cleaned detail", event_line(1776504067, "cook.finish", "used=7"), "2026-04-18T09:21:07Z cook.finish used=7")
-    c.eq("B-26 a code outside the list is not written", event_line(1776504067, "cook.explode"), None)
-    c.eq("B-26 a date outside the range reads unknown", event_line(-1, "app.launch"), "unknown app.launch")
+    c.eq("B-26 a code outside the list is not written", event_line(1776504067, "cook.explode", ""), None)
+    c.eq("B-26 a date outside the range reads unknown", event_line(-1, "app.launch", ""), "unknown app.launch")
     c.eq("B-26 the log keeps its newest lines", log_keep(["a", "b", "c", "d", "e"], 3), ["c", "d", "e"])
     c.eq("B-26 a short log is kept whole", log_keep(["a", "b"], 3), ["a", "b"])
     c.eq("B-26 the log of the phone keeps 200 lines", (len(log_keep(["l%d" % k for k in range(250)])), log_keep(["l%d" % k for k in range(250)])[0]), (200, "l50"))
@@ -1844,6 +1971,14 @@ def selftest() -> int:
     c.eq("B-25 an empty fact reads unknown", [fact_text(""), fact_text(None), fact_text("   ")], ["unknown"] * 3)
     c.eq("B-25 a fact is cut at 60 scalars", len(fact_text("x" * 100)), 60)
     c.eq("B-25 the note: CRLF is one line end, the ends are trimmed", note_text("  hello\r\nworld \r\n"), "hello\nworld")
+    c.eq("B-25 a fact: a scalar below U+0020 and U+007F are spaces, U+0080 and above are kept",
+         [fact_text("a\x1fb"), fact_text("a\x7fb"), fact_text("a\x80b"), fact_text("a b")], ["a b", "a b", "a\x80b", "a b"])
+    c.eq("B-25 the note: a lone CR is a line end", note_text("a\rb"), "a\nb")
+    c.eq("B-25 a fact: only spaces are trimmed, not other white space and not letters",
+         [fact_text(" x "), fact_text(" x"), fact_text("ZxZ"), fact_text(" Z "), fact_text("Z")], [" x ", " x", "ZxZ", "Z", "Z"])
+    c.eq("B-25 the note: only space, tab, line feed and carriage return are trimmed, not other white space and not letters",
+         [note_text(" n "), note_text("\x0cn\x0c"), note_text("ZnZ"), note_text(" \tZ\n")], [" n ", "\x0cn\x0c", "ZnZ", "Z"])
+    c.eq("B-25 the closed list of channels", list(REPORT_CHANNELS), ["appstore", "testflight", "development"])
     c.eq("B-25 an empty note reads none", [note_text(""), note_text(None), note_text("\r"), note_text(" \t\n ")], ["none"] * 4)
     c.eq("B-25 the note is cut at 500 scalars", len(note_text("y" * 600)), 500)
     for sizes_, limit_, want_ in [([], 100, ("none", 0, 0)), ([100], 100, ("included", 1, 100)), ([101], 100, ("too-large", 0, 0)),
@@ -1874,7 +2009,11 @@ def selftest() -> int:
                                  ({"reminderMinute": 1440}, 9, "Reminder: unknown"), ({"reminderMinute": None}, 9, "Reminder: off"),
                                  ({"channel": "beta"}, 2, "Channel: unknown"), ({"notifications": "provisional"}, 7, "Notifications: unknown"),
                                  ({"items": True}, 14, "Items: unknown"), ({"items": -1}, 14, "Items: unknown"), ({"freeMB": 1.5}, 13, "Storage free: unknown"),
-                                 ({"reduceMotion": True}, 11, "Reduce Motion: on")]:
+                                 ({"reduceMotion": True}, 11, "Reduce Motion: on"), ({"tzOffsetMinutes": -720}, 6, "Time zone: UTC-12:00"),
+                                 ({"tzOffsetMinutes": -721}, 6, "Time zone: unknown"), ({"tzOffsetMinutes": 840}, 6, "Time zone: UTC+14:00"),
+                                 ({"tzOffsetMinutes": -1}, 6, "Time zone: UTC-00:01"), ({"tzOffsetMinutes": 59}, 6, "Time zone: UTC+00:59"),
+                                 ({"reminderMinute": -1}, 9, "Reminder: unknown"), ({"freeMB": 0}, 13, "Storage free: 0 MB"),
+                                 ({"freeMB": -1}, 13, "Storage free: unknown"), ({"items": 0}, 14, "Items: 0")]:
         c.eq("B-25 %r" % extra_, build_report(dict(REPORT_EXAMPLE, **extra_)).split("\n")[line_], want_)
     return c.n
 # ============================================================================= EMISSION (golden files)
@@ -1959,6 +2098,29 @@ def build_c3(with_factors: bool = True) -> Content:
     return Content(dict(base.ings), recipes, clusters, dict(base.factors))
 
 
+def build_c4() -> Content:
+    """C4: a mini content for the ties that real content never has (a validator keeps names and titles unique): two recipes whose
+    titles differ only in capital letters and whose minutes are equal (the id decides), a recipe with two optional lines that are
+    missing, and three ingredients of which two have the same name apart from a capital letter (the id decides; capital letters do
+    not order). Test content only, never shipped. The two same-title recipes are written with the later id first."""
+    ings = [
+        I("pasta", "Pasta", "grains", "g", "pantry", 365, 500, True),
+        I("salt", "Salt", "others", "g", "pantry", 730, 500, True),
+        I("basil", "Basil", "others", "g", "fridge", 7, 20, False),
+        I("chili", "Chili", "vegetables", "pcs", "fridge", 7, 2, False),
+        I("x1", "Banana", "fruits", "pcs", "fridge", 7, 6, False),
+        I("x3", "Apple", "fruits", "pcs", "fridge", 14, 6, False),
+        I("x2", "apple", "fruits", "pcs", "fridge", 14, 6, False),
+    ]
+    one_step = (S("Cook the pasta", "Boil the pasta in salted water until tender.", "technique.boil", 600, ("pasta", "salt")),)
+    recipes = [
+        Recipe("zeta-pasta", "plain Pasta", 20, 2, (L("pasta", 200, "g"), L("salt", 1, "g")), one_step),
+        Recipe("alpha-pasta", "Plain pasta", 20, 2, (L("pasta", 200, "g"), L("salt", 1, "g")), one_step),
+        Recipe("topped-pasta", "Topped Pasta", 25, 2, (L("pasta", 200, "g"), L("salt", 1, "g"), L("basil", 5, "g", True), L("chili", 1, "pcs", True)), one_step),
+    ]
+    return Content({i.id: i for i in ings}, recipes, {}, {})
+
+
 def vectors() -> dict:
     content = build_c1()
     kit = build_kitchens(content)
@@ -1983,14 +2145,23 @@ def vectors() -> dict:
                                           ("1", "g", 3, 4), ("2", "g", 3, 4), ("400", "g", 3, 2), ("10", "g", 3, 2), ("1", "g", 3, 2),
                                           ("2", "g", 3, 2), ("2", "cloves", 3, 2), ("1", "L", 1, 1), ("0.97", "L", 1, 1), ("2.25", "pcs", 1, 1),
                                           ("2.75", "pcs", 1, 1), ("9.95", "g", 1, 1), ("9.94", "g", 1, 1), ("10.5", "g", 1, 1), ("0.05", "g", 1, 1),
+                                          ("9.95", "ml", 1, 1), ("9.94", "ml", 1, 1), ("10.4", "ml", 1, 1), ("10.5", "ml", 1, 1), ("0.05", "ml", 1, 1),
+                                          ("0.995", "L", 1, 1), ("0.994", "L", 1, 1), ("1.005", "L", 1, 1), ("1.25", "pcs", 1, 1), ("1.24", "pcs", 1, 1),
+                                          ("0.25", "cloves", 1, 1), ("0.2", "cloves", 1, 1),
                                           ("3.25", "g", 3, 3)]:  # the last: 3.25 x 3 / 3 is exactly 3.25, a tie that goes up to 3.3 g; dividing first or rounding half to even would give 3.2 g
         add("B-05", "scaled %s %s base %d servings %d" % (amount, unit, base, servings),
-            {"amount": amount, "unit": unit, "baseServings": base, "servings": servings},
+            {"kind": "text", "amount": amount, "unit": unit, "baseServings": base, "servings": servings},
             amount_text(scaled(F(amount), servings, base), unit))
+        add("B-05", "written value of scaled %s %s base %d servings %d" % (amount, unit, base, servings),
+            {"kind": "displayed", "amount": amount, "unit": unit, "baseServings": base, "servings": servings},
+            dec(displayed(scaled(F(amount), servings, base), unit)))
     kinds = ["g", "ml", "L", "pcs", "cloves"]
     for a in kinds:
         for b in kinds:
-            add("B-06", "comparable %s %s" % (a, b), {"a": a, "b": b}, comparable(a, b))
+            add("B-06", "comparable %s %s" % (a, b), {"kind": "comparable", "a": a, "b": b}, comparable(a, b))
+    for q_, a, b in [("7", "g", "g"), ("3", "pcs", "pcs"), ("2", "cloves", "cloves"), ("5", "ml", "ml"), ("0.5", "L", "L"), ("1", "L", "ml"),
+                     ("0.25", "L", "ml"), ("250", "ml", "L"), ("1500", "ml", "L"), ("1", "ml", "L"), ("2.5", "L", "ml")]:
+        add("B-06", "convert %s %s to %s" % (q_, a, b), {"kind": "convert", "quantity": q_, "from": a, "to": b}, dec(convert(F(q_), a, b)))
     # B-07: availability against kitchens
     for kname, ing, amount, unit in [("K7", "tomato", "400", "g"), ("K7", "tomato", "450", "g"), ("K7", "tomato", "450.01", "g"),
                                       ("K7", "garlic", "2", "cloves"), ("K7", "olive-oil", "30", "ml"), ("K7", "olive-oil", "1001", "ml"),
@@ -2018,10 +2189,15 @@ def vectors() -> dict:
         add("B-21", "%s counts" % kname, {"kind": "counts", "kitchen": kname, "today": _iso(t)},
             {"alertCount": h.alert_count, "alertRows": h.alert_rows, "expiringSoon": h.expiring, "lowStock": h.low, "almostEmpty": h.almost})
     rescue_rows = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient in ("pasta", "tomato", "garlic") else r for r in kit["K5"]]
+    two_rows = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient in ("pasta", "tomato") else r for r in kit["K5"]]
+    cn_two = cook_next(suggestions(content, two_rows, t))
+    add("B-21", "cook-next with two rescued ingredients", {"kind": "cookNextRows", "today": _iso(t), "rows": [item_json(x) for x in two_rows]},
+        {"recipeId": cn_two.recipe.id, "line": cook_next_line(content, cn_two)})
     cn_rows = cook_next(suggestions(content, rescue_rows, t))
     add("B-21", "cook-next with three rescued ingredients", {"kind": "cookNextRows", "today": _iso(t), "rows": [item_json(x) for x in rescue_rows]},
         {"recipeId": cn_rows.recipe.id, "line": cook_next_line(content, cn_rows)})
-    for text, zone in [("oil", None), ("OIL", "pantry"), (" oil ", None), ("e", "fridge"), ("zzz", None), ("", "freezer"), ("   ", None)]:
+    for text, zone in [("oil", None), ("OIL", "pantry"), (" oil ", None), ("e", "fridge"), ("zzz", None), ("", "freezer"), ("   ", None),
+                       ("\r\noil\r\n", None), ("oil\r", "pantry"), ("\u00a0oil", None)]:
         add("B-12", "search %r %r" % (text, zone), {"kind": "search", "kitchen": "K1", "text": text, "zone": zone}, [r.id for r in search_items(kit["K1"], text, zone)])
     # B-12 with inline rows: the whole order (days left, the name without regard to capital letters, addedAt, id)
     def crow(n, name, expiry, added, qty=1, unit="pcs", zone="pantry"):
@@ -2045,6 +2221,27 @@ def vectors() -> dict:
         add("B-07", "inline " + label, {"kind": "rows", "today": _iso(t), "line": {"ingredientId": "tomato", "amount": "400", "unit": "g"}, "baseServings": 3,
                                         "servings": servings, "rows": [item_json(x) for x in rows_]},
             available("tomato", scaled(F(400), servings, 3), "g", rows_, t))
+    # B-07 with inline rows, the amount that is written is the amount that is needed, in every unit
+    for label, ing_, amount_, unit_, qty_, qunit_ in [
+            ("cloves against cloves: 3 are enough for 2", "garlic", "2", "cloves", "3", "cloves"),
+            ("cloves against cloves: 1 is short of 2", "garlic", "2", "cloves", "1", "cloves"),
+            ("pieces against pieces: 1 is enough for 1", "egg", "1", "pcs", "1", "pcs"),
+            ("10.4 g is written 10 g: 10 g are enough", "tomato", "10.4", "g", "10", "g"),
+            ("10.5 g is written 11 g: 10 g are short", "tomato", "10.5", "g", "10", "g"),
+            ("9.5 g is written 9.5 g: 9.5 g are enough", "tomato", "9.5", "g", "9.5", "g"),
+            ("9.96 g is written 10 g: 10 g are enough", "tomato", "9.96", "g", "10", "g"),
+            ("1.2 pieces are written 1: 1 is enough", "egg", "1.2", "pcs", "1", "pcs"),
+            ("10.4 ml is written 10 ml: 10 ml are enough", "olive-oil", "10.4", "ml", "10", "ml"),
+            ("10.5 ml is written 11 ml: 10 ml are short", "olive-oil", "10.5", "ml", "10", "ml"),
+            ("9.94 ml is written 9.9 ml: 9.9 ml are enough", "olive-oil", "9.94", "ml", "9.9", "ml"),
+            ("9.94 ml is written 9.9 ml: 9.8 ml are short", "olive-oil", "9.94", "ml", "9.8", "ml"),
+            ("0.995 L is written 1 L: 1 L is enough", "olive-oil", "0.995", "L", "1", "L"),
+            ("0.995 L is written 1 L: 0.99 L are short", "olive-oil", "0.995", "L", "0.99", "L"),
+            ("0.994 L is written 0.99 L: 0.99 L are enough", "olive-oil", "0.994", "L", "0.99", "L")]:
+        rows_ = [_item(1, ing_, content, qty_, qunit_, content.ings[ing_].zone, date(2026, 5, 1))]
+        add("B-07", "inline " + label, {"kind": "rows", "today": _iso(t), "line": {"ingredientId": ing_, "amount": amount_, "unit": unit_}, "baseServings": 1,
+                                        "servings": 1, "rows": [item_json(x) for x in rows_]},
+            available(ing_, scaled(F(amount_), 1, 1), unit_, rows_, t))
     # B-16 cook-and-deduct
     pasta = next(r for r in content.recipes if r.id == "tomato-pasta")
 
@@ -2086,6 +2283,18 @@ def vectors() -> dict:
     garlic_x = _item(3, "garlic", content, 3, "pcs", "pantry", date(2026, 4, 17))
     b16("presence: the row that expires first is offered, and an expired row is not in the line",
         pasta, 3, [r for r in kit["K7"] if r.ingredient != "garlic"] + [garlic_a, garlic_b, garlic_x], presence_on=True)
+    k7_rest = [r for r in kit["K7"] if r.ingredient != "garlic"]
+    pres_a = replace(_item(4, "garlic", content, 1, "pcs", "pantry", date(2026, 5, 8)), added=9)
+    pres_b = replace(_item(14, "garlic", content, 1, "pcs", "pantry", date(2026, 5, 8)), added=3)
+    b16("presence: one expiry, the earlier addedAt is offered, although its id is larger", pasta, 3, k7_rest + [pres_a, pres_b], presence_on=True)
+    b16("presence: one expiry and one addedAt, the smaller id is offered, whatever the order of the list", pasta, 3,
+        k7_rest + [replace(pres_b, added=5), replace(pres_a, added=5)], presence_on=True)
+    b16("presence: a row that expires today is offered and is in the line", pasta, 3, k7_rest + [_item(3, "garlic", content, 2, "pcs", "pantry", date(2026, 4, 18))],
+        presence_on=True)
+    b16("100 g and 2 pcs against 300 g: one row in another kind makes a presence line, offered on the first row", one_line, 3,
+        [_item(11, "tomato", content, 100, "g", "fridge", date(2026, 4, 25)), _item(12, "tomato", content, 2, "pcs", "fridge", date(2026, 4, 25))], presence_on=True)
+    b16("one expiry and one addedAt: the row with the smaller id is reduced first, whatever the order of the list", one_line, 3,
+        [replace(_item(22, "tomato", content, 200, "g", "fridge", date(2026, 4, 20)), added=9), replace(_item(21, "tomato", content, 250, "g", "fridge", date(2026, 4, 20)), added=9)])
     # C2 and the swap cases: C1 has no SwapFactor, so the cross-kind branch of B-10 is shown only by these cases
     c2, c2n = build_c2(), build_c2(False)
     c2j, c2nj = content_json(c2, C2_REASONS), content_json(c2n, C2_REASONS)
@@ -2132,7 +2341,10 @@ def vectors() -> dict:
             ("two lines swapped to one vinegar that is use-first: it is rescued once", c3j, c3, "sour-pasta", pantry3 + [c3row(3, "vinegar", 250, "ml", "2026-04-19")]),
             ("an expired row does not make the pasta use-first, the fresh row has the line", c3j, c3, "plain-pasta",
              [c3row(1, "pasta", 500, "g", "2026-04-17"), c3row(4, "pasta", 500, "g")] + pantry3[1:]),
-            ("the first member cannot be offered, the second can", c3nj, c3n, "lime-pasta", pantry3 + [c3row(3, "lemon", 2, "pcs")])]:
+            ("the first member cannot be offered, the second can", c3nj, c3n, "lime-pasta", pantry3 + [c3row(3, "lemon", 2, "pcs")]),
+            ("an ingredient that expires today is use-first", c3j, c3, "plain-pasta", [c3row(1, "pasta", 500, "g", "2026-04-18"), pantry3[1]]),
+            ("an ingredient with 2 days left is use-first", c3j, c3, "plain-pasta", [c3row(1, "pasta", 500, "g", "2026-04-20"), pantry3[1]]),
+            ("an ingredient with 3 days left is not use-first", c3j, c3, "plain-pasta", [c3row(1, "pasta", 500, "g", "2026-04-21"), pantry3[1]])]:
         m = match_recipe(cc, next(r for r in cc.recipes if r.id == rid), 2, rows_, t)
         add("B-08", "inline " + label, {"kind": "inline", "content": cj, "rows": [item_json(x) for x in rows_], "today": _iso(t), "recipeId": rid, "servings": 2},
             {"tier": m.tier, "lines": [st if sub is None else "swap:%s" % sub for st, sub in m.status], "rescueCount": len(m.rescue),
@@ -2142,6 +2354,21 @@ def vectors() -> dict:
             ("Almost Ready comes before Smart Swap", pantry3 + [c3row(3, "vinegar", 250, "ml")])]:
         add("B-09", "inline: " + label, {"kind": "inline", "content": c3j, "rows": [item_json(x) for x in rows_], "today": _iso(t)},
             [m.recipe.id for m in suggestions(c3, rows_, t)])
+    # C4: the ties, two optional lines that are missing, the headings of the tiers
+    c4 = build_c4()
+    c4j = content_json(c4)
+    rows4 = [_item(1, "pasta", c4, 500, "g", "pantry", date(2026, 6, 1)), _item(2, "salt", c4, 500, "g", "pantry", date(2026, 6, 1))]
+    m4 = match_recipe(c4, next(r for r in c4.recipes if r.id == "topped-pasta"), 2, rows4, t)
+    add("B-08", "inline two optional lines that are missing are both named", {"kind": "inline", "content": c4j, "rows": [item_json(x) for x in rows4], "today": _iso(t),
+                                                                              "recipeId": "topped-pasta", "servings": 2},
+        {"tier": m4.tier, "lines": [st if sub is None else "swap:%s" % sub for st, sub in m4.status], "rescueCount": len(m4.rescue), "statusLine": status_line(c4, m4)})
+    add("B-09", "inline: the same title in lower case and the same minutes: the id decides, whatever the authored order",
+        {"kind": "inline", "content": c4j, "rows": [item_json(x) for x in rows4], "today": _iso(t)}, [m.recipe.id for m in suggestions(c4, rows4, t)])
+    add("B-09", "the headings of the three tabs, in tier order", {"kind": "tierTitles"}, [{"tier": k, "title": tier_title(k)} for k in TIER_ORDER[:3]])
+    for tier_ in TIER_ORDER[:3]:
+        for n_ in (1, 2, 12):
+            add("B-09", "tab label %s %d" % (tier_, n_), {"kind": "tierTab", "tier": tier_, "count": n_}, tier_tab_text(tier_, n_))
+    add("B-27", "search 'a' with two names that differ only in a capital letter", {"kind": "search", "query": "a", "content": c4j}, catalog_search(c4, "a"))
     b16("swap: lemon replaced by vinegar", lemon_pasta, 2, base_rows + [c2row(3, "vinegar", 250, "ml")], swaps=[("lemon", "vinegar")], cont=c2, cont_json=c2j)
     b16("swap: the vinegar stock is below the amount", lemon_pasta, 2, base_rows + [c2row(3, "vinegar", 10, "ml")], swaps=[("lemon", "vinegar")], cont=c2, cont_json=c2j)
     b16("swap: no factor, no deduction for the line", lemon_pasta, 2, base_rows + [c2row(3, "vinegar", 250, "ml", cont=c2n)], swaps=[("lemon", "vinegar")], cont=c2n, cont_json=c2nj)
@@ -2162,7 +2389,7 @@ def vectors() -> dict:
         {"now": now_end.isoformat(), "events": [{"outcome": o, "daysLeftAtEvent": d_, "at": a.isoformat()} for o, d_, a in ev_end]},
         {"usedInTime": used_end, "thrownAway": thrown_end})
     for iid in ["spinach", "olive-oil", "egg", "garlic"]:
-        row = starter_item(content.ings[iid], t, "x")
+        row = starter_item(content.ings[iid], t, "x", 0)
         add("B-20", "starter row " + iid, {"today": _iso(t), "ingredientId": iid},
             {"quantity": dec(row.qty), "startingQuantity": dec(row.start), "unit": row.unit, "zone": row.zone, "expiryDate": _iso(row.expiry), "expiryIsEstimate": row.estimate})
     # B-17
@@ -2180,11 +2407,18 @@ def vectors() -> dict:
     add("B-17", "K2 digest, reminder at 08:00, now 09:00", {"kind": "kitchen", "kitchen": "K2", "today": _iso(t), "nowMinuteOfDay": 540, "reminderMinuteOfDay": 480},
         digest_json(kit["K2"], 540, 480))
     add("B-17", "empty kitchen", {"kind": "kitchen", "kitchen": "EMPTY", "today": _iso(t), "nowMinuteOfDay": 540, "reminderMinuteOfDay": 1080}, digest_json([], 540))
+    add("B-17", "the reminder time of a new install", {"kind": "defaults"}, {"reminderMinuteOfDay": digest_schedule.__defaults__[0]})
 
     def drow(n, ing, expiry):
         return _item(80 + n, ing, content, 1, content.ings[ing].unit, content.ings[ing].zone, date.fromisoformat(expiry))
     custom_eggs = Item("00000000-0000-4000-8000-000000000099", None, "eggs", F(3), F(3), "pcs", "fridge", date(2026, 4, 19), 99)
+
+    def named_row(n, name, expiry):
+        return Item("00000000-0000-4000-8000-%012d" % n, None, name, F(1), F(1), "pcs", "fridge", date.fromisoformat(expiry), n)
     for label, rows_ in [
+            ("the names of a day are ordered without regard to capital letters", [named_row(91, "Banana", "2026-04-19"), named_row(92, "apple", "2026-04-19")]),
+            ("two spellings of one name: the one with the capital letter is written, whatever the order of the list",
+             [named_row(93, "milk", "2026-04-19"), named_row(94, "Milk", "2026-04-19")]),
             ("names that differ only in case are one name", [drow(1, "egg", "2026-04-19"), custom_eggs, drow(2, "tomato", "2026-04-20")]),
             ("a name shared by two rows is written once, at its earliest place", [drow(1, "tomato", "2026-04-18"), drow(2, "egg", "2026-04-19"), drow(3, "tomato", "2026-04-20")]),
             ("an expired row is never in the text", [drow(1, "tomato", "2026-04-17"), drow(2, "egg", "2026-04-19")]),
@@ -2193,9 +2427,9 @@ def vectors() -> dict:
         add("B-17", "inline: " + label, {"kind": "rows", "today": _iso(t), "nowMinuteOfDay": 540, "reminderMinuteOfDay": 1080, "rows": [item_json(x) for x in rows_]},
             digest_json(rows_, 540))
     # B-22
-    for seconds in [5, 45, 60, 90, 480, 600, 3599 - 59, 3600, 3900, 7200, 7500]:
+    for seconds in [5, 45, 59, 60, 61, 90, 119, 120, 480, 600, 3599 - 59, 3599, 3600, 3660, 3900, 7140, 7200, 7500, 86400]:
         add("B-22", "idle %d" % seconds, {"kind": "idle", "seconds": seconds}, idle_text(seconds))
-    for elapsed in [0, 1, 258, 479, 480, 481, 1000]:
+    for elapsed in [-5, 0, 1, 258, 479, 480, 481, 1000]:
         tm = start_timer(1000, 480)
         add("B-22", "timer 480 at +%d" % elapsed, {"kind": "reading", "startedAt": 1000, "durationSeconds": 480, "plusMinutes": 0, "now": 1000 + elapsed},
             {"label": timer_label(tm, 1000 + elapsed), "remaining": int(remaining(tm, 1000 + elapsed)), "fill": float(fill(tm, 1000 + elapsed))})
@@ -2227,17 +2461,18 @@ def vectors() -> dict:
     add("B-23", "nothing but a swapped line: nothing to share", {"recipeId": "tomato-pasta", "servings": 3, "shown": ["have", "swap"] + ["have"] * 5},
         share_text(content, pasta, 3, ["have", "swap"] + ["have"] * 5))
     # B-24
-    for unit, vals in [("g", ["1", "2", "9", "10", "11", "15", "500"]), ("ml", ["1", "9", "10", "250"]), ("L", ["0.1", "0.15", "0.2", "1", "1.05"]),
-                       ("pcs", ["0.5", "0.7", "1", "2.5"]), ("cloves", ["0.5", "1", "3"])]:
+    for unit, vals in [("g", ["1", "2", "9", "9.5", "10", "10.5", "11", "15", "19", "20", "500"]), ("ml", ["1", "9", "10", "250"]),
+                       ("L", ["0.1", "0.15", "0.2", "0.3", "1", "1.05"]), ("pcs", ["0.5", "0.7", "1", "1.5", "2.5"]), ("cloves", ["0.5", "1", "3"])]:
         for v in vals:
             down = stepper_down(F(v), unit)
             add("B-24", "stepper %s %s" % (v, unit), {"value": v, "unit": unit}, {"up": dec(stepper_up(F(v), unit)), "down": None if down is None else dec(down)})
     # B-27: the add picker, the owned line and the shelf text (S-15, S-03); the catalog is C1
-    for q_ in ["", "   ", "e", "egg", "EGG", "  egg\n", "to", "s", "mi", "in", "mince", "minced", "beef", "ced", "shoyu", "ch", "pe", "zzz", "milk", "a"]:
+    for q_ in ["", "   ", "e", "egg", "EGG", "  egg\n", "to", "s", "mi", "in", "mince", "minced", "beef", "ced", "shoyu", "ch", "pe", "zzz", "milk", "a",
+               "\r\negg\r\n", "egg\r", "\u00a0egg", "\x0cegg"]:
         add("B-27", "search %r" % q_, {"kind": "search", "query": q_}, catalog_search(content, q_))
     for cat_ in ["vegetables", "fruits", "dairy", "grains", "proteins", "others"]:
         add("B-27", "category " + cat_, {"kind": "category", "category": cat_}, catalog_category(content, cat_))
-    for q_ in ["", "   ", "egg", "Eggs", "  eggs ", "mince", "MINCE", "shoyu", "zzz", "  Zzz  ", "Olive Oil", "olive oil ", "olive"]:
+    for q_ in ["", "   ", "egg", "Eggs", "  eggs ", "mince", "MINCE", "shoyu", "zzz", "  Zzz  ", "Olive Oil", "olive oil ", "olive", "\r\nZzz\r\n", "\u00a0Zzz"]:
         add("B-27", "custom row %r" % q_, {"kind": "custom", "query": q_}, custom_item_name(content, q_))
     for d_ in [0, 1, 2, 5, 59, 60, 89, 90, 364, 365, 729, 730, 1095]:
         add("B-27", "about %d days" % d_, {"kind": "about", "shelfDays": d_}, about_text(d_))
@@ -2259,14 +2494,18 @@ def vectors() -> dict:
             ("three kinds", "tomato", [orow(1, "tomato", 100, "g", "2026-05-01"), orow(2, "tomato", 50, "ml", "2026-05-02"), orow(3, "tomato", 2, "pcs", "2026-05-03")]),
             ("the total is written by B-05", "tomato", [orow(1, "tomato", "9.95", "g"), orow(2, "tomato", "0.05", "g")]),
             ("pieces to the nearest half", "egg", [orow(1, "egg", "2.25", "pcs"), orow(2, "egg", "0.5", "pcs")]),
-            ("one date and one instant: the earlier added row decides the unit", "olive-oil", [orow(2, "olive-oil", 1, "L"), orow(1, "olive-oil", 500, "ml")])]:
+            ("one date and one instant: the earlier added row decides the unit", "olive-oil", [orow(2, "olive-oil", 1, "L"), orow(1, "olive-oil", 500, "ml")]),
+            ("one expiry, the earlier addedAt decides the unit, although its id is larger", "olive-oil",
+             [replace(orow(2, "olive-oil", 1, "L", "2026-05-01"), added=3), replace(orow(1, "olive-oil", 500, "ml", "2026-05-01"), added=9)]),
+            ("one expiry and one addedAt, the smaller id decides the unit", "olive-oil",
+             [replace(orow(2, "olive-oil", 1, "L", "2026-05-01"), added=5), replace(orow(1, "olive-oil", 500, "ml", "2026-05-01"), added=5)])]:
         add("B-27", "you have: " + label, {"kind": "owned", "ingredientId": ing, "rows": [item_json(x) for x in rows_]}, you_have_text(rows_, ing))
 
     # B-26 the event log: dates, details, lines, the closed list, the newest lines, the limits
     for epoch_ in [0, 86399, 951782400, 1709164800, 1776504067, 4107542399, 4107542400, 253402300799, 253402300800, -1]:
         add("B-26", "date text %d" % epoch_, {"kind": "utc", "epoch": epoch_}, utc_text(epoch_))
     for raw_ in ["NSCocoaErrorDomain:134030", "a b\nc", "café", "café", "a|b", "", "ok", "n=3", "a=b-c_d.e:f", "tab\there",
-                 "日本語", "\U0001F600", "x" * 100, "Z" * 64, "Z" * 65]:
+                 "日本語", "\U0001F600", "x" * 100, "Z" * 64, "Z" * 65, "/@[`{ ~+,;", "٣Ａ", "ß"]:
         add("B-26", "detail %r (%d scalars)" % (raw_[:12], len(raw_)), {"kind": "detail", "raw": raw_}, detail_text(raw_))
     for epoch_, code_, det_ in [(1776504067, "alarm.schedule", "ok"), (1776504067, "app.launch", ""), (1776504067, "cook.finish", "used=7"),
                                 (1776504067, "cook.explode", ""), (-1, "app.launch", ""), (0, "app.memory", ""),
@@ -2281,10 +2520,12 @@ def vectors() -> dict:
     add("B-26", "the limits of the log", {"kind": "limits"}, {"logMaxLines": LOG_MAX_LINES, "detailMax": EVENT_DETAIL_MAX})
 
     # B-25 the problem report: facts, notes, attachments, the limits, the whole text
-    for raw_ in ["iPhone16,2", "  iPhone\t16 \n", "", None, "   ", "a\u0000b", "a\u007fb", "café", "\U0001F600 ok", "x" * 60, "x" * 61, "x" * 59 + " z", "x" * 100]:
+    for raw_ in ["iPhone16,2", "  iPhone\t16 \n", "", None, "   ", "a\u0000b", "a\u001fb", "a\u007fb", "a\u0080b", "café", "\U0001F600 ok", "x" * 60, "x" * 61, "x" * 59 + " z", "x" * 100,
+                 " iPhone ", " x", "Zebra Z", " Z "]:
         add("B-25", "fact %r (%d scalars)" % (None if raw_ is None else raw_[:12], 0 if raw_ is None else len(raw_)), {"kind": "fact", "raw": raw_}, fact_text(raw_))
     for raw_ in ["hello", "  hello\r\nworld \r\n", "", None, "\r", " \t\n ", "a\rb", "a\r\nb\r\n\r\nc", "line one\n\nline two", "tab\there",
-                 "y" * 500, "y" * 501, "y" * 600, "y" * 499 + " z"]:
+                 "y" * 500, "y" * 501, "y" * 600, "y" * 499 + " z",
+                 " note ", "\x0cnote\x0c", "Zebra Z"]:
         add("B-25", "note %r (%d scalars)" % (None if raw_ is None else raw_[:12], 0 if raw_ is None else len(raw_)), {"kind": "note", "raw": raw_}, note_text(raw_))
     for sizes_, limit_ in [([], 262144), ([300000, 10], 262144), ([262144], 262144), ([262145], 262144), ([200000, 62144, 1], 262144),
                            ([200000, 62144], 262144), ([5], 262144), ([0, 0], 10), ([100, 200, 300], 250), ([100, 200, 300], 300), ([100, 200, 300], 600),

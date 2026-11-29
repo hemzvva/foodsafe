@@ -409,210 +409,726 @@
         "input": {
           "amount": "300",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "g"
         },
         "name": "scaled 300 g base 3 servings 4"
       },
       {
+        "expected": "400",
+        "input": {
+          "amount": "300",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "g"
+        },
+        "name": "written value of scaled 300 g base 3 servings 4"
+      },
+      {
         "expected": "533 g",
         "input": {
           "amount": "400",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "g"
         },
         "name": "scaled 400 g base 3 servings 4"
       },
       {
+        "expected": "533",
+        "input": {
+          "amount": "400",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "g"
+        },
+        "name": "written value of scaled 400 g base 3 servings 4"
+      },
+      {
         "expected": "40 ml",
         "input": {
           "amount": "30",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "ml"
         },
         "name": "scaled 30 ml base 3 servings 4"
       },
       {
+        "expected": "40",
+        "input": {
+          "amount": "30",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "ml"
+        },
+        "name": "written value of scaled 30 ml base 3 servings 4"
+      },
+      {
         "expected": "2.5 cloves",
         "input": {
           "amount": "2",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "cloves"
         },
         "name": "scaled 2 cloves base 3 servings 4"
       },
       {
+        "expected": "2.5",
+        "input": {
+          "amount": "2",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 2 cloves base 3 servings 4"
+      },
+      {
         "expected": "13 g",
         "input": {
           "amount": "10",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "g"
         },
         "name": "scaled 10 g base 3 servings 4"
       },
       {
+        "expected": "13",
+        "input": {
+          "amount": "10",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "g"
+        },
+        "name": "written value of scaled 10 g base 3 servings 4"
+      },
+      {
         "expected": "1.3 g",
         "input": {
           "amount": "1",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "g"
         },
         "name": "scaled 1 g base 3 servings 4"
       },
       {
+        "expected": "1.3",
+        "input": {
+          "amount": "1",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "g"
+        },
+        "name": "written value of scaled 1 g base 3 servings 4"
+      },
+      {
         "expected": "2.7 g",
         "input": {
           "amount": "2",
           "baseServings": 3,
+          "kind": "text",
           "servings": 4,
           "unit": "g"
         },
         "name": "scaled 2 g base 3 servings 4"
       },
       {
+        "expected": "2.7",
+        "input": {
+          "amount": "2",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 4,
+          "unit": "g"
+        },
+        "name": "written value of scaled 2 g base 3 servings 4"
+      },
+      {
         "expected": "267 g",
         "input": {
           "amount": "400",
           "baseServings": 3,
+          "kind": "text",
           "servings": 2,
           "unit": "g"
         },
         "name": "scaled 400 g base 3 servings 2"
       },
       {
+        "expected": "267",
+        "input": {
+          "amount": "400",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 2,
+          "unit": "g"
+        },
+        "name": "written value of scaled 400 g base 3 servings 2"
+      },
+      {
         "expected": "6.7 g",
         "input": {
           "amount": "10",
           "baseServings": 3,
+          "kind": "text",
           "servings": 2,
           "unit": "g"
         },
         "name": "scaled 10 g base 3 servings 2"
       },
       {
+        "expected": "6.7",
+        "input": {
+          "amount": "10",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 2,
+          "unit": "g"
+        },
+        "name": "written value of scaled 10 g base 3 servings 2"
+      },
+      {
         "expected": "0.7 g",
         "input": {
           "amount": "1",
           "baseServings": 3,
+          "kind": "text",
           "servings": 2,
           "unit": "g"
         },
         "name": "scaled 1 g base 3 servings 2"
       },
       {
+        "expected": "0.7",
+        "input": {
+          "amount": "1",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 2,
+          "unit": "g"
+        },
+        "name": "written value of scaled 1 g base 3 servings 2"
+      },
+      {
         "expected": "1.3 g",
         "input": {
           "amount": "2",
           "baseServings": 3,
+          "kind": "text",
           "servings": 2,
           "unit": "g"
         },
         "name": "scaled 2 g base 3 servings 2"
       },
       {
+        "expected": "1.3",
+        "input": {
+          "amount": "2",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 2,
+          "unit": "g"
+        },
+        "name": "written value of scaled 2 g base 3 servings 2"
+      },
+      {
         "expected": "1.5 cloves",
         "input": {
           "amount": "2",
           "baseServings": 3,
+          "kind": "text",
           "servings": 2,
           "unit": "cloves"
         },
         "name": "scaled 2 cloves base 3 servings 2"
       },
       {
+        "expected": "1.5",
+        "input": {
+          "amount": "2",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 2,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 2 cloves base 3 servings 2"
+      },
+      {
         "expected": "1 L",
         "input": {
           "amount": "1",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "L"
         },
         "name": "scaled 1 L base 1 servings 1"
       },
       {
+        "expected": "1",
+        "input": {
+          "amount": "1",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "written value of scaled 1 L base 1 servings 1"
+      },
+      {
         "expected": "0.97 L",
         "input": {
           "amount": "0.97",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "L"
         },
         "name": "scaled 0.97 L base 1 servings 1"
       },
       {
+        "expected": "0.97",
+        "input": {
+          "amount": "0.97",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "written value of scaled 0.97 L base 1 servings 1"
+      },
+      {
         "expected": "2.5 pcs",
         "input": {
           "amount": "2.25",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "pcs"
         },
         "name": "scaled 2.25 pcs base 1 servings 1"
       },
       {
+        "expected": "2.5",
+        "input": {
+          "amount": "2.25",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "pcs"
+        },
+        "name": "written value of scaled 2.25 pcs base 1 servings 1"
+      },
+      {
         "expected": "3 pcs",
         "input": {
           "amount": "2.75",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "pcs"
         },
         "name": "scaled 2.75 pcs base 1 servings 1"
       },
       {
+        "expected": "3",
+        "input": {
+          "amount": "2.75",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "pcs"
+        },
+        "name": "written value of scaled 2.75 pcs base 1 servings 1"
+      },
+      {
         "expected": "10 g",
         "input": {
           "amount": "9.95",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "g"
         },
         "name": "scaled 9.95 g base 1 servings 1"
       },
       {
+        "expected": "10",
+        "input": {
+          "amount": "9.95",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "g"
+        },
+        "name": "written value of scaled 9.95 g base 1 servings 1"
+      },
+      {
         "expected": "9.9 g",
         "input": {
           "amount": "9.94",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "g"
         },
         "name": "scaled 9.94 g base 1 servings 1"
       },
       {
+        "expected": "9.9",
+        "input": {
+          "amount": "9.94",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "g"
+        },
+        "name": "written value of scaled 9.94 g base 1 servings 1"
+      },
+      {
         "expected": "11 g",
         "input": {
           "amount": "10.5",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "g"
         },
         "name": "scaled 10.5 g base 1 servings 1"
       },
       {
+        "expected": "11",
+        "input": {
+          "amount": "10.5",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "g"
+        },
+        "name": "written value of scaled 10.5 g base 1 servings 1"
+      },
+      {
         "expected": "0.1 g",
         "input": {
           "amount": "0.05",
           "baseServings": 1,
+          "kind": "text",
           "servings": 1,
           "unit": "g"
         },
         "name": "scaled 0.05 g base 1 servings 1"
       },
       {
+        "expected": "0.1",
+        "input": {
+          "amount": "0.05",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "g"
+        },
+        "name": "written value of scaled 0.05 g base 1 servings 1"
+      },
+      {
+        "expected": "10 ml",
+        "input": {
+          "amount": "9.95",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "scaled 9.95 ml base 1 servings 1"
+      },
+      {
+        "expected": "10",
+        "input": {
+          "amount": "9.95",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "written value of scaled 9.95 ml base 1 servings 1"
+      },
+      {
+        "expected": "9.9 ml",
+        "input": {
+          "amount": "9.94",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "scaled 9.94 ml base 1 servings 1"
+      },
+      {
+        "expected": "9.9",
+        "input": {
+          "amount": "9.94",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "written value of scaled 9.94 ml base 1 servings 1"
+      },
+      {
+        "expected": "10 ml",
+        "input": {
+          "amount": "10.4",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "scaled 10.4 ml base 1 servings 1"
+      },
+      {
+        "expected": "10",
+        "input": {
+          "amount": "10.4",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "written value of scaled 10.4 ml base 1 servings 1"
+      },
+      {
+        "expected": "11 ml",
+        "input": {
+          "amount": "10.5",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "scaled 10.5 ml base 1 servings 1"
+      },
+      {
+        "expected": "11",
+        "input": {
+          "amount": "10.5",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "written value of scaled 10.5 ml base 1 servings 1"
+      },
+      {
+        "expected": "0.1 ml",
+        "input": {
+          "amount": "0.05",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "scaled 0.05 ml base 1 servings 1"
+      },
+      {
+        "expected": "0.1",
+        "input": {
+          "amount": "0.05",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "ml"
+        },
+        "name": "written value of scaled 0.05 ml base 1 servings 1"
+      },
+      {
+        "expected": "1 L",
+        "input": {
+          "amount": "0.995",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "scaled 0.995 L base 1 servings 1"
+      },
+      {
+        "expected": "1",
+        "input": {
+          "amount": "0.995",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "written value of scaled 0.995 L base 1 servings 1"
+      },
+      {
+        "expected": "0.99 L",
+        "input": {
+          "amount": "0.994",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "scaled 0.994 L base 1 servings 1"
+      },
+      {
+        "expected": "0.99",
+        "input": {
+          "amount": "0.994",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "written value of scaled 0.994 L base 1 servings 1"
+      },
+      {
+        "expected": "1.01 L",
+        "input": {
+          "amount": "1.005",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "scaled 1.005 L base 1 servings 1"
+      },
+      {
+        "expected": "1.01",
+        "input": {
+          "amount": "1.005",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "L"
+        },
+        "name": "written value of scaled 1.005 L base 1 servings 1"
+      },
+      {
+        "expected": "1.5 pcs",
+        "input": {
+          "amount": "1.25",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "pcs"
+        },
+        "name": "scaled 1.25 pcs base 1 servings 1"
+      },
+      {
+        "expected": "1.5",
+        "input": {
+          "amount": "1.25",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "pcs"
+        },
+        "name": "written value of scaled 1.25 pcs base 1 servings 1"
+      },
+      {
+        "expected": "1 pcs",
+        "input": {
+          "amount": "1.24",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "pcs"
+        },
+        "name": "scaled 1.24 pcs base 1 servings 1"
+      },
+      {
+        "expected": "1",
+        "input": {
+          "amount": "1.24",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "pcs"
+        },
+        "name": "written value of scaled 1.24 pcs base 1 servings 1"
+      },
+      {
+        "expected": "0.5 cloves",
+        "input": {
+          "amount": "0.25",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 0.25 cloves base 1 servings 1"
+      },
+      {
+        "expected": "0.5",
+        "input": {
+          "amount": "0.25",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 0.25 cloves base 1 servings 1"
+      },
+      {
+        "expected": "0 cloves",
+        "input": {
+          "amount": "0.2",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 0.2 cloves base 1 servings 1"
+      },
+      {
+        "expected": "0",
+        "input": {
+          "amount": "0.2",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 0.2 cloves base 1 servings 1"
+      },
+      {
         "expected": "3.3 g",
         "input": {
           "amount": "3.25",
           "baseServings": 3,
+          "kind": "text",
           "servings": 3,
           "unit": "g"
         },
         "name": "scaled 3.25 g base 3 servings 3"
+      },
+      {
+        "expected": "3.3",
+        "input": {
+          "amount": "3.25",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 3,
+          "unit": "g"
+        },
+        "name": "written value of scaled 3.25 g base 3 servings 3"
       }
     ],
     "B-06": [
@@ -620,7 +1136,8 @@
         "expected": true,
         "input": {
           "a": "g",
-          "b": "g"
+          "b": "g",
+          "kind": "comparable"
         },
         "name": "comparable g g"
       },
@@ -628,7 +1145,8 @@
         "expected": false,
         "input": {
           "a": "g",
-          "b": "ml"
+          "b": "ml",
+          "kind": "comparable"
         },
         "name": "comparable g ml"
       },
@@ -636,7 +1154,8 @@
         "expected": false,
         "input": {
           "a": "g",
-          "b": "L"
+          "b": "L",
+          "kind": "comparable"
         },
         "name": "comparable g L"
       },
@@ -644,7 +1163,8 @@
         "expected": false,
         "input": {
           "a": "g",
-          "b": "pcs"
+          "b": "pcs",
+          "kind": "comparable"
         },
         "name": "comparable g pcs"
       },
@@ -652,7 +1172,8 @@
         "expected": false,
         "input": {
           "a": "g",
-          "b": "cloves"
+          "b": "cloves",
+          "kind": "comparable"
         },
         "name": "comparable g cloves"
       },
@@ -660,7 +1181,8 @@
         "expected": false,
         "input": {
           "a": "ml",
-          "b": "g"
+          "b": "g",
+          "kind": "comparable"
         },
         "name": "comparable ml g"
       },
@@ -668,7 +1190,8 @@
         "expected": true,
         "input": {
           "a": "ml",
-          "b": "ml"
+          "b": "ml",
+          "kind": "comparable"
         },
         "name": "comparable ml ml"
       },
@@ -676,7 +1199,8 @@
         "expected": true,
         "input": {
           "a": "ml",
-          "b": "L"
+          "b": "L",
+          "kind": "comparable"
         },
         "name": "comparable ml L"
       },
@@ -684,7 +1208,8 @@
         "expected": false,
         "input": {
           "a": "ml",
-          "b": "pcs"
+          "b": "pcs",
+          "kind": "comparable"
         },
         "name": "comparable ml pcs"
       },
@@ -692,7 +1217,8 @@
         "expected": false,
         "input": {
           "a": "ml",
-          "b": "cloves"
+          "b": "cloves",
+          "kind": "comparable"
         },
         "name": "comparable ml cloves"
       },
@@ -700,7 +1226,8 @@
         "expected": false,
         "input": {
           "a": "L",
-          "b": "g"
+          "b": "g",
+          "kind": "comparable"
         },
         "name": "comparable L g"
       },
@@ -708,7 +1235,8 @@
         "expected": true,
         "input": {
           "a": "L",
-          "b": "ml"
+          "b": "ml",
+          "kind": "comparable"
         },
         "name": "comparable L ml"
       },
@@ -716,7 +1244,8 @@
         "expected": true,
         "input": {
           "a": "L",
-          "b": "L"
+          "b": "L",
+          "kind": "comparable"
         },
         "name": "comparable L L"
       },
@@ -724,7 +1253,8 @@
         "expected": false,
         "input": {
           "a": "L",
-          "b": "pcs"
+          "b": "pcs",
+          "kind": "comparable"
         },
         "name": "comparable L pcs"
       },
@@ -732,7 +1262,8 @@
         "expected": false,
         "input": {
           "a": "L",
-          "b": "cloves"
+          "b": "cloves",
+          "kind": "comparable"
         },
         "name": "comparable L cloves"
       },
@@ -740,7 +1271,8 @@
         "expected": false,
         "input": {
           "a": "pcs",
-          "b": "g"
+          "b": "g",
+          "kind": "comparable"
         },
         "name": "comparable pcs g"
       },
@@ -748,7 +1280,8 @@
         "expected": false,
         "input": {
           "a": "pcs",
-          "b": "ml"
+          "b": "ml",
+          "kind": "comparable"
         },
         "name": "comparable pcs ml"
       },
@@ -756,7 +1289,8 @@
         "expected": false,
         "input": {
           "a": "pcs",
-          "b": "L"
+          "b": "L",
+          "kind": "comparable"
         },
         "name": "comparable pcs L"
       },
@@ -764,7 +1298,8 @@
         "expected": true,
         "input": {
           "a": "pcs",
-          "b": "pcs"
+          "b": "pcs",
+          "kind": "comparable"
         },
         "name": "comparable pcs pcs"
       },
@@ -772,7 +1307,8 @@
         "expected": false,
         "input": {
           "a": "pcs",
-          "b": "cloves"
+          "b": "cloves",
+          "kind": "comparable"
         },
         "name": "comparable pcs cloves"
       },
@@ -780,7 +1316,8 @@
         "expected": false,
         "input": {
           "a": "cloves",
-          "b": "g"
+          "b": "g",
+          "kind": "comparable"
         },
         "name": "comparable cloves g"
       },
@@ -788,7 +1325,8 @@
         "expected": false,
         "input": {
           "a": "cloves",
-          "b": "ml"
+          "b": "ml",
+          "kind": "comparable"
         },
         "name": "comparable cloves ml"
       },
@@ -796,7 +1334,8 @@
         "expected": false,
         "input": {
           "a": "cloves",
-          "b": "L"
+          "b": "L",
+          "kind": "comparable"
         },
         "name": "comparable cloves L"
       },
@@ -804,7 +1343,8 @@
         "expected": false,
         "input": {
           "a": "cloves",
-          "b": "pcs"
+          "b": "pcs",
+          "kind": "comparable"
         },
         "name": "comparable cloves pcs"
       },
@@ -812,9 +1352,120 @@
         "expected": true,
         "input": {
           "a": "cloves",
-          "b": "cloves"
+          "b": "cloves",
+          "kind": "comparable"
         },
         "name": "comparable cloves cloves"
+      },
+      {
+        "expected": "7",
+        "input": {
+          "from": "g",
+          "kind": "convert",
+          "quantity": "7",
+          "to": "g"
+        },
+        "name": "convert 7 g to g"
+      },
+      {
+        "expected": "3",
+        "input": {
+          "from": "pcs",
+          "kind": "convert",
+          "quantity": "3",
+          "to": "pcs"
+        },
+        "name": "convert 3 pcs to pcs"
+      },
+      {
+        "expected": "2",
+        "input": {
+          "from": "cloves",
+          "kind": "convert",
+          "quantity": "2",
+          "to": "cloves"
+        },
+        "name": "convert 2 cloves to cloves"
+      },
+      {
+        "expected": "5",
+        "input": {
+          "from": "ml",
+          "kind": "convert",
+          "quantity": "5",
+          "to": "ml"
+        },
+        "name": "convert 5 ml to ml"
+      },
+      {
+        "expected": "0.5",
+        "input": {
+          "from": "L",
+          "kind": "convert",
+          "quantity": "0.5",
+          "to": "L"
+        },
+        "name": "convert 0.5 L to L"
+      },
+      {
+        "expected": "1000",
+        "input": {
+          "from": "L",
+          "kind": "convert",
+          "quantity": "1",
+          "to": "ml"
+        },
+        "name": "convert 1 L to ml"
+      },
+      {
+        "expected": "250",
+        "input": {
+          "from": "L",
+          "kind": "convert",
+          "quantity": "0.25",
+          "to": "ml"
+        },
+        "name": "convert 0.25 L to ml"
+      },
+      {
+        "expected": "0.25",
+        "input": {
+          "from": "ml",
+          "kind": "convert",
+          "quantity": "250",
+          "to": "L"
+        },
+        "name": "convert 250 ml to L"
+      },
+      {
+        "expected": "1.5",
+        "input": {
+          "from": "ml",
+          "kind": "convert",
+          "quantity": "1500",
+          "to": "L"
+        },
+        "name": "convert 1500 ml to L"
+      },
+      {
+        "expected": "0.001",
+        "input": {
+          "from": "ml",
+          "kind": "convert",
+          "quantity": "1",
+          "to": "L"
+        },
+        "name": "convert 1 ml to L"
+      },
+      {
+        "expected": "2500",
+        "input": {
+          "from": "L",
+          "kind": "convert",
+          "quantity": "2.5",
+          "to": "ml"
+        },
+        "name": "convert 2.5 L to ml"
       }
     ],
     "B-07": [
@@ -1227,6 +1878,441 @@
           "today": "2026-04-18"
         },
         "name": "inline a custom row named Tomatoes never matches"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "2",
+            "ingredientId": "garlic",
+            "unit": "cloves"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "3",
+              "startingQuantity": "3",
+              "unit": "cloves",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline cloves against cloves: 3 are enough for 2"
+      },
+      {
+        "expected": false,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "2",
+            "ingredientId": "garlic",
+            "unit": "cloves"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "cloves",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline cloves against cloves: 1 is short of 2"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "1",
+            "ingredientId": "egg",
+            "unit": "pcs"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "egg",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline pieces against pieces: 1 is enough for 1"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "10.4",
+            "ingredientId": "tomato",
+            "unit": "g"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "10",
+              "startingQuantity": "10",
+              "unit": "g",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 10.4 g is written 10 g: 10 g are enough"
+      },
+      {
+        "expected": false,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "10.5",
+            "ingredientId": "tomato",
+            "unit": "g"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "10",
+              "startingQuantity": "10",
+              "unit": "g",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 10.5 g is written 11 g: 10 g are short"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "9.5",
+            "ingredientId": "tomato",
+            "unit": "g"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "9.5",
+              "startingQuantity": "9.5",
+              "unit": "g",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 9.5 g is written 9.5 g: 9.5 g are enough"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "9.96",
+            "ingredientId": "tomato",
+            "unit": "g"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "10",
+              "startingQuantity": "10",
+              "unit": "g",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 9.96 g is written 10 g: 10 g are enough"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "1.2",
+            "ingredientId": "egg",
+            "unit": "pcs"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "egg",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 1.2 pieces are written 1: 1 is enough"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "10.4",
+            "ingredientId": "olive-oil",
+            "unit": "ml"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "10",
+              "startingQuantity": "10",
+              "unit": "ml",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 10.4 ml is written 10 ml: 10 ml are enough"
+      },
+      {
+        "expected": false,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "10.5",
+            "ingredientId": "olive-oil",
+            "unit": "ml"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "10",
+              "startingQuantity": "10",
+              "unit": "ml",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 10.5 ml is written 11 ml: 10 ml are short"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "9.94",
+            "ingredientId": "olive-oil",
+            "unit": "ml"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "9.9",
+              "startingQuantity": "9.9",
+              "unit": "ml",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 9.94 ml is written 9.9 ml: 9.9 ml are enough"
+      },
+      {
+        "expected": false,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "9.94",
+            "ingredientId": "olive-oil",
+            "unit": "ml"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "9.8",
+              "startingQuantity": "9.8",
+              "unit": "ml",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 9.94 ml is written 9.9 ml: 9.8 ml are short"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "0.995",
+            "ingredientId": "olive-oil",
+            "unit": "L"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 0.995 L is written 1 L: 1 L is enough"
+      },
+      {
+        "expected": false,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "0.995",
+            "ingredientId": "olive-oil",
+            "unit": "L"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "0.99",
+              "startingQuantity": "0.99",
+              "unit": "L",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 0.995 L is written 1 L: 0.99 L are short"
+      },
+      {
+        "expected": true,
+        "input": {
+          "baseServings": 1,
+          "kind": "rows",
+          "line": {
+            "amount": "0.994",
+            "ingredientId": "olive-oil",
+            "unit": "L"
+          },
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "0.99",
+              "startingQuantity": "0.99",
+              "unit": "L",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 1,
+          "today": "2026-04-18"
+        },
+        "name": "inline 0.994 L is written 0.99 L: 0.99 L are enough"
       }
     ],
     "B-08": [
@@ -5957,6 +7043,1765 @@
           "today": "2026-04-18"
         },
         "name": "inline the first member cannot be offered, the second can"
+      },
+      {
+        "expected": {
+          "lines": [
+            "have",
+            "have"
+          ],
+          "rescueCount": 1,
+          "statusLine": "All ingredients available",
+          "tier": "readyNow"
+        },
+        "input": {
+          "content": {
+            "catalog": [
+              {
+                "aliases": [],
+                "artId": "ingredient.lemon",
+                "category": "fruits",
+                "clusterId": "acid",
+                "defaultQuantity": "4",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "lemon",
+                "name": "Lemons",
+                "starter": false,
+                "typicalShelfDays": 21
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.lime",
+                "category": "fruits",
+                "clusterId": "acid",
+                "defaultQuantity": "4",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "lime",
+                "name": "Limes",
+                "starter": false,
+                "typicalShelfDays": 21
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.vinegar",
+                "category": "others",
+                "clusterId": "acid",
+                "defaultQuantity": "500",
+                "defaultUnit": "ml",
+                "defaultZone": "pantry",
+                "id": "vinegar",
+                "name": "White Vinegar",
+                "starter": false,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.milk",
+                "category": "dairy",
+                "clusterId": "milk",
+                "defaultQuantity": "1",
+                "defaultUnit": "L",
+                "defaultZone": "fridge",
+                "id": "milk",
+                "name": "Milk",
+                "starter": true,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.oat-drink",
+                "category": "others",
+                "clusterId": "milk",
+                "defaultQuantity": "1000",
+                "defaultUnit": "ml",
+                "defaultZone": "pantry",
+                "id": "oat-drink",
+                "name": "Oat Drink",
+                "starter": false,
+                "typicalShelfDays": 180
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.garlic",
+                "category": "vegetables",
+                "clusterId": "garlic",
+                "defaultQuantity": "2",
+                "defaultUnit": "pcs",
+                "defaultZone": "pantry",
+                "id": "garlic",
+                "name": "Garlic",
+                "starter": true,
+                "typicalShelfDays": 30
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.garlic-powder",
+                "category": "others",
+                "clusterId": "garlic",
+                "defaultQuantity": "50",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "garlic-powder",
+                "name": "Garlic Powder",
+                "starter": false,
+                "typicalShelfDays": 730
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.pasta",
+                "category": "grains",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "pasta",
+                "name": "Pasta",
+                "starter": true,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.salt",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "salt",
+                "name": "Salt",
+                "starter": true,
+                "typicalShelfDays": 730
+              }
+            ],
+            "recipes": [
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.lemon-pasta",
+                "id": "lemon-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "lemon",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  },
+                  {
+                    "ingredientIds": [
+                      "lemon"
+                    ],
+                    "instruction": "Squeeze the lemon over the pasta and serve.",
+                    "pictureId": "technique.season",
+                    "title": "Add the lemon"
+                  }
+                ],
+                "title": "Lemon Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.lime-pasta",
+                "id": "lime-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "lime",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Lime Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.sour-pasta",
+                "id": "sour-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "lemon",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "lime",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Sour Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.plain-pasta",
+                "id": "plain-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Plain Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.fresh-pasta",
+                "id": "fresh-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "fresh Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.herb-pasta",
+                "id": "herb-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "garlic",
+                    "isOptional": true,
+                    "unit": "cloves"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Herb Pasta",
+                "totalMinutes": 10
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.garlic-pasta",
+                "id": "garlic-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "garlic",
+                    "isOptional": false,
+                    "unit": "cloves"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Wild Garlic Pasta",
+                "totalMinutes": 20
+              }
+            ],
+            "swapClusters": [
+              {
+                "id": "acid",
+                "memberIds": [
+                  "vinegar",
+                  "lemon",
+                  "lime"
+                ],
+                "reasons": [
+                  "Both add sourness in this fixture.",
+                  "Both are used in small amounts."
+                ]
+              },
+              {
+                "id": "milk",
+                "memberIds": [
+                  "milk",
+                  "oat-drink"
+                ],
+                "reasons": [
+                  "Both are a pourable drink in this fixture.",
+                  "Both go into the same dishes."
+                ]
+              },
+              {
+                "id": "garlic",
+                "memberIds": [
+                  "garlic",
+                  "garlic-powder"
+                ],
+                "reasons": [
+                  "Both give a garlic taste in this fixture.",
+                  "Both are used in small amounts."
+                ]
+              }
+            ],
+            "swapFactors": [
+              {
+                "fromId": "lemon",
+                "fromUnit": "pcs",
+                "toAmountPerFromUnit": "15",
+                "toId": "vinegar",
+                "toUnit": "ml"
+              },
+              {
+                "fromId": "lime",
+                "fromUnit": "pcs",
+                "toAmountPerFromUnit": "10",
+                "toId": "vinegar",
+                "toUnit": "ml"
+              },
+              {
+                "fromId": "garlic",
+                "fromUnit": "cloves",
+                "toAmountPerFromUnit": "0.5",
+                "toId": "garlic-powder",
+                "toUnit": "g"
+              }
+            ]
+          },
+          "kind": "inline",
+          "recipeId": "plain-pasta",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 2,
+          "today": "2026-04-18"
+        },
+        "name": "inline an ingredient that expires today is use-first"
+      },
+      {
+        "expected": {
+          "lines": [
+            "have",
+            "have"
+          ],
+          "rescueCount": 1,
+          "statusLine": "All ingredients available",
+          "tier": "readyNow"
+        },
+        "input": {
+          "content": {
+            "catalog": [
+              {
+                "aliases": [],
+                "artId": "ingredient.lemon",
+                "category": "fruits",
+                "clusterId": "acid",
+                "defaultQuantity": "4",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "lemon",
+                "name": "Lemons",
+                "starter": false,
+                "typicalShelfDays": 21
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.lime",
+                "category": "fruits",
+                "clusterId": "acid",
+                "defaultQuantity": "4",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "lime",
+                "name": "Limes",
+                "starter": false,
+                "typicalShelfDays": 21
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.vinegar",
+                "category": "others",
+                "clusterId": "acid",
+                "defaultQuantity": "500",
+                "defaultUnit": "ml",
+                "defaultZone": "pantry",
+                "id": "vinegar",
+                "name": "White Vinegar",
+                "starter": false,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.milk",
+                "category": "dairy",
+                "clusterId": "milk",
+                "defaultQuantity": "1",
+                "defaultUnit": "L",
+                "defaultZone": "fridge",
+                "id": "milk",
+                "name": "Milk",
+                "starter": true,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.oat-drink",
+                "category": "others",
+                "clusterId": "milk",
+                "defaultQuantity": "1000",
+                "defaultUnit": "ml",
+                "defaultZone": "pantry",
+                "id": "oat-drink",
+                "name": "Oat Drink",
+                "starter": false,
+                "typicalShelfDays": 180
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.garlic",
+                "category": "vegetables",
+                "clusterId": "garlic",
+                "defaultQuantity": "2",
+                "defaultUnit": "pcs",
+                "defaultZone": "pantry",
+                "id": "garlic",
+                "name": "Garlic",
+                "starter": true,
+                "typicalShelfDays": 30
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.garlic-powder",
+                "category": "others",
+                "clusterId": "garlic",
+                "defaultQuantity": "50",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "garlic-powder",
+                "name": "Garlic Powder",
+                "starter": false,
+                "typicalShelfDays": 730
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.pasta",
+                "category": "grains",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "pasta",
+                "name": "Pasta",
+                "starter": true,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.salt",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "salt",
+                "name": "Salt",
+                "starter": true,
+                "typicalShelfDays": 730
+              }
+            ],
+            "recipes": [
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.lemon-pasta",
+                "id": "lemon-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "lemon",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  },
+                  {
+                    "ingredientIds": [
+                      "lemon"
+                    ],
+                    "instruction": "Squeeze the lemon over the pasta and serve.",
+                    "pictureId": "technique.season",
+                    "title": "Add the lemon"
+                  }
+                ],
+                "title": "Lemon Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.lime-pasta",
+                "id": "lime-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "lime",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Lime Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.sour-pasta",
+                "id": "sour-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "lemon",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "lime",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Sour Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.plain-pasta",
+                "id": "plain-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Plain Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.fresh-pasta",
+                "id": "fresh-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "fresh Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.herb-pasta",
+                "id": "herb-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "garlic",
+                    "isOptional": true,
+                    "unit": "cloves"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Herb Pasta",
+                "totalMinutes": 10
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.garlic-pasta",
+                "id": "garlic-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "garlic",
+                    "isOptional": false,
+                    "unit": "cloves"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Wild Garlic Pasta",
+                "totalMinutes": 20
+              }
+            ],
+            "swapClusters": [
+              {
+                "id": "acid",
+                "memberIds": [
+                  "vinegar",
+                  "lemon",
+                  "lime"
+                ],
+                "reasons": [
+                  "Both add sourness in this fixture.",
+                  "Both are used in small amounts."
+                ]
+              },
+              {
+                "id": "milk",
+                "memberIds": [
+                  "milk",
+                  "oat-drink"
+                ],
+                "reasons": [
+                  "Both are a pourable drink in this fixture.",
+                  "Both go into the same dishes."
+                ]
+              },
+              {
+                "id": "garlic",
+                "memberIds": [
+                  "garlic",
+                  "garlic-powder"
+                ],
+                "reasons": [
+                  "Both give a garlic taste in this fixture.",
+                  "Both are used in small amounts."
+                ]
+              }
+            ],
+            "swapFactors": [
+              {
+                "fromId": "lemon",
+                "fromUnit": "pcs",
+                "toAmountPerFromUnit": "15",
+                "toId": "vinegar",
+                "toUnit": "ml"
+              },
+              {
+                "fromId": "lime",
+                "fromUnit": "pcs",
+                "toAmountPerFromUnit": "10",
+                "toId": "vinegar",
+                "toUnit": "ml"
+              },
+              {
+                "fromId": "garlic",
+                "fromUnit": "cloves",
+                "toAmountPerFromUnit": "0.5",
+                "toId": "garlic-powder",
+                "toUnit": "g"
+              }
+            ]
+          },
+          "kind": "inline",
+          "recipeId": "plain-pasta",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-04-20",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 2,
+          "today": "2026-04-18"
+        },
+        "name": "inline an ingredient with 2 days left is use-first"
+      },
+      {
+        "expected": {
+          "lines": [
+            "have",
+            "have"
+          ],
+          "rescueCount": 0,
+          "statusLine": "All ingredients available",
+          "tier": "readyNow"
+        },
+        "input": {
+          "content": {
+            "catalog": [
+              {
+                "aliases": [],
+                "artId": "ingredient.lemon",
+                "category": "fruits",
+                "clusterId": "acid",
+                "defaultQuantity": "4",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "lemon",
+                "name": "Lemons",
+                "starter": false,
+                "typicalShelfDays": 21
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.lime",
+                "category": "fruits",
+                "clusterId": "acid",
+                "defaultQuantity": "4",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "lime",
+                "name": "Limes",
+                "starter": false,
+                "typicalShelfDays": 21
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.vinegar",
+                "category": "others",
+                "clusterId": "acid",
+                "defaultQuantity": "500",
+                "defaultUnit": "ml",
+                "defaultZone": "pantry",
+                "id": "vinegar",
+                "name": "White Vinegar",
+                "starter": false,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.milk",
+                "category": "dairy",
+                "clusterId": "milk",
+                "defaultQuantity": "1",
+                "defaultUnit": "L",
+                "defaultZone": "fridge",
+                "id": "milk",
+                "name": "Milk",
+                "starter": true,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.oat-drink",
+                "category": "others",
+                "clusterId": "milk",
+                "defaultQuantity": "1000",
+                "defaultUnit": "ml",
+                "defaultZone": "pantry",
+                "id": "oat-drink",
+                "name": "Oat Drink",
+                "starter": false,
+                "typicalShelfDays": 180
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.garlic",
+                "category": "vegetables",
+                "clusterId": "garlic",
+                "defaultQuantity": "2",
+                "defaultUnit": "pcs",
+                "defaultZone": "pantry",
+                "id": "garlic",
+                "name": "Garlic",
+                "starter": true,
+                "typicalShelfDays": 30
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.garlic-powder",
+                "category": "others",
+                "clusterId": "garlic",
+                "defaultQuantity": "50",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "garlic-powder",
+                "name": "Garlic Powder",
+                "starter": false,
+                "typicalShelfDays": 730
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.pasta",
+                "category": "grains",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "pasta",
+                "name": "Pasta",
+                "starter": true,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.salt",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "salt",
+                "name": "Salt",
+                "starter": true,
+                "typicalShelfDays": 730
+              }
+            ],
+            "recipes": [
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.lemon-pasta",
+                "id": "lemon-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "lemon",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  },
+                  {
+                    "ingredientIds": [
+                      "lemon"
+                    ],
+                    "instruction": "Squeeze the lemon over the pasta and serve.",
+                    "pictureId": "technique.season",
+                    "title": "Add the lemon"
+                  }
+                ],
+                "title": "Lemon Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.lime-pasta",
+                "id": "lime-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "lime",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Lime Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.sour-pasta",
+                "id": "sour-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "lemon",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "lime",
+                    "isOptional": false,
+                    "unit": "pcs"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Sour Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.plain-pasta",
+                "id": "plain-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Plain Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.fresh-pasta",
+                "id": "fresh-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "fresh Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.herb-pasta",
+                "id": "herb-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "garlic",
+                    "isOptional": true,
+                    "unit": "cloves"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Herb Pasta",
+                "totalMinutes": 10
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.garlic-pasta",
+                "id": "garlic-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "2",
+                    "ingredientId": "garlic",
+                    "isOptional": false,
+                    "unit": "cloves"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Wild Garlic Pasta",
+                "totalMinutes": 20
+              }
+            ],
+            "swapClusters": [
+              {
+                "id": "acid",
+                "memberIds": [
+                  "vinegar",
+                  "lemon",
+                  "lime"
+                ],
+                "reasons": [
+                  "Both add sourness in this fixture.",
+                  "Both are used in small amounts."
+                ]
+              },
+              {
+                "id": "milk",
+                "memberIds": [
+                  "milk",
+                  "oat-drink"
+                ],
+                "reasons": [
+                  "Both are a pourable drink in this fixture.",
+                  "Both go into the same dishes."
+                ]
+              },
+              {
+                "id": "garlic",
+                "memberIds": [
+                  "garlic",
+                  "garlic-powder"
+                ],
+                "reasons": [
+                  "Both give a garlic taste in this fixture.",
+                  "Both are used in small amounts."
+                ]
+              }
+            ],
+            "swapFactors": [
+              {
+                "fromId": "lemon",
+                "fromUnit": "pcs",
+                "toAmountPerFromUnit": "15",
+                "toId": "vinegar",
+                "toUnit": "ml"
+              },
+              {
+                "fromId": "lime",
+                "fromUnit": "pcs",
+                "toAmountPerFromUnit": "10",
+                "toId": "vinegar",
+                "toUnit": "ml"
+              },
+              {
+                "fromId": "garlic",
+                "fromUnit": "cloves",
+                "toAmountPerFromUnit": "0.5",
+                "toId": "garlic-powder",
+                "toUnit": "g"
+              }
+            ]
+          },
+          "kind": "inline",
+          "recipeId": "plain-pasta",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-04-21",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 2,
+          "today": "2026-04-18"
+        },
+        "name": "inline an ingredient with 3 days left is not use-first"
+      },
+      {
+        "expected": {
+          "lines": [
+            "have",
+            "have",
+            "missingOptional",
+            "missingOptional"
+          ],
+          "rescueCount": 0,
+          "statusLine": "Missing: basil (optional), chili (optional)",
+          "tier": "readyNow"
+        },
+        "input": {
+          "content": {
+            "catalog": [
+              {
+                "aliases": [],
+                "artId": "ingredient.pasta",
+                "category": "grains",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "pasta",
+                "name": "Pasta",
+                "starter": true,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.salt",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "salt",
+                "name": "Salt",
+                "starter": true,
+                "typicalShelfDays": 730
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.basil",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "20",
+                "defaultUnit": "g",
+                "defaultZone": "fridge",
+                "id": "basil",
+                "name": "Basil",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.chili",
+                "category": "vegetables",
+                "clusterId": null,
+                "defaultQuantity": "2",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "chili",
+                "name": "Chili",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x1",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x1",
+                "name": "Banana",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x3",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x3",
+                "name": "Apple",
+                "starter": false,
+                "typicalShelfDays": 14
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x2",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x2",
+                "name": "apple",
+                "starter": false,
+                "typicalShelfDays": 14
+              }
+            ],
+            "recipes": [
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.zeta-pasta",
+                "id": "zeta-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "plain Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.alpha-pasta",
+                "id": "alpha-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Plain pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.topped-pasta",
+                "id": "topped-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "5",
+                    "ingredientId": "basil",
+                    "isOptional": true,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "chili",
+                    "isOptional": true,
+                    "unit": "pcs"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Topped Pasta",
+                "totalMinutes": 25
+              }
+            ],
+            "swapClusters": [],
+            "swapFactors": []
+          },
+          "kind": "inline",
+          "recipeId": "topped-pasta",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 2,
+          "today": "2026-04-18"
+        },
+        "name": "inline two optional lines that are missing are both named"
       }
     ],
     "B-09": [
@@ -7067,6 +9912,355 @@
           "today": "2026-04-18"
         },
         "name": "inline: Almost Ready comes before Smart Swap"
+      },
+      {
+        "expected": [
+          "alpha-pasta",
+          "zeta-pasta",
+          "topped-pasta"
+        ],
+        "input": {
+          "content": {
+            "catalog": [
+              {
+                "aliases": [],
+                "artId": "ingredient.pasta",
+                "category": "grains",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "pasta",
+                "name": "Pasta",
+                "starter": true,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.salt",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "salt",
+                "name": "Salt",
+                "starter": true,
+                "typicalShelfDays": 730
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.basil",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "20",
+                "defaultUnit": "g",
+                "defaultZone": "fridge",
+                "id": "basil",
+                "name": "Basil",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.chili",
+                "category": "vegetables",
+                "clusterId": null,
+                "defaultQuantity": "2",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "chili",
+                "name": "Chili",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x1",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x1",
+                "name": "Banana",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x3",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x3",
+                "name": "Apple",
+                "starter": false,
+                "typicalShelfDays": 14
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x2",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x2",
+                "name": "apple",
+                "starter": false,
+                "typicalShelfDays": 14
+              }
+            ],
+            "recipes": [
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.zeta-pasta",
+                "id": "zeta-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "plain Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.alpha-pasta",
+                "id": "alpha-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Plain pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.topped-pasta",
+                "id": "topped-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "5",
+                    "ingredientId": "basil",
+                    "isOptional": true,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "chili",
+                    "isOptional": true,
+                    "unit": "pcs"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Topped Pasta",
+                "totalMinutes": 25
+              }
+            ],
+            "swapClusters": [],
+            "swapFactors": []
+          },
+          "kind": "inline",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-06-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            }
+          ],
+          "today": "2026-04-18"
+        },
+        "name": "inline: the same title in lower case and the same minutes: the id decides, whatever the authored order"
+      },
+      {
+        "expected": [
+          {
+            "tier": "readyNow",
+            "title": "Ready Now"
+          },
+          {
+            "tier": "almostReady",
+            "title": "Almost Ready"
+          },
+          {
+            "tier": "smartSwap",
+            "title": "Smart Swap"
+          }
+        ],
+        "input": {
+          "kind": "tierTitles"
+        },
+        "name": "the headings of the three tabs, in tier order"
+      },
+      {
+        "expected": "Ready Now (1)",
+        "input": {
+          "count": 1,
+          "kind": "tierTab",
+          "tier": "readyNow"
+        },
+        "name": "tab label readyNow 1"
+      },
+      {
+        "expected": "Ready Now (2)",
+        "input": {
+          "count": 2,
+          "kind": "tierTab",
+          "tier": "readyNow"
+        },
+        "name": "tab label readyNow 2"
+      },
+      {
+        "expected": "Ready Now (12)",
+        "input": {
+          "count": 12,
+          "kind": "tierTab",
+          "tier": "readyNow"
+        },
+        "name": "tab label readyNow 12"
+      },
+      {
+        "expected": "Almost Ready (1)",
+        "input": {
+          "count": 1,
+          "kind": "tierTab",
+          "tier": "almostReady"
+        },
+        "name": "tab label almostReady 1"
+      },
+      {
+        "expected": "Almost Ready (2)",
+        "input": {
+          "count": 2,
+          "kind": "tierTab",
+          "tier": "almostReady"
+        },
+        "name": "tab label almostReady 2"
+      },
+      {
+        "expected": "Almost Ready (12)",
+        "input": {
+          "count": 12,
+          "kind": "tierTab",
+          "tier": "almostReady"
+        },
+        "name": "tab label almostReady 12"
+      },
+      {
+        "expected": "Smart Swap (1)",
+        "input": {
+          "count": 1,
+          "kind": "tierTab",
+          "tier": "smartSwap"
+        },
+        "name": "tab label smartSwap 1"
+      },
+      {
+        "expected": "Smart Swap (2)",
+        "input": {
+          "count": 2,
+          "kind": "tierTab",
+          "tier": "smartSwap"
+        },
+        "name": "tab label smartSwap 2"
+      },
+      {
+        "expected": "Smart Swap (12)",
+        "input": {
+          "count": 12,
+          "kind": "tierTab",
+          "tier": "smartSwap"
+        },
+        "name": "tab label smartSwap 12"
       }
     ],
     "B-10": [
@@ -9218,6 +12412,40 @@
       },
       {
         "expected": [
+          "00000000-0000-4000-8000-000000000005"
+        ],
+        "input": {
+          "kind": "search",
+          "kitchen": "K1",
+          "text": "\r\noil\r\n",
+          "zone": null
+        },
+        "name": "search '\\r\\noil\\r\\n' None"
+      },
+      {
+        "expected": [
+          "00000000-0000-4000-8000-000000000005"
+        ],
+        "input": {
+          "kind": "search",
+          "kitchen": "K1",
+          "text": "oil\r",
+          "zone": "pantry"
+        },
+        "name": "search 'oil\\r' 'pantry'"
+      },
+      {
+        "expected": [],
+        "input": {
+          "kind": "search",
+          "kitchen": "K1",
+          "text": " oil",
+          "zone": null
+        },
+        "name": "search '\\xa0oil' None"
+      },
+      {
+        "expected": [
           "00000000-0000-4000-8000-000000000033",
           "00000000-0000-4000-8000-000000000032",
           "00000000-0000-4000-8000-000000000031"
@@ -10750,6 +13978,914 @@
           "after": [
             {
               "id": "00000000-0000-4000-8000-000000000001",
+              "quantity": "200",
+              "startingQuantity": "500",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "quantity": "50",
+              "startingQuantity": "450",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "quantity": "0.97",
+              "startingQuantity": "1",
+              "unit": "L"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000004",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000005",
+              "quantity": "10",
+              "startingQuantity": "20",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "quantity": "499",
+              "startingQuantity": "500",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000007",
+              "quantity": "48",
+              "startingQuantity": "50",
+              "unit": "g"
+            }
+          ],
+          "events": [
+            {
+              "daysLeftAtEvent": 20,
+              "ingredientId": "garlic",
+              "outcome": "used",
+              "quantity": "1",
+              "source": "cook",
+              "unit": "pcs"
+            }
+          ],
+          "proposals": [
+            {
+              "amount": "300",
+              "kind": "amount",
+              "line": 0,
+              "unit": "g",
+              "youHave": "You have 500 g"
+            },
+            {
+              "amount": "400",
+              "kind": "amount",
+              "line": 1,
+              "unit": "g",
+              "youHave": "You have 450 g"
+            },
+            {
+              "amount": "30",
+              "kind": "amount",
+              "line": 2,
+              "unit": "ml",
+              "youHave": "You have 1000 ml"
+            },
+            {
+              "amount": null,
+              "kind": "presence",
+              "line": 3,
+              "unit": "cloves",
+              "youHave": "You have 2 pcs"
+            },
+            {
+              "amount": "10",
+              "kind": "amount",
+              "line": 4,
+              "unit": "g",
+              "youHave": "You have 20 g"
+            },
+            {
+              "amount": "1",
+              "kind": "amount",
+              "line": 5,
+              "unit": "g",
+              "youHave": "You have 500 g"
+            },
+            {
+              "amount": "2",
+              "kind": "amount",
+              "line": 6,
+              "unit": "g",
+              "youHave": "You have 50 g"
+            }
+          ]
+        },
+        "input": {
+          "baseServings": 3,
+          "lines": [
+            {
+              "amount": "300",
+              "ingredientId": "pasta",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "400",
+              "ingredientId": "tomato",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "30",
+              "ingredientId": "olive-oil",
+              "isOptional": false,
+              "unit": "ml"
+            },
+            {
+              "amount": "2",
+              "ingredientId": "garlic",
+              "isOptional": false,
+              "unit": "cloves"
+            },
+            {
+              "amount": "10",
+              "ingredientId": "basil",
+              "isOptional": true,
+              "unit": "g"
+            },
+            {
+              "amount": "1",
+              "ingredientId": "salt",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "2",
+              "ingredientId": "pepper",
+              "isOptional": false,
+              "unit": "g"
+            }
+          ],
+          "presenceOn": [
+            "00000000-0000-4000-8000-000000000014"
+          ],
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "450",
+              "startingQuantity": "450",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000003",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000005",
+              "ingredientId": "basil",
+              "notes": "",
+              "quantity": "20",
+              "startingQuantity": "20",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:06:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000006",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:07:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000007",
+              "ingredientId": "pepper",
+              "notes": "",
+              "quantity": "50",
+              "startingQuantity": "50",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:09:00Z",
+              "expiryDate": "2026-05-08",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000004",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2026-05-08",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000014",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 3,
+          "today": "2026-04-18"
+        },
+        "name": "presence: one expiry, the earlier addedAt is offered, although its id is larger"
+      },
+      {
+        "expected": {
+          "after": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "quantity": "200",
+              "startingQuantity": "500",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "quantity": "50",
+              "startingQuantity": "450",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "quantity": "0.97",
+              "startingQuantity": "1",
+              "unit": "L"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000005",
+              "quantity": "10",
+              "startingQuantity": "20",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "quantity": "499",
+              "startingQuantity": "500",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000007",
+              "quantity": "48",
+              "startingQuantity": "50",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000014",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs"
+            }
+          ],
+          "events": [
+            {
+              "daysLeftAtEvent": 20,
+              "ingredientId": "garlic",
+              "outcome": "used",
+              "quantity": "1",
+              "source": "cook",
+              "unit": "pcs"
+            }
+          ],
+          "proposals": [
+            {
+              "amount": "300",
+              "kind": "amount",
+              "line": 0,
+              "unit": "g",
+              "youHave": "You have 500 g"
+            },
+            {
+              "amount": "400",
+              "kind": "amount",
+              "line": 1,
+              "unit": "g",
+              "youHave": "You have 450 g"
+            },
+            {
+              "amount": "30",
+              "kind": "amount",
+              "line": 2,
+              "unit": "ml",
+              "youHave": "You have 1000 ml"
+            },
+            {
+              "amount": null,
+              "kind": "presence",
+              "line": 3,
+              "unit": "cloves",
+              "youHave": "You have 2 pcs"
+            },
+            {
+              "amount": "10",
+              "kind": "amount",
+              "line": 4,
+              "unit": "g",
+              "youHave": "You have 20 g"
+            },
+            {
+              "amount": "1",
+              "kind": "amount",
+              "line": 5,
+              "unit": "g",
+              "youHave": "You have 500 g"
+            },
+            {
+              "amount": "2",
+              "kind": "amount",
+              "line": 6,
+              "unit": "g",
+              "youHave": "You have 50 g"
+            }
+          ]
+        },
+        "input": {
+          "baseServings": 3,
+          "lines": [
+            {
+              "amount": "300",
+              "ingredientId": "pasta",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "400",
+              "ingredientId": "tomato",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "30",
+              "ingredientId": "olive-oil",
+              "isOptional": false,
+              "unit": "ml"
+            },
+            {
+              "amount": "2",
+              "ingredientId": "garlic",
+              "isOptional": false,
+              "unit": "cloves"
+            },
+            {
+              "amount": "10",
+              "ingredientId": "basil",
+              "isOptional": true,
+              "unit": "g"
+            },
+            {
+              "amount": "1",
+              "ingredientId": "salt",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "2",
+              "ingredientId": "pepper",
+              "isOptional": false,
+              "unit": "g"
+            }
+          ],
+          "presenceOn": [
+            "00000000-0000-4000-8000-000000000004"
+          ],
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "450",
+              "startingQuantity": "450",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000003",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000005",
+              "ingredientId": "basil",
+              "notes": "",
+              "quantity": "20",
+              "startingQuantity": "20",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:06:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000006",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:07:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000007",
+              "ingredientId": "pepper",
+              "notes": "",
+              "quantity": "50",
+              "startingQuantity": "50",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-08",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000014",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-08",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000004",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 3,
+          "today": "2026-04-18"
+        },
+        "name": "presence: one expiry and one addedAt, the smaller id is offered, whatever the order of the list"
+      },
+      {
+        "expected": {
+          "after": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
+              "quantity": "200",
+              "startingQuantity": "500",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "quantity": "50",
+              "startingQuantity": "450",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000003",
+              "quantity": "2",
+              "startingQuantity": "2",
+              "unit": "pcs"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000005",
+              "quantity": "10",
+              "startingQuantity": "20",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000006",
+              "quantity": "499",
+              "startingQuantity": "500",
+              "unit": "g"
+            },
+            {
+              "id": "00000000-0000-4000-8000-000000000007",
+              "quantity": "48",
+              "startingQuantity": "50",
+              "unit": "g"
+            }
+          ],
+          "events": [
+            {
+              "daysLeftAtEvent": 25,
+              "ingredientId": "olive-oil",
+              "outcome": "used",
+              "quantity": "0.97",
+              "source": "cook",
+              "unit": "L"
+            }
+          ],
+          "proposals": [
+            {
+              "amount": "300",
+              "kind": "amount",
+              "line": 0,
+              "unit": "g",
+              "youHave": "You have 500 g"
+            },
+            {
+              "amount": "400",
+              "kind": "amount",
+              "line": 1,
+              "unit": "g",
+              "youHave": "You have 450 g"
+            },
+            {
+              "amount": "30",
+              "kind": "amount",
+              "line": 2,
+              "unit": "ml",
+              "youHave": "You have 1000 ml"
+            },
+            {
+              "amount": null,
+              "kind": "presence",
+              "line": 3,
+              "unit": "cloves",
+              "youHave": "You have 2 pcs"
+            },
+            {
+              "amount": "10",
+              "kind": "amount",
+              "line": 4,
+              "unit": "g",
+              "youHave": "You have 20 g"
+            },
+            {
+              "amount": "1",
+              "kind": "amount",
+              "line": 5,
+              "unit": "g",
+              "youHave": "You have 500 g"
+            },
+            {
+              "amount": "2",
+              "kind": "amount",
+              "line": 6,
+              "unit": "g",
+              "youHave": "You have 50 g"
+            }
+          ]
+        },
+        "input": {
+          "baseServings": 3,
+          "lines": [
+            {
+              "amount": "300",
+              "ingredientId": "pasta",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "400",
+              "ingredientId": "tomato",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "30",
+              "ingredientId": "olive-oil",
+              "isOptional": false,
+              "unit": "ml"
+            },
+            {
+              "amount": "2",
+              "ingredientId": "garlic",
+              "isOptional": false,
+              "unit": "cloves"
+            },
+            {
+              "amount": "10",
+              "ingredientId": "basil",
+              "isOptional": true,
+              "unit": "g"
+            },
+            {
+              "amount": "1",
+              "ingredientId": "salt",
+              "isOptional": false,
+              "unit": "g"
+            },
+            {
+              "amount": "2",
+              "ingredientId": "pepper",
+              "isOptional": false,
+              "unit": "g"
+            }
+          ],
+          "presenceOn": [
+            "00000000-0000-4000-8000-000000000003"
+          ],
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "450",
+              "startingQuantity": "450",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000003",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000005",
+              "ingredientId": "basil",
+              "notes": "",
+              "quantity": "20",
+              "startingQuantity": "20",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:06:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000006",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:07:00Z",
+              "expiryDate": "2026-05-13",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000007",
+              "ingredientId": "pepper",
+              "notes": "",
+              "quantity": "50",
+              "startingQuantity": "50",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2026-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000003",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "2",
+              "startingQuantity": "2",
+              "unit": "pcs",
+              "zone": "pantry"
+            }
+          ],
+          "servings": 3,
+          "today": "2026-04-18"
+        },
+        "name": "presence: a row that expires today is offered and is in the line"
+      },
+      {
+        "expected": {
+          "after": [
+            {
+              "id": "00000000-0000-4000-8000-000000000012",
+              "quantity": "2",
+              "startingQuantity": "2",
+              "unit": "pcs"
+            }
+          ],
+          "events": [
+            {
+              "daysLeftAtEvent": 7,
+              "ingredientId": "tomato",
+              "outcome": "used",
+              "quantity": "100",
+              "source": "cook",
+              "unit": "g"
+            }
+          ],
+          "proposals": [
+            {
+              "amount": null,
+              "kind": "presence",
+              "line": 0,
+              "unit": "g",
+              "youHave": "You have 100 g and 2 pcs"
+            }
+          ]
+        },
+        "input": {
+          "baseServings": 3,
+          "lines": [
+            {
+              "amount": "300",
+              "ingredientId": "tomato",
+              "isOptional": false,
+              "unit": "g"
+            }
+          ],
+          "presenceOn": [
+            "00000000-0000-4000-8000-000000000011"
+          ],
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:11:00Z",
+              "expiryDate": "2026-04-25",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000011",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "100",
+              "startingQuantity": "100",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:12:00Z",
+              "expiryDate": "2026-04-25",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000012",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "2",
+              "startingQuantity": "2",
+              "unit": "pcs",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 3,
+          "today": "2026-04-18"
+        },
+        "name": "100 g and 2 pcs against 300 g: one row in another kind makes a presence line, offered on the first row"
+      },
+      {
+        "expected": {
+          "after": [
+            {
+              "id": "00000000-0000-4000-8000-000000000022",
+              "quantity": "150",
+              "startingQuantity": "200",
+              "unit": "g"
+            }
+          ],
+          "events": [
+            {
+              "daysLeftAtEvent": 2,
+              "ingredientId": "tomato",
+              "outcome": "used",
+              "quantity": "250",
+              "source": "cook",
+              "unit": "g"
+            }
+          ],
+          "proposals": [
+            {
+              "amount": "300",
+              "kind": "amount",
+              "line": 0,
+              "unit": "g",
+              "youHave": "You have 450 g"
+            }
+          ]
+        },
+        "input": {
+          "baseServings": 3,
+          "lines": [
+            {
+              "amount": "300",
+              "ingredientId": "tomato",
+              "isOptional": false,
+              "unit": "g"
+            }
+          ],
+          "presenceOn": [],
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:09:00Z",
+              "expiryDate": "2026-04-20",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000022",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "200",
+              "startingQuantity": "200",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:09:00Z",
+              "expiryDate": "2026-04-20",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000021",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "250",
+              "startingQuantity": "250",
+              "unit": "g",
+              "zone": "fridge"
+            }
+          ],
+          "servings": 3,
+          "today": "2026-04-18"
+        },
+        "name": "one expiry and one addedAt: the row with the smaller id is reduced first, whatever the order of the list"
+      },
+      {
+        "expected": {
+          "after": [
+            {
+              "id": "00000000-0000-4000-8000-000000000001",
               "quantity": "300",
               "startingQuantity": "500",
               "unit": "g"
@@ -12101,6 +16237,113 @@
         "name": "empty kitchen"
       },
       {
+        "expected": {
+          "reminderMinuteOfDay": 1080
+        },
+        "input": {
+          "kind": "defaults"
+        },
+        "name": "the reminder time of a new install"
+      },
+      {
+        "expected": [
+          {
+            "body": "Close to their date: apple and Banana.",
+            "identifier": "digest-2026-04-18",
+            "title": "Use these first"
+          },
+          {
+            "body": "Close to their date: apple and Banana.",
+            "identifier": "digest-2026-04-19",
+            "title": "Use these first"
+          }
+        ],
+        "input": {
+          "kind": "rows",
+          "nowMinuteOfDay": 540,
+          "reminderMinuteOfDay": 1080,
+          "rows": [
+            {
+              "addedAt": "2026-04-10T09:31:00Z",
+              "customName": "Banana",
+              "expiryDate": "2026-04-19",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000091",
+              "ingredientId": null,
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T09:32:00Z",
+              "customName": "apple",
+              "expiryDate": "2026-04-19",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000092",
+              "ingredientId": null,
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "fridge"
+            }
+          ],
+          "today": "2026-04-18"
+        },
+        "name": "inline: the names of a day are ordered without regard to capital letters"
+      },
+      {
+        "expected": [
+          {
+            "body": "Close to its date: Milk.",
+            "identifier": "digest-2026-04-18",
+            "title": "Use these first"
+          },
+          {
+            "body": "Close to its date: Milk.",
+            "identifier": "digest-2026-04-19",
+            "title": "Use these first"
+          }
+        ],
+        "input": {
+          "kind": "rows",
+          "nowMinuteOfDay": 540,
+          "reminderMinuteOfDay": 1080,
+          "rows": [
+            {
+              "addedAt": "2026-04-10T09:33:00Z",
+              "customName": "milk",
+              "expiryDate": "2026-04-19",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000093",
+              "ingredientId": null,
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T09:34:00Z",
+              "customName": "Milk",
+              "expiryDate": "2026-04-19",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000094",
+              "ingredientId": null,
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "pcs",
+              "zone": "fridge"
+            }
+          ],
+          "today": "2026-04-18"
+        },
+        "name": "inline: two spellings of one name: the one with the capital letter is written, whatever the order of the list"
+      },
+      {
         "expected": [
           {
             "body": "Close to their date: Eggs and Tomatoes.",
@@ -12602,6 +16845,139 @@
       },
       {
         "expected": {
+          "line": "Uses your pasta and tomatoes",
+          "recipeId": "tomato-pasta"
+        },
+        "input": {
+          "kind": "cookNextRows",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:01:00Z",
+              "expiryDate": "2026-04-19",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000001",
+              "ingredientId": "pasta",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:02:00Z",
+              "expiryDate": "2026-04-19",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000002",
+              "ingredientId": "tomato",
+              "notes": "",
+              "quantity": "450",
+              "startingQuantity": "450",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000003",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:04:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000004",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "2",
+              "startingQuantity": "2",
+              "unit": "pcs",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000005",
+              "ingredientId": "basil",
+              "notes": "",
+              "quantity": "20",
+              "startingQuantity": "20",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:06:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000006",
+              "ingredientId": "salt",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:07:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000007",
+              "ingredientId": "pepper",
+              "notes": "",
+              "quantity": "50",
+              "startingQuantity": "50",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:08:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000008",
+              "ingredientId": "chicken",
+              "notes": "",
+              "quantity": "400",
+              "startingQuantity": "400",
+              "unit": "g",
+              "zone": "fridge"
+            },
+            {
+              "addedAt": "2026-04-10T08:09:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000009",
+              "ingredientId": "rice",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "g",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:10:00Z",
+              "expiryDate": "2027-04-18",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000010",
+              "ingredientId": "broccoli",
+              "notes": "",
+              "quantity": "300",
+              "startingQuantity": "300",
+              "unit": "g",
+              "zone": "fridge"
+            }
+          ],
+          "today": "2026-04-18"
+        },
+        "name": "cook-next with two rescued ingredients"
+      },
+      {
+        "expected": {
           "line": "Uses your pasta, tomatoes and 1 more",
           "recipeId": "tomato-pasta"
         },
@@ -12752,6 +17128,14 @@
         "name": "idle 45"
       },
       {
+        "expected": "59 sec",
+        "input": {
+          "kind": "idle",
+          "seconds": 59
+        },
+        "name": "idle 59"
+      },
+      {
         "expected": "1 min",
         "input": {
           "kind": "idle",
@@ -12760,12 +17144,36 @@
         "name": "idle 60"
       },
       {
+        "expected": "1 min 1 sec",
+        "input": {
+          "kind": "idle",
+          "seconds": 61
+        },
+        "name": "idle 61"
+      },
+      {
         "expected": "1 min 30 sec",
         "input": {
           "kind": "idle",
           "seconds": 90
         },
         "name": "idle 90"
+      },
+      {
+        "expected": "1 min 59 sec",
+        "input": {
+          "kind": "idle",
+          "seconds": 119
+        },
+        "name": "idle 119"
+      },
+      {
+        "expected": "2 min",
+        "input": {
+          "kind": "idle",
+          "seconds": 120
+        },
+        "name": "idle 120"
       },
       {
         "expected": "8 min",
@@ -12792,6 +17200,14 @@
         "name": "idle 3540"
       },
       {
+        "expected": "59 min 59 sec",
+        "input": {
+          "kind": "idle",
+          "seconds": 3599
+        },
+        "name": "idle 3599"
+      },
+      {
         "expected": "1 h",
         "input": {
           "kind": "idle",
@@ -12800,12 +17216,28 @@
         "name": "idle 3600"
       },
       {
+        "expected": "1 h 1 min",
+        "input": {
+          "kind": "idle",
+          "seconds": 3660
+        },
+        "name": "idle 3660"
+      },
+      {
         "expected": "1 h 5 min",
         "input": {
           "kind": "idle",
           "seconds": 3900
         },
         "name": "idle 3900"
+      },
+      {
+        "expected": "1 h 59 min",
+        "input": {
+          "kind": "idle",
+          "seconds": 7140
+        },
+        "name": "idle 7140"
       },
       {
         "expected": "2 h",
@@ -12822,6 +17254,44 @@
           "seconds": 7500
         },
         "name": "idle 7500"
+      },
+      {
+        "expected": "24 h",
+        "input": {
+          "kind": "idle",
+          "seconds": 86400
+        },
+        "name": "idle 86400"
+      },
+      {
+        "expected": {
+          "fill": 0.0,
+          "label": "08:05 left",
+          "remaining": 485
+        },
+        "input": {
+          "durationSeconds": 480,
+          "kind": "reading",
+          "now": 995,
+          "plusMinutes": 0,
+          "startedAt": 1000
+        },
+        "name": "timer 480 at +-5"
+      },
+      {
+        "expected": {
+          "fill": 0.0,
+          "label": "09:05 left",
+          "remaining": 545
+        },
+        "input": {
+          "durationSeconds": 480,
+          "kind": "reading",
+          "now": 995,
+          "plusMinutes": 1,
+          "startedAt": 1000
+        },
+        "name": "timer 480 +1 min at +-5"
       },
       {
         "expected": {
@@ -14100,6 +18570,17 @@
       },
       {
         "expected": {
+          "down": "8.5",
+          "up": "10.5"
+        },
+        "input": {
+          "unit": "g",
+          "value": "9.5"
+        },
+        "name": "stepper 9.5 g"
+      },
+      {
+        "expected": {
           "down": "9",
           "up": "20"
         },
@@ -14108,6 +18589,17 @@
           "value": "10"
         },
         "name": "stepper 10 g"
+      },
+      {
+        "expected": {
+          "down": "0.5",
+          "up": "20.5"
+        },
+        "input": {
+          "unit": "g",
+          "value": "10.5"
+        },
+        "name": "stepper 10.5 g"
       },
       {
         "expected": {
@@ -14130,6 +18622,28 @@
           "value": "15"
         },
         "name": "stepper 15 g"
+      },
+      {
+        "expected": {
+          "down": "9",
+          "up": "29"
+        },
+        "input": {
+          "unit": "g",
+          "value": "19"
+        },
+        "name": "stepper 19 g"
+      },
+      {
+        "expected": {
+          "down": "10",
+          "up": "30"
+        },
+        "input": {
+          "unit": "g",
+          "value": "20"
+        },
+        "name": "stepper 20 g"
       },
       {
         "expected": {
@@ -14221,6 +18735,17 @@
       },
       {
         "expected": {
+          "down": "0.2",
+          "up": "0.4"
+        },
+        "input": {
+          "unit": "L",
+          "value": "0.3"
+        },
+        "name": "stepper 0.3 L"
+      },
+      {
+        "expected": {
           "down": "0.9",
           "up": "1.1"
         },
@@ -14273,6 +18798,17 @@
           "value": "1"
         },
         "name": "stepper 1 pcs"
+      },
+      {
+        "expected": {
+          "down": "1",
+          "up": "2"
+        },
+        "input": {
+          "unit": "pcs",
+          "value": "1.5"
+        },
+        "name": "stepper 1.5 pcs"
       },
       {
         "expected": {
@@ -14372,9 +18908,25 @@
         "expected": "a b",
         "input": {
           "kind": "fact",
+          "raw": "a\u001fb"
+        },
+        "name": "fact 'a\\x1fb' (3 scalars)"
+      },
+      {
+        "expected": "a b",
+        "input": {
+          "kind": "fact",
           "raw": "ab"
         },
         "name": "fact 'a\\x7fb' (3 scalars)"
+      },
+      {
+        "expected": "ab",
+        "input": {
+          "kind": "fact",
+          "raw": "ab"
+        },
+        "name": "fact 'a\\x80b' (3 scalars)"
       },
       {
         "expected": "café",
@@ -14423,6 +18975,38 @@
           "raw": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
         },
         "name": "fact 'xxxxxxxxxxxx' (100 scalars)"
+      },
+      {
+        "expected": " iPhone ",
+        "input": {
+          "kind": "fact",
+          "raw": " iPhone "
+        },
+        "name": "fact '\\xa0iPhone\\xa0' (8 scalars)"
+      },
+      {
+        "expected": " x",
+        "input": {
+          "kind": "fact",
+          "raw": " x"
+        },
+        "name": "fact '\\u2003x' (2 scalars)"
+      },
+      {
+        "expected": "Zebra Z",
+        "input": {
+          "kind": "fact",
+          "raw": "Zebra Z"
+        },
+        "name": "fact 'Zebra Z' (7 scalars)"
+      },
+      {
+        "expected": "Z",
+        "input": {
+          "kind": "fact",
+          "raw": " Z "
+        },
+        "name": "fact ' Z ' (3 scalars)"
       },
       {
         "expected": "hello",
@@ -14535,6 +19119,30 @@
           "raw": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy z"
         },
         "name": "note 'yyyyyyyyyyyy' (501 scalars)"
+      },
+      {
+        "expected": " note ",
+        "input": {
+          "kind": "note",
+          "raw": " note "
+        },
+        "name": "note '\\xa0note\\xa0' (6 scalars)"
+      },
+      {
+        "expected": "\fnote\f",
+        "input": {
+          "kind": "note",
+          "raw": "\fnote\f"
+        },
+        "name": "note '\\x0cnote\\x0c' (6 scalars)"
+      },
+      {
+        "expected": "Zebra Z",
+        "input": {
+          "kind": "note",
+          "raw": "Zebra Z"
+        },
+        "name": "note 'Zebra Z' (7 scalars)"
       },
       {
         "expected": {
@@ -15507,6 +20115,302 @@
           }
         },
         "name": "report: a boolean is not a count"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: unknown\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 812 MB\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 812,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": -721
+          }
+        },
+        "name": "report: a zone one minute past the west end reads unknown"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC+14:00\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 812 MB\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 812,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": 840
+          }
+        },
+        "name": "report: the zone at the east end"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC-00:01\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 812 MB\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 812,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": -1
+          }
+        },
+        "name": "report: a zone of one minute west of UTC"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC+00:59\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 812 MB\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 812,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": 59
+          }
+        },
+        "name": "report: a zone of 59 minutes east of UTC"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC+00:00\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 812 MB\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 812,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": 0
+          }
+        },
+        "name": "report: no offset from UTC"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC+01:00\nNotifications: authorized\nAlarms: denied\nReminder: unknown\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 812 MB\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 812,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": -1,
+            "textSize": "large",
+            "tzOffsetMinutes": 60
+          }
+        },
+        "name": "report: a reminder below zero reads unknown"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC+01:00\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: 0 MB\nItems: 0\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": 0,
+            "items": 0,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": 60
+          }
+        },
+        "name": "report: zero is a count and a size"
+      },
+      {
+        "expected": {
+          "text": "FOODSAFE-REPORT 1\nApp: 1.0.0 (57)\nChannel: testflight\nDevice: iPhone16,2\nSystem: iOS 26.1 (23B85)\nCalendar: gregorian\nTime zone: UTC+01:00\nNotifications: authorized\nAlarms: denied\nReminder: on 18:00\nText size: large\nReduce Motion: off\nLow Power Mode: on\nStorage free: unknown\nItems: 23\nDiagnostics: included (2 files, 27432 bytes)\nEvents: 3\n2026-04-18T09:21:07Z app.launch\n2026-04-18T09:21:09Z alarm.auth denied\n2026-04-18T09:22:31Z timer.finish 2\nNote: The timer did not ring."
+        },
+        "input": {
+          "kind": "report",
+          "report": {
+            "alarms": "denied",
+            "appVersion": "1.0.0",
+            "build": "57",
+            "calendar": "gregorian",
+            "channel": "testflight",
+            "deviceModel": "iPhone16,2",
+            "diagnosticSizes": [
+              18432,
+              9000
+            ],
+            "eventLines": [
+              "2026-04-18T09:21:07Z app.launch",
+              "2026-04-18T09:21:09Z alarm.auth denied",
+              "2026-04-18T09:22:31Z timer.finish 2"
+            ],
+            "freeMB": -1,
+            "items": 23,
+            "lowPower": true,
+            "note": "The timer did not ring.",
+            "notifications": "authorized",
+            "osBuild": "23B85",
+            "osVersion": "26.1",
+            "reduceMotion": false,
+            "reminderMinute": 1080,
+            "textSize": "large",
+            "tzOffsetMinutes": 60
+          }
+        },
+        "name": "report: a negative free space reads unknown"
       }
     ],
     "B-26": [
@@ -15709,6 +20613,30 @@
           "raw": "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"
         },
         "name": "detail 'ZZZZZZZZZZZZ' (65 scalars)"
+      },
+      {
+        "expected": "----------",
+        "input": {
+          "kind": "detail",
+          "raw": "/@[`{ ~+,;"
+        },
+        "name": "detail '/@[`{ ~+,;' (10 scalars)"
+      },
+      {
+        "expected": "--",
+        "input": {
+          "kind": "detail",
+          "raw": "٣Ａ"
+        },
+        "name": "detail '٣Ａ' (2 scalars)"
+      },
+      {
+        "expected": "-",
+        "input": {
+          "kind": "detail",
+          "raw": "ß"
+        },
+        "name": "detail 'ß' (1 scalars)"
       },
       {
         "expected": "2026-04-18T09:21:07Z alarm.schedule ok",
@@ -17233,6 +22161,231 @@
     ],
     "B-27": [
       {
+        "expected": [
+          "x2",
+          "x3",
+          "x1",
+          "basil",
+          "pasta",
+          "salt"
+        ],
+        "input": {
+          "content": {
+            "catalog": [
+              {
+                "aliases": [],
+                "artId": "ingredient.pasta",
+                "category": "grains",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "pasta",
+                "name": "Pasta",
+                "starter": true,
+                "typicalShelfDays": 365
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.salt",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "500",
+                "defaultUnit": "g",
+                "defaultZone": "pantry",
+                "id": "salt",
+                "name": "Salt",
+                "starter": true,
+                "typicalShelfDays": 730
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.basil",
+                "category": "others",
+                "clusterId": null,
+                "defaultQuantity": "20",
+                "defaultUnit": "g",
+                "defaultZone": "fridge",
+                "id": "basil",
+                "name": "Basil",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.chili",
+                "category": "vegetables",
+                "clusterId": null,
+                "defaultQuantity": "2",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "chili",
+                "name": "Chili",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x1",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x1",
+                "name": "Banana",
+                "starter": false,
+                "typicalShelfDays": 7
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x3",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x3",
+                "name": "Apple",
+                "starter": false,
+                "typicalShelfDays": 14
+              },
+              {
+                "aliases": [],
+                "artId": "ingredient.x2",
+                "category": "fruits",
+                "clusterId": null,
+                "defaultQuantity": "6",
+                "defaultUnit": "pcs",
+                "defaultZone": "fridge",
+                "id": "x2",
+                "name": "apple",
+                "starter": false,
+                "typicalShelfDays": 14
+              }
+            ],
+            "recipes": [
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.zeta-pasta",
+                "id": "zeta-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "plain Pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.alpha-pasta",
+                "id": "alpha-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Plain pasta",
+                "totalMinutes": 20
+              },
+              {
+                "baseServings": 2,
+                "heroArtId": "recipe.topped-pasta",
+                "id": "topped-pasta",
+                "ingredients": [
+                  {
+                    "amount": "200",
+                    "ingredientId": "pasta",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "salt",
+                    "isOptional": false,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "5",
+                    "ingredientId": "basil",
+                    "isOptional": true,
+                    "unit": "g"
+                  },
+                  {
+                    "amount": "1",
+                    "ingredientId": "chili",
+                    "isOptional": true,
+                    "unit": "pcs"
+                  }
+                ],
+                "steps": [
+                  {
+                    "ingredientIds": [
+                      "pasta",
+                      "salt"
+                    ],
+                    "instruction": "Boil the pasta in salted water until tender.",
+                    "pictureId": "technique.boil",
+                    "timerSeconds": 600,
+                    "title": "Cook the pasta"
+                  }
+                ],
+                "title": "Topped Pasta",
+                "totalMinutes": 25
+              }
+            ],
+            "swapClusters": [],
+            "swapFactors": []
+          },
+          "kind": "search",
+          "query": "a"
+        },
+        "name": "search 'a' with two names that differ only in a capital letter"
+      },
+      {
         "expected": [],
         "input": {
           "kind": "search",
@@ -17466,6 +22619,42 @@
       },
       {
         "expected": [
+          "egg"
+        ],
+        "input": {
+          "kind": "search",
+          "query": "\r\negg\r\n"
+        },
+        "name": "search '\\r\\negg\\r\\n'"
+      },
+      {
+        "expected": [
+          "egg"
+        ],
+        "input": {
+          "kind": "search",
+          "query": "egg\r"
+        },
+        "name": "search 'egg\\r'"
+      },
+      {
+        "expected": [],
+        "input": {
+          "kind": "search",
+          "query": " egg"
+        },
+        "name": "search '\\xa0egg'"
+      },
+      {
+        "expected": [],
+        "input": {
+          "kind": "search",
+          "query": "\fegg"
+        },
+        "name": "search '\\x0cegg'"
+      },
+      {
+        "expected": [
           "broccoli",
           "carrot",
           "garlic",
@@ -17641,6 +22830,22 @@
           "query": "olive"
         },
         "name": "custom row 'olive'"
+      },
+      {
+        "expected": "Zzz",
+        "input": {
+          "kind": "custom",
+          "query": "\r\nZzz\r\n"
+        },
+        "name": "custom row '\\r\\nZzz\\r\\n'"
+      },
+      {
+        "expected": " Zzz",
+        "input": {
+          "kind": "custom",
+          "query": " Zzz"
+        },
+        "name": "custom row '\\xa0Zzz'"
       },
       {
         "expected": "about 1 day",
@@ -18161,6 +23366,74 @@
           ]
         },
         "name": "you have: one date and one instant: the earlier added row decides the unit"
+      },
+      {
+        "expected": "You have 1.5 L",
+        "input": {
+          "ingredientId": "olive-oil",
+          "kind": "owned",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:03:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000072",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:09:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000071",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "ml",
+              "zone": "pantry"
+            }
+          ]
+        },
+        "name": "you have: one expiry, the earlier addedAt decides the unit, although its id is larger"
+      },
+      {
+        "expected": "You have 1500 ml",
+        "input": {
+          "ingredientId": "olive-oil",
+          "kind": "owned",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000072",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "L",
+              "zone": "pantry"
+            },
+            {
+              "addedAt": "2026-04-10T08:05:00Z",
+              "expiryDate": "2026-05-01",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000071",
+              "ingredientId": "olive-oil",
+              "notes": "",
+              "quantity": "500",
+              "startingQuantity": "500",
+              "unit": "ml",
+              "zone": "pantry"
+            }
+          ]
+        },
+        "name": "you have: one expiry and one addedAt, the smaller id decides the unit"
       }
     ]
   },
