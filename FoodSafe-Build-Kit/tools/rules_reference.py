@@ -14,6 +14,7 @@ Usage (always with `python3 -I`; standard library only; Python 3.9 or newer):
   python3 -I tools/rules_reference.py --print-alarm-cases   print the table of alarm-plan cases (markdown)
   python3 -I tools/rules_reference.py --print-report-example  print the example problem report (markdown)
   python3 -I tools/rules_reference.py --print-event-codes   print the table of event codes (markdown)
+  python3 -I tools/rules_reference.py --print-rule-tables   print the generated tables of BUSINESS-RULES.md (markdown)
 
 Conventions the Swift twin follows (CORE-API.md, C-1..C-13): exact rational arithmetic (here `Fraction`, there `Decimal`), one
 rounding rule (half up), no clock or locale reads, total orders, no traps.
@@ -37,6 +38,10 @@ EXPIRING_SOON_CARD_MAX_DAYS = 1
 ALERT_MAX_DAYS = 2
 SOON_BADGE_MAX_DAYS = 3
 K_MISSING = 1  # B-08: the number of missing required lines an "Almost Ready" recipe may have
+DIGEST_DAYS = 14  # B-17: the days ahead, today included, that the daily reminder covers
+DEFAULT_REMINDER_MINUTE = 1080  # B-17: the minute of the day (18:00) of the reminder of a new install
+TIMER_EXTEND_SECONDS = 60  # B-22: what `+1 min` adds to a timer
+SESSION_IDLE_SECONDS = 6 * 3600  # B-22: a cooking session untouched for longer than this, with no running timer, is discarded
 QUERY_TRIM = " \t\n\r"  # B-12, B-27: the four characters trimmed from both ends of a typed query
 
 # ----------------------------------------------------------------------------- units (B-06)
@@ -98,7 +103,9 @@ def number_text(v: F, unit: str) -> str:
 
 
 def amount_text(v: F, unit: str) -> str:
-    return "%s %s" % (number_text(v, unit), unit)
+    """`300 g`, `1.5 pcs`, `2 cloves`; exactly one clove reads `1 clove`. `pcs` is an abbreviation and stays `pcs`."""
+    n = number_text(v, unit)
+    return "%s %s" % (n, "clove" if unit == "cloves" and n == "1" else unit)
 
 
 def displayed(v: F, unit: str) -> F:
@@ -596,9 +603,9 @@ def apply_deductions(items: List[Item], proposals: List[Proposal], presence_on: 
 
 
 # ----------------------------------------------------------------------------- B-17 daily reminder
-def digest_schedule(items: List[Item], today: date, now_minute: int, reminder_minute: int = 1080) -> List[Tuple[str, str, str]]:
+def digest_schedule(items: List[Item], today: date, now_minute: int, reminder_minute: int = DEFAULT_REMINDER_MINUTE) -> List[Tuple[str, str, str]]:
     out = []
-    for k in range(14):
+    for k in range(DIGEST_DAYS):
         d = today + timedelta(days=k)
         if k == 0 and now_minute >= reminder_minute:
             continue
@@ -649,7 +656,7 @@ def start_timer(now: int, seconds: int) -> Timer:
 
 
 def plus_minute(t: Timer) -> Timer:
-    return Timer(t.started, t.duration + 60, t.ends + 60)
+    return Timer(t.started, t.duration + TIMER_EXTEND_SECONDS, t.ends + TIMER_EXTEND_SECONDS)
 
 
 def remaining(t: Timer, now) -> F:
@@ -683,7 +690,7 @@ def idle_text(seconds: int) -> str:
 
 
 def session_discarded(now: int, last_touched: int, timers: List[Timer]) -> bool:
-    return now - last_touched > 6 * 3600 and not any(t.ends > now for t in timers)
+    return now - last_touched > SESSION_IDLE_SECONDS and not any(t.ends > now for t in timers)
 
 
 # ----------------------------------------------------------------------------- B-22 alarm plan
@@ -1360,6 +1367,14 @@ def selftest() -> int:
     c.eq("B-06 millilitres and litres are", comparable("ml", "L"), True)
     c.eq("B-06 pieces and cloves are not", comparable("pcs", "cloves"), False)
     c.eq("B-06 1 L is 1000 ml", convert(F(1), "L", "ml"), F(1000))
+    # computed by hand: the nearest half of 0.25 is 0.5, of 1.25 is 1.5; one clove is the only singular
+    c.eq("B-05 the amount text of cloves: exactly one is singular",
+         [amount_text(F(x), "cloves") for x in ("0", "0.25", "0.5", "1", "1.25", "1.5", "2")],
+         ["0 cloves", "0.5 cloves", "0.5 cloves", "1 clove", "1.5 cloves", "1.5 cloves", "2 cloves"])
+    c.eq("B-05 pieces stay abbreviated and one clove of a scaled recipe is singular",
+         [amount_text(F(1), "pcs"), amount_text(F(1), "g"), amount_text(F(1), "L"), amount_text(scaled(F(2), 1, 2), "cloves"), amount_text(scaled(F(3), 1, 2), "cloves")],
+         ["1 pcs", "1 g", "1 L", "1 clove", "1.5 cloves"])
+    c.eq("B-27 you have one clove", you_have_text([Item("00000000-0000-4000-8000-000000000001", "garlic", "Garlic", F(1), F(1), "cloves", "pantry", D("2026-05-01"), 1)], "garlic"), "You have 1 clove")
     c.eq("B-06 250 ml is 0.25 L", convert(F(250), "ml", "L"), F(1, 4))
     c.eq("B-06 the same unit changes nothing", [convert(F(7), "g", "g"), convert(F(3), "pcs", "pcs"), convert(F(2), "cloves", "cloves"),
                                                convert(F(1, 2), "L", "L"), convert(F(5), "ml", "ml")], [F(7), F(3), F(2), F(1, 2), F(5)])
@@ -2148,6 +2163,7 @@ def vectors() -> dict:
                                           ("9.95", "ml", 1, 1), ("9.94", "ml", 1, 1), ("10.4", "ml", 1, 1), ("10.5", "ml", 1, 1), ("0.05", "ml", 1, 1),
                                           ("0.995", "L", 1, 1), ("0.994", "L", 1, 1), ("1.005", "L", 1, 1), ("1.25", "pcs", 1, 1), ("1.24", "pcs", 1, 1),
                                           ("0.25", "cloves", 1, 1), ("0.2", "cloves", 1, 1),
+                                          ("2", "cloves", 2, 1), ("1", "cloves", 1, 1), ("3", "cloves", 3, 1), ("3", "cloves", 2, 1), ("1", "cloves", 4, 1), ("1", "cloves", 6, 1),
                                           ("3.25", "g", 3, 3)]:  # the last: 3.25 x 3 / 3 is exactly 3.25, a tie that goes up to 3.3 g; dividing first or rounding half to even would give 3.2 g
         add("B-05", "scaled %s %s base %d servings %d" % (amount, unit, base, servings),
             {"kind": "text", "amount": amount, "unit": unit, "baseServings": base, "servings": servings},
@@ -2497,6 +2513,7 @@ def vectors() -> dict:
             ("one date and one instant: the earlier added row decides the unit", "olive-oil", [orow(2, "olive-oil", 1, "L"), orow(1, "olive-oil", 500, "ml")]),
             ("one expiry, the earlier addedAt decides the unit, although its id is larger", "olive-oil",
              [replace(orow(2, "olive-oil", 1, "L", "2026-05-01"), added=3), replace(orow(1, "olive-oil", 500, "ml", "2026-05-01"), added=9)]),
+            ("exactly one clove is singular", "garlic", [orow(1, "garlic", 1, "cloves")]),
             ("one expiry and one addedAt, the smaller id decides the unit", "olive-oil",
              [replace(orow(2, "olive-oil", 1, "L", "2026-05-01"), added=5), replace(orow(1, "olive-oil", 500, "ml", "2026-05-01"), added=5)])]:
         add("B-27", "you have: " + label, {"kind": "owned", "ingredientId": ing, "rows": [item_json(x) for x in rows_]}, you_have_text(rows_, ing))
@@ -2620,12 +2637,90 @@ def fixtures_markdown() -> str:
 # ============================================================================= DOCUMENT BLOCKS AND COMMAND LINE
 # The generated blocks of the engineering documents: (path from the kit root, begin marker, end marker, the function that writes the block,
 # markers included). A document that does not exist yet is skipped; a document that exists must hold each of its markers exactly once.
+def _table_marks(tag: str) -> Tuple[str, str]:
+    return ("<!-- BEGIN GENERATED TABLE %s (python3 tools/rules_reference.py --print-rule-tables) -->" % tag, "<!-- END GENERATED TABLE %s -->" % tag)
+
+
+def _table_block(tag: str, header: List[str], rows: List[List[str]]) -> str:
+    begin, end = _table_marks(tag)
+    out = [begin, "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
+    out += ["| " + " | ".join(r) + " |" for r in rows]
+    return "\n".join(out + ["", end])
+
+
+def table_policy() -> str:
+    def row(rule, name, value, meaning):
+        return [rule, "`%s`" % name, value, meaning]
+    hh, mm = divmod(DEFAULT_REMINDER_MINUTE, 60)
+    rows = [
+        row("B-02", "EXPIRING_SOON_CARD_MAX_DAYS", str(EXPIRING_SOON_CARD_MAX_DAYS), "days left at or below this: the item counts on the Home card `Expiring Soon`"),
+        row("B-02", "ALERT_MAX_DAYS", str(ALERT_MAX_DAYS), "days left from 0 to this: the item is in the Home banner, in the daily reminder and in the use-first set of the recipe order"),
+        row("B-03", "SOON_BADGE_MAX_DAYS", str(SOON_BADGE_MAX_DAYS), "days left from 0 to this: the row carries the badge `Soon`; below 0 it carries `Expired`"),
+        row("B-08", "K_MISSING", str(K_MISSING), "the most required lines that may be missing in an `Almost Ready` recipe"),
+        row("B-12, B-27", "QUERY_TRIM", "space, tab, line feed, carriage return", "the four characters trimmed from both ends of a typed query; no other white space is trimmed"),
+        row("B-17", "DIGEST_DAYS", str(DIGEST_DAYS), "the days, today included, that the daily reminder covers; one request for each day that has something to say"),
+        row("B-17", "DEFAULT_REMINDER_MINUTE", "%d (%02d:%02d)" % (DEFAULT_REMINDER_MINUTE, hh, mm), "the minute of the day of the reminder of a new install"),
+        row("B-22", "TIMER_EXTEND_SECONDS", str(TIMER_EXTEND_SECONDS), "what `+1 min` adds to a timer"),
+        row("B-22", "SESSION_IDLE_SECONDS", "%d (%d h)" % (SESSION_IDLE_SECONDS, SESSION_IDLE_SECONDS // 3600), "a cooking session untouched for longer than this, with no running timer, is discarded"),
+        row("B-22", "ALARM_SYNC_TOLERANCE_SECONDS", str(ALARM_SYNC_TOLERANCE_SECONDS), "a system alarm whose fire date is this far or farther from the end of its timer is stale"),
+        row("B-25", "REPORT_ATTACHMENT_MAX_BYTES", "%d (%d KiB)" % (REPORT_ATTACHMENT_MAX_BYTES, REPORT_ATTACHMENT_MAX_BYTES // 1024), "the most the report attaches"),
+        row("B-25", "REPORT_EVENT_LINES", str(REPORT_EVENT_LINES), "the newest event lines a report carries"),
+        row("B-25", "REPORT_NOTE_MAX", str(REPORT_NOTE_MAX), "the most scalars of the note"),
+        row("B-25", "REPORT_FACT_MAX", str(REPORT_FACT_MAX), "the most scalars of a fact"),
+        row("B-26", "LOG_MAX_LINES", str(LOG_MAX_LINES), "the newest lines that the log on the phone keeps"),
+        row("B-26", "EVENT_DETAIL_MAX", str(EVENT_DETAIL_MAX), "the most scalars of the detail of an event"),
+    ]
+    return _table_block("policy", ["Rule", "Name", "Value", "Meaning"], rows)
+
+
+def table_expiry() -> str:
+    rows = [[str(d), badge(d) or "-", expiry_text(d), expiry_text(d, True), expires_in_text(d), expires_in_text(d, True)]
+            for d in (-30, -3, -2, -1, 0, 1, 2, 3, 4, 5, 29, 30, 59, 60, 89, 90, 179, 364, 365, 729, 730)]
+    return _table_block("expiry", ["Days left", "Badge", "Row text", "Row text, estimated", "Detail text", "Detail text, estimated"], rows)
+
+
+def table_amounts() -> str:
+    units = ["g", "ml", "L", "pcs", "cloves"]
+    rows = [[v] + [amount_text(F(v), u) for u in units]
+            for v in ("0.04", "0.05", "0.24", "0.25", "0.74", "0.75", "0.994", "0.995", "1", "1.24", "1.25", "9.94", "9.95", "10", "10.4", "10.5", "99.5", "250", "1234.5")]
+    return _table_block("amounts", ["Exact value"] + ["In %s" % u for u in units], rows)
+
+
+def table_timer_label() -> str:
+    t = start_timer(0, 100000)
+    rows = [[s, timer_label(t, F(100000) - F(s))] for s in ("0", "0.5", "1", "59", "59.5", "60", "61", "599", "3599", "3600", "3601", "7200")]
+    return _table_block("timer-label", ["Seconds left (exact)", "Label"], rows)
+
+
+def table_idle() -> str:
+    rows = [[str(s), idle_text(s)] for s in (0, 1, 59, 60, 61, 119, 120, 3599, 3600, 3660, 7140, 7200, 86400)]
+    return _table_block("idle", ["Seconds", "Text"], rows)
+
+
+def table_stepper() -> str:
+    rows = []
+    for unit, vals in [("g", ["1", "2", "9", "10", "10.5", "11", "20", "500"]), ("ml", ["1", "10", "11"]), ("L", ["0.1", "0.2", "1"]),
+                       ("pcs", ["0.5", "1", "1.5"]), ("cloves", ["0.5", "1"])]:
+        for v in vals:
+            down = stepper_down(F(v), unit)
+            rows.append([unit, v, dec(stepper_up(F(v), unit)), "none" if down is None else dec(down)])
+    return _table_block("stepper", ["Unit", "Value", "Up", "Down"], rows)
+
+
+RULE_TABLES = [("policy", table_policy), ("expiry", table_expiry), ("amounts", table_amounts), ("timer-label", table_timer_label),
+               ("idle", table_idle), ("stepper", table_stepper)]
+
+
+def rule_tables_markdown() -> str:
+    return "\n\n".join(write() for _, write in RULE_TABLES)
+
+
 DOC_BLOCKS = [
     ("03-ENGINEERING/TESTING.md", BEGIN_MARK, END_MARK, fixtures_markdown),
     ("03-ENGINEERING/COOKING-TIMERS-AND-ALARMS.md", ALARM_BEGIN, ALARM_END, alarm_cases_markdown),
     ("03-ENGINEERING/FIELD-QUALITY.md", REPORT_BEGIN, REPORT_END, report_example_markdown),
     ("03-ENGINEERING/FIELD-QUALITY.md", CODES_BEGIN, CODES_END, event_codes_markdown),
-]
+] + [("01-PRODUCT/BUSINESS-RULES.md", _table_marks(tag)[0], _table_marks(tag)[1], write) for tag, write in RULE_TABLES]
 
 
 def doc_blocks() -> List[Tuple[str, str, str, str]]:
@@ -2730,9 +2825,11 @@ def main(argv: List[str]) -> int:
     ap.add_argument("--print-alarm-cases", action="store_true", help="print the table of alarm-plan cases (markdown)")
     ap.add_argument("--print-report-example", action="store_true", help="print the example problem report (markdown)")
     ap.add_argument("--print-event-codes", action="store_true", help="print the table of event codes (markdown)")
+    ap.add_argument("--print-rule-tables", action="store_true", help="print the generated tables of BUSINESS-RULES.md (markdown)")
     args = ap.parse_args(argv)
     printers = [(args.print_fixtures, fixtures_markdown), (args.print_alarm_cases, alarm_cases_markdown),
-                (args.print_report_example, report_example_markdown), (args.print_event_codes, event_codes_markdown)]
+                (args.print_report_example, report_example_markdown), (args.print_event_codes, event_codes_markdown),
+                (args.print_rule_tables, rule_tables_markdown)]
     asked = [write for flag, write in printers if flag]
     if asked:
         for write in asked:

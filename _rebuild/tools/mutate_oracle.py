@@ -30,10 +30,13 @@ DEFAULT_OUT = os.path.join(ROOT, "_rebuild", "evidence", "mutation-run.jsonl")
 SKIP_FUNCS = {"_aid", "_t", "_s", "_num", "_step_json", "alarm_case_input_json", "alarm_cases_markdown", "report_cases",
               "report_example_markdown", "event_codes_markdown", "I", "L", "S", "build_c1", "_item", "build_kitchens", "selftest",
               "_iso", "item_json", "content_json", "build_c2", "build_c3", "vectors", "emit_files", "fixtures_markdown",
-              "doc_blocks", "_splice", "_doc_path", "_spliced_docs", "update_docs", "check_docs", "check_dir", "_resolve", "main"}
+              "doc_blocks", "_splice", "_doc_path", "_spliced_docs", "update_docs", "check_docs", "check_dir", "_resolve", "main",
+              "_table_marks", "_table_block", "table_policy", "table_expiry", "table_amounts", "table_timer_label", "table_idle",
+              "table_stepper", "rule_tables_markdown"}
 RULE_CLASSES = {"Match", "Content"}
 # module level constants that carry a rule (numbers, text tables)
 RULE_CONSTS = {"EXPIRING_SOON_CARD_MAX_DAYS", "ALERT_MAX_DAYS", "SOON_BADGE_MAX_DAYS", "K_MISSING", "QUERY_TRIM", "KIND", "TO_BASE",
+               "DIGEST_DAYS", "DEFAULT_REMINDER_MINUTE", "TIMER_EXTEND_SECONDS", "SESSION_IDLE_SECONDS",
                "TIER_ORDER", "TIER_TITLE", "ALARM_SYNC_TOLERANCE_SECONDS", "REPORT_FIRST_LINE", "REPORT_ATTACHMENT_MAX_BYTES",
                "REPORT_EVENT_LINES", "REPORT_NOTE_MAX", "REPORT_FACT_MAX", "LOG_MAX_LINES", "EVENT_DETAIL_MAX", "REPORT_CHANNELS",
                "EVENT_CODES", "PERMISSION_WORDS", "_DETAIL_OK"}

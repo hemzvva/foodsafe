@@ -1109,6 +1109,138 @@
         "name": "written value of scaled 0.2 cloves base 1 servings 1"
       },
       {
+        "expected": "1 clove",
+        "input": {
+          "amount": "2",
+          "baseServings": 2,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 2 cloves base 2 servings 1"
+      },
+      {
+        "expected": "1",
+        "input": {
+          "amount": "2",
+          "baseServings": 2,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 2 cloves base 2 servings 1"
+      },
+      {
+        "expected": "1 clove",
+        "input": {
+          "amount": "1",
+          "baseServings": 1,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 1 cloves base 1 servings 1"
+      },
+      {
+        "expected": "1",
+        "input": {
+          "amount": "1",
+          "baseServings": 1,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 1 cloves base 1 servings 1"
+      },
+      {
+        "expected": "1 clove",
+        "input": {
+          "amount": "3",
+          "baseServings": 3,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 3 cloves base 3 servings 1"
+      },
+      {
+        "expected": "1",
+        "input": {
+          "amount": "3",
+          "baseServings": 3,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 3 cloves base 3 servings 1"
+      },
+      {
+        "expected": "1.5 cloves",
+        "input": {
+          "amount": "3",
+          "baseServings": 2,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 3 cloves base 2 servings 1"
+      },
+      {
+        "expected": "1.5",
+        "input": {
+          "amount": "3",
+          "baseServings": 2,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 3 cloves base 2 servings 1"
+      },
+      {
+        "expected": "0.5 cloves",
+        "input": {
+          "amount": "1",
+          "baseServings": 4,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 1 cloves base 4 servings 1"
+      },
+      {
+        "expected": "0.5",
+        "input": {
+          "amount": "1",
+          "baseServings": 4,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 1 cloves base 4 servings 1"
+      },
+      {
+        "expected": "0 cloves",
+        "input": {
+          "amount": "1",
+          "baseServings": 6,
+          "kind": "text",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "scaled 1 cloves base 6 servings 1"
+      },
+      {
+        "expected": "0",
+        "input": {
+          "amount": "1",
+          "baseServings": 6,
+          "kind": "displayed",
+          "servings": 1,
+          "unit": "cloves"
+        },
+        "name": "written value of scaled 1 cloves base 6 servings 1"
+      },
+      {
         "expected": "3.3 g",
         "input": {
           "amount": "3.25",
@@ -23400,6 +23532,28 @@
           ]
         },
         "name": "you have: one expiry, the earlier addedAt decides the unit, although its id is larger"
+      },
+      {
+        "expected": "You have 1 clove",
+        "input": {
+          "ingredientId": "garlic",
+          "kind": "owned",
+          "rows": [
+            {
+              "addedAt": "2026-04-10T09:11:00Z",
+              "expiryDate": "2026-04-25",
+              "expiryIsEstimate": false,
+              "id": "00000000-0000-4000-8000-000000000071",
+              "ingredientId": "garlic",
+              "notes": "",
+              "quantity": "1",
+              "startingQuantity": "1",
+              "unit": "cloves",
+              "zone": "pantry"
+            }
+          ]
+        },
+        "name": "you have: exactly one clove is singular"
       },
       {
         "expected": "You have 1500 ml",
