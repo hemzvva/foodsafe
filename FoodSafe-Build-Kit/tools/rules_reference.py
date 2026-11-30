@@ -361,9 +361,10 @@ def suggestions(content: Content, items: List[Item], today: date, servings: Opti
 
 
 def cook_next(ordered: List[Match]) -> Optional[Match]:
-    """B-21: the first recipe of the order that has at least one line the person already has."""
+    """B-21: the first recipe of the order that the person can cook now, which is Ready Now or Smart Swap. Almost Ready misses a required
+    line and a recipe in no tier misses more, so neither is offered as the next thing to cook; with none that can be cooked there is no card."""
     for m in ordered:
-        if any(s == "have" for s, _ in m.status):
+        if m.tier in ("readyNow", "smartSwap"):
             return m
     return None
 
@@ -1843,6 +1844,11 @@ def selftest() -> int:
     rescue_rows_ = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient in ("pasta", "tomato", "garlic") else r for r in kit["K5"]]
     cn_ = cook_next(suggestions(content, rescue_rows_, t))
     c.eq("B-21 cook next with three rescued ingredients", (cn_.recipe.id, cook_next_line(content, cn_)), ("tomato-pasta", "Uses your pasta, tomatoes and 1 more"))
+    # computed by hand: only the tomatoes are use-first; Tomato Pasta uses them and Chicken Stir-fry does not, both are Ready Now, and the recipe that rescues more comes first
+    one_rescued_ = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient == "tomato" else r for r in kit["K5"]]
+    cn_one_ = cook_next(suggestions(content, one_rescued_, t))
+    c.eq("B-21 cook next with one rescued ingredient: it is named alone",
+         None if cn_one_ is None else (cn_one_.recipe.id, cook_next_line(content, cn_one_)), ("tomato-pasta", "Uses your tomatoes"))
 
     # B-16: four servings of a three-serving recipe propose 533 g; rows with one expiry go by addedAt before id; presence takes the soonest row
     four_ = replace(pasta, lines=(L("tomato", 400, "g"),))
@@ -1936,11 +1942,20 @@ def selftest() -> int:
     c.eq("B-09 a tab reads the heading and the number of recipes in brackets (mockup: Ready Now (2), Almost Ready (1), Smart Swap (1))",
          [tier_tab_text("readyNow", 2), tier_tab_text("almostReady", 1), tier_tab_text("smartSwap", 12)], ["Ready Now (2)", "Almost Ready (1)", "Smart Swap (12)"])
     c.raises("B-09 a recipe in no tier has no heading", lambda: tier_title(None), KeyError)
-    # computed by hand: with only pasta every C4 recipe has one line that the person has (pasta) and one required line that is missing (salt),
-    # so all three are Almost Ready; alpha-pasta comes first (equal missing count and minutes with zeta-pasta, the id decides, topped-pasta has two more missing lines)
-    cn_pasta_ = cook_next(suggestions(c4_, rows4_[:1], t))
-    c.eq("B-21 cook-next: one line that the person has is enough", None if cn_pasta_ is None else cn_pasta_.recipe.id, "alpha-pasta")
-    c.eq("B-21 cook-next: in an empty kitchen no recipe has a line the person has", cook_next(suggestions(c4_, [], t)), None)
+    # computed by hand: with only pasta every C4 recipe misses one required line (salt), so all three are Almost Ready and none can be cooked now
+    c.eq("B-21 cook-next: Almost Ready is not offered", cook_next(suggestions(c4_, rows4_[:1], t)), None)
+    # computed by hand: with pasta and salt all three C4 recipes are Ready Now (an optional line that is missing never changes the tier);
+    # alpha-pasta comes first (nothing missing, 20 minutes and the same lower-case title as zeta-pasta, so the id decides; topped-pasta has two optional lines missing and 25 minutes)
+    cn_both_ = cook_next(suggestions(c4_, rows4_, t))
+    c.eq("B-21 cook-next: the first Ready Now recipe of the order", None if cn_both_ is None else cn_both_.recipe.id, "alpha-pasta")
+    c.eq("B-21 cook-next: in an empty kitchen nothing can be cooked", cook_next(suggestions(c4_, [], t)), None)
+    # computed by hand: K1 and K2 lack garlic, salt and pepper (and more), so every C1 recipe misses at least two required lines and has no tier
+    c.eq("B-21 cook-next: a recipe in no tier is not offered, although the person has some of its lines (K1, K2)",
+         [cook_next(suggestions(content, kit[k_], t)) for k_ in ("K1", "K2")], [None, None])
+    # computed by hand: K6 has lentils and no chicken, and every other line of Lentil Soup, so the recipe is Smart Swap with the pair chicken breast -> lentils
+    cn_k6_ = cook_next(suggestions(content, kit["K6"], t))
+    c.eq("B-21 cook-next: Smart Swap can be cooked now (K6)",
+         None if cn_k6_ is None else (cn_k6_.recipe.id, cook_next_line(content, cn_k6_)), ("lentil-soup", "Swap: chicken breast → lentils"))
     for q_, want_ in [("\r\negg\r\n", ["egg"]), ("egg\r", ["egg"]), ("\u00a0egg", []), ("\x0cegg", [])]:
         c.eq("B-27 only space, tab, line feed and carriage return are trimmed from a query: %r" % q_, catalog_search(content, q_), want_)
     c.eq("B-27 a custom row: the typed text is trimmed of the same four characters", [custom_item_name(content, "\r\nZzz\r\n"), custom_item_name(content, "\u00a0Zzz")],
@@ -2205,6 +2220,10 @@ def vectors() -> dict:
         add("B-21", "%s counts" % kname, {"kind": "counts", "kitchen": kname, "today": _iso(t)},
             {"alertCount": h.alert_count, "alertRows": h.alert_rows, "expiringSoon": h.expiring, "lowStock": h.low, "almostEmpty": h.almost})
     rescue_rows = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient in ("pasta", "tomato", "garlic") else r for r in kit["K5"]]
+    one_row = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient == "tomato" else r for r in kit["K5"]]
+    cn_one = cook_next(suggestions(content, one_row, t))
+    add("B-21", "cook-next with one rescued ingredient", {"kind": "cookNextRows", "today": _iso(t), "rows": [item_json(x) for x in one_row]},
+        {"recipeId": cn_one.recipe.id, "line": cook_next_line(content, cn_one)})
     two_rows = [replace(r, expiry=t + timedelta(days=1)) if r.ingredient in ("pasta", "tomato") else r for r in kit["K5"]]
     cn_two = cook_next(suggestions(content, two_rows, t))
     add("B-21", "cook-next with two rescued ingredients", {"kind": "cookNextRows", "today": _iso(t), "rows": [item_json(x) for x in two_rows]},
