@@ -253,6 +253,8 @@ When a member m of a swap cluster stands in for a line (ingredient a, amount x, 
 
 The amount is exact and is not rounded; B-07 compares it as B-05 writes it.
 
+A line that is both scaled (B-04) and substituted is one expression: line amount × servings × factor ÷ base, multiplied first and divided last as B-04 says, not a scaled amount that is then multiplied by the factor. A difference can show only on a rounding boundary of B-05; the order is stated so that the Swift code never depends on it.
+
 ## B-11 Stock state
 
 Oracle: `stock_state`. Vectors: `B-11`.
@@ -423,7 +425,7 @@ A step of a recipe may carry a timer of a whole number of seconds. A timer that 
 
 <!-- END GENERATED TABLE timer-label -->
 
-Seconds are the one place where binary floating point is allowed (C-2), because the clock gives a `Double`. The vectors use whole seconds. A test compares `fill` with an absolute tolerance of 0.000000001 and every other reading exactly.
+Seconds are the one place where binary floating point is allowed (C-2), because the clock gives a `Double`. The vectors use whole seconds, halves and quarters of a second, which a `Double` holds exactly. A test compares `fill` with an absolute tolerance of 0.000000001 and every other reading exactly.
 
 **Idle text.** A step's timer that has not started shows its length on its start button: `Start timer · 8 min` (the words `Start timer` are ours). Below one minute the length reads `N sec`. From one minute to one hour it reads `M min`, with ` S sec` added when seconds remain. From one hour it reads `H h`, with ` M min` added when minutes remain. A timer of one hour or more is a whole number of minutes (I-19), so a length never carries seconds next to hours.
 
@@ -526,7 +528,7 @@ One fact per line, in this order. A value that is missing, or outside what its l
 | `Calendar:` | the identifier of the calendar |
 | `Time zone:` | the offset from UTC as `UTC+01:00`, for -720 to 840 minutes |
 | `Notifications:`, `Alarms:` | `authorized`, `denied` or `notDetermined` |
-| `Reminder:` | `off`, or `on 18:00` for a reminder time of 0 to 1439 minutes |
+| `Reminder:` | `off` when the record holds no reminder time, or `on 18:00` for a reminder time of 0 to 1439 minutes; any other time reads `unknown` |
 | `Text size:` | the size category |
 | `Reduce Motion:`, `Low Power Mode:` | `on` or `off` |
 | `Storage free:` | whole megabytes: `812 MB` |
