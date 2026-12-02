@@ -175,7 +175,7 @@ public struct ContentBundle: Sendable, Equatable {
 
 `ContentError` is `enum ContentError: Error, Equatable, Sendable` with the cases `unreadable`, `badId`, `badIngredient`, `badLine`, `badRecipe`, `badStep`, `badArtId`, `badCluster`, `badFactor`, `missingFactor`, `badTimer`, each carrying one `String` that names where (`"tomato-pasta/pasta"`). `unreadable` stands for text that is not JSON, a wrong shape, a missing or mistyped field, a decimal that `parseDecimal` refuses and a unit, zone or category outside its list. `var code: String` returns the case name as a literal from an explicit `switch`. The field log writes that code, and nothing else, as the detail of `content.load.fail` (B-26); the place is for a developer's test message and is never logged.
 
-The fixtures obey the invariants, with one exception on purpose: two inline contents of the vectors have swap clusters without factors, to test that a member without a factor is not offered (B-08). They break I-10, so the harness loads every inline content with `parse` and only `c1.json` and the contents with factors with `decode`.
+The fixtures obey the invariants, with one exception on purpose: two inline contents of the vectors have swap clusters without factors, to test that a member without a factor is not offered (B-08). They break I-10, so the vector harness loads an inline content with `parse` (`03-ENGINEERING/TESTING.md` §3.2); of the five inline contents, the three with factors or without a cluster also pass `decode`.
 
 ## 4. Rules
 
@@ -212,7 +212,7 @@ File `Rules/Amounts.swift`, `public enum Amounts`.
 
 ### 4.3 Availability (T-09)
 
-File `Rules/Availability.swift`, `public enum Availability`.
+File `Rules/Availability.swift`, `public enum Availability`. `isAvailable` takes the exact amount for the servings (`Amounts.scaled`), not the written one: it applies B-05 itself.
 
 | Symbol | Signature | Rule | Oracle |
 |---|---|---|---|
@@ -303,7 +303,7 @@ public struct Match: Sendable, Equatable {
 | `Matching.tierTitle(_:)` | `(MatchTier) -> String` | B-09 | `tier_title` |
 | `Matching.tierTabText(_:count:)` | `(MatchTier, Int) -> String` | B-09 | `tier_tab_text` |
 
-`Substitution.amount` is one expression, `line.amount × servings × factor ÷ base`, multiplied first and divided last (B-10); it returns `nil` when the kinds differ and the content has no factor. The B-10 vectors give an amount that is already written for the servings, so the harness passes `servings: 1` and `base: 1`. `Matching.suggestions` matches each recipe at `servings[recipe.id]`, or at the recipe's `baseServings` when the dictionary has no entry, and then orders. `tierTitle` and `tierTabText` take a `MatchTier`: the oracle's error for a recipe in no tier cannot be written.
+`Substitution.amount` is one expression, `line.amount × servings × factor ÷ base`, multiplied first and divided last (B-10); it returns `nil` when the kinds differ and the content has no factor. The B-10 vectors give an amount that is already written for the servings, so the harness passes `servings: 1` and `base: 1`. `Matching.suggestions` matches every recipe of the content, also those in no tier, at `servings[recipe.id]` or at the recipe's `baseServings` when the dictionary has no entry, and then orders. `tierTitle` and `tierTabText` take a `MatchTier`: the oracle's error for a recipe in no tier cannot be written.
 
 ### 4.9 Cook and deduct (T-10)
 
@@ -382,13 +382,13 @@ Fallbacks (C-8): a value that is not finite reads as 0 for `remaining`; `fill` i
 File `Rules/AlarmPlanner.swift`, `public enum AlarmPlanner`. The semantics and the cases are in `03-ENGINEERING/COOKING-TIMERS-AND-ALARMS.md` §5.
 
 ```swift
-public struct PlannedTimer: Sendable, Equatable { public let step: Int; public let endsAt: Double; public let alarmId: String?; public let title: String }
-public struct SystemAlarm: Sendable, Equatable { public let id: String; public let fireAt: Double? }   // nil: the alarm has no fixed date
+public struct PlannedTimer: Sendable, Equatable { public let stepPosition: Int; public let endsAt: Double; public let alarmId: String?; public let title: String }
+public struct SystemAlarm: Sendable, Equatable { public let id: String; public let fireDate: Double? }   // nil: the alarm has no fixed date
 public enum AlarmCall: Sendable, Equatable {
-    case request
+    case requestAuthorization
     case cancel(id: String)
-    case forget(step: Int)
-    case schedule(step: Int, fireAt: Double, title: String)
+    case forget(stepPosition: Int)
+    case schedule(stepPosition: Int, fireDate: Double, title: String)
 }
 ```
 
@@ -396,7 +396,7 @@ public enum AlarmCall: Sendable, Equatable {
 |---|---|---|---|
 | `AlarmPlanner.plan(timers:now:system:authorization:)` | `([PlannedTimer], Double, [SystemAlarm], PermissionState) -> [AlarmCall]` | B-22 | `alarm_plan` |
 
-The plan performs no call. Ids are lower-case text; Services lower-cases an alarm's `UUID` string before it builds a `PlannedTimer` or a `SystemAlarm`.
+The plan performs no call. `stepPosition` is the step's place in the recipe, counted from 1, as in the session. The names are those of the vectors (`stepPosition`, `fireDate`, `alarmId`, `op`). Ids are lower-case text; Services lower-cases an alarm's `UUID` string before it builds a `PlannedTimer` or a `SystemAlarm`.
 
 ### 4.13 Problem report and event log (T-10c)
 
@@ -404,7 +404,7 @@ Files in `Field/`. The design is in `03-ENGINEERING/FIELD-QUALITY.md`.
 
 ```swift
 public enum EventCode: String, Sendable, CaseIterable { case appLaunch = "app.launch", appMemory = "app.memory", /* ... the 21 codes of B-26 in its order ... */ stateInvalid = "state.invalid" }
-public enum ReportChannel: String, Sendable { case appstore, testflight, development }
+public enum ReportChannel: String, Sendable, CaseIterable { case appstore, testflight, development }
 public enum AttachmentState: String, Sendable { case none, included, tooLarge = "too-large" }
 public struct AttachmentPlan: Sendable, Equatable { public let state: AttachmentState; public let files: Int; public let bytes: Int }
 
@@ -431,6 +431,7 @@ The case name of an `EventCode` is its code in lower camel case (`store.open.fai
 | `ProblemReport.noteText(_:)` | `(String?) -> String` | B-25 | `note_text` |
 | `ProblemReport.attachmentPlan(sizes:limit:)` | `([Int], Int) -> AttachmentPlan` | B-25 | `attachment_plan` |
 | `ProblemReport.build(_:)` | `(ReportRecord) -> String` | B-25 | `build_report` |
+| `ProblemReport.firstLine` | `static let String`, the text `FOODSAFE-REPORT 1` | B-25 | `REPORT_FIRST_LINE` |
 
 `EventLog.line` takes an `EventCode`, so a code outside the closed list cannot be written; the harness maps a code text that is not in the list to the expected `null` itself. `keep` has the default `Policy.logMaxLines`. A field of `ReportRecord` that is `nil` reads `unknown`, except the three that B-25 gives a word of their own: a `reminderMinute` of `nil` reads `off`, a `note` of `nil` reads `none`, and an empty `diagnosticSizes` reads `none`. A number outside the range that B-25 gives for it reads `unknown`; the types already rule out the boolean and fractional values that the vectors test as JSON.
 
@@ -452,7 +453,7 @@ Every task: its files are in the folders of §0 with the symbols of §4; the pac
 
 **T-09** (types, support, content, expiry, amounts, availability, stock, add picker, starter, reminder, outcomes, stepper)
 
-- The vectors of B-01, B-02, B-03, B-05, B-06, B-07, B-11, B-12, B-17, B-18, B-20, B-24 and B-27 pass. B-04 has no vectors of its own: B-05 carries a base and a number of servings.
+- The vectors of B-01, B-02, B-03, B-05, B-06, B-07, B-11, B-12, B-17, B-18, B-20, B-24 and B-27 pass. B-04 has no vectors of its own: B-05 carries a base and a number of servings. The vectors test `Amounts.numberText` only through `Amounts.amountText`, so a test checks for every `text` vector of B-05 that the amount text starts with the number text of the same arguments followed by a space.
 - Every constant of `Policy` equals its row of the policy table, by literal.
 - `CalendarDay` gives these day numbers, which were computed with Python's `datetime.date`, a proleptic Gregorian calendar. Each date also round-trips through `init(dayNumber:)` and `iso`.
 
@@ -472,6 +473,7 @@ Every task: its files are in the folders of §0 with the symbols of §4; the pac
 
 - The vectors of B-08, B-09, B-10, B-16, B-21 and B-23 pass, with `Fixtures` and `matchText` as support.
 - `Substitution.amount` is one expression (B-10); no function of Core divides a scaled amount before it multiplies it by a factor.
+- The vectors do not carry the `name` and the `zone` of an `OutcomeEvent`, so a test checks that each event of a cook has the name and the zone of the row that was removed (B-16).
 
 **T-10b** (timers and alarm planner)
 

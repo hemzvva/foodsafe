@@ -2611,12 +2611,12 @@ def fixtures_markdown() -> str:
     content = build_c1()
     kit = build_kitchens(content)
     t = TODAY
-    out = [BEGIN_MARK, "", "Fixed test date: **%s**. Row ids are `00000000-0000-4000-8000-` followed by the number `#` padded to twelve digits." % t.isoformat(), ""]
+    out = [BEGIN_MARK, "", "Fixed test date: `%s`. Row ids are `00000000-0000-4000-8000-` followed by the number `#` padded to twelve digits." % t.isoformat(), ""]
     for k in ["K1", "K2", "K3", "K5", "K6", "K7", "K8"]:
         out += ["#### %s: %s" % (k, KITCHEN_TITLES[k]), "",
                 "| # | Ingredient id | Name | Quantity | Starting | Unit | Zone | Expiry | Days left |", "|---|---|---|---|---|---|---|---|---|"]
         for r in kit[k]:
-            out.append("| %d | `%s` | %s | %s | %s | %s | %s | %s | %d |" % (
+            out.append("| %d | `%s` | %s | %s | %s | %s | %s | `%s` | %d |" % (
                 r.added, r.ingredient, r.name, dec(r.qty), dec(r.start), r.unit, r.zone, r.expiry.isoformat(), days_left(r.expiry, t)))
         out.append("")
     out += ["#### C1: the catalog", "", "| Id | Name | Category | Unit | Zone | Shelf days | Default quantity | Starter | Cluster |", "|---|---|---|---|---|---|---|---|---|"]
