@@ -484,6 +484,28 @@ Every task: its files are in the folders of §0 with the symbols of §4; the pac
 
 - The vectors of B-25 and B-26 pass, and `EventCode.allCases.map(\.rawValue)` equals the vector `eventCodes`.
 - No function of `Field/` reads the file system, the clock or the system: it builds text from its arguments.
+- `ProblemReport.build(ReportRecord())` is exactly these 18 lines, joined by LF with no line break at the end (checked on the oracle with an empty record):
+
+```text
+FOODSAFE-REPORT 1
+App: unknown (unknown)
+Channel: unknown
+Device: unknown
+System: iOS unknown (unknown)
+Calendar: unknown
+Time zone: unknown
+Notifications: unknown
+Alarms: unknown
+Reminder: off
+Text size: unknown
+Reduce Motion: unknown
+Low Power Mode: unknown
+Storage free: unknown
+Items: unknown
+Diagnostics: none
+Events: 0
+Note: none
+```
 
 ## 7. To confirm
 
