@@ -474,6 +474,7 @@ Every task: its files are in the folders of §0 with the symbols of §4; the pac
 - The vectors of B-08, B-09, B-10, B-16, B-21 and B-23 pass, with `Fixtures` and `matchText` as support.
 - `Substitution.amount` is one expression (B-10); no function of Core divides a scaled amount before it multiplies it by a factor.
 - The vectors do not carry the `name` and the `zone` of an `OutcomeEvent`, so a test checks that each event of a cook has the name and the zone of the row that was removed (B-16).
+- The vectors write the `amount` of a presence proposal as `null` and never write `stock`, so a test checks that a presence proposal has `amount` 0, `stock` 0 and the `rowId` of the row that expires first, and that an amount proposal has no `rowId` (B-16).
 
 **T-10b** (timers and alarm planner)
 
