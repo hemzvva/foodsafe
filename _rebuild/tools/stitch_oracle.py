@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Assemble FoodSafe-Build-Kit/tools/rules_reference.py from the recovered pieces, as in _rebuild/STAGE1-STITCH-PLAN.md.
 
-Usage (python3 -I):  python3 -I _rebuild/tools/stitch_oracle.py [--out PATH] [--no-edits] [--report]
+Usage (python3 -I):  python3 -I _rebuild/tools/stitch_oracle.py [--out PATH] [--no-edits] [--report] [--force]
 Working tool, not shipped in the kit. Standard library only.
+It refuses to overwrite a file that exists unless --force is given: the oracle in the kit has been changed many times since the stitch
+(rules added, tables generated, tests closed), and the stitched text is only its first version.
 """
 import os
 import re
@@ -96,6 +98,9 @@ def main(argv):
                 failed.append(("replace", n, old[:90]))
                 continue
             text = text.replace(old, new, 1)
+    if os.path.exists(out) and "--force" not in argv:
+        print("REFUSED: %s exists; the stitch would replace the current oracle with its first version. Use --out PATH, or --force to overwrite." % out)
+        return 2
     with open(out, "w", encoding="utf-8") as fh:
         fh.write(text)
     print("wrote %s (%d lines)" % (out, text.count("\n")))

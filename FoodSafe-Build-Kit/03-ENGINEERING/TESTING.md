@@ -364,11 +364,11 @@ The app has a debug launch argument that starts it with fixed demo data, a fixed
 
 ## 7. Do the tests have teeth?
 
-A test suite that passes proves little if it would also pass with a wrong number in the code. The vectors were checked against the policy table of BUSINESS-RULES: the oracle was run once with each constant changed by one step, and its vectors were compared with the committed file. The table counts the vectors whose input is unchanged and whose expected value changes, so each of them fails for sure in a Swift code that takes the changed constant (more may fail; none fewer). After T-09 and T-10 pass, the agent repeats this on the Swift side for `alertMaxDays`, `kMissing`, `timerExtendSeconds` and `reportNoteMax`: change the constant in `Policy`, run the Core tests, see at least that many failures, and restore it. A count that is lower means the harness skips something.
+A test suite that passes proves little if it would also pass with a wrong number in the code. The vectors were checked against the policy table of BUSINESS-RULES: the oracle was run once with each constant changed by one step, and its vectors were compared with the committed file. The table counts the vectors whose input is unchanged and whose expected value changes, so each of them fails for sure in a Swift code that takes the changed constant (more may fail; none fewer). After T-09, T-10 and T-10c pass, the agent repeats this on the Swift side for `alertMaxDays`, `kMissing`, `timerExtendSeconds` and `reportNoteMax`: change the constant in `Policy`, run the Core tests, see at least that many failures, and restore it. A count that is lower means the harness skips something.
 
 | `Policy` constant | Changed to | Vectors that fail at least | In which rules |
 |---|---|---|---|
-| `alertMaxDays` | 3 | 13 | B-02 1, B-08 2, B-09 1, B-17 7, B-21 2 |
+| `alertMaxDays` | 3 | 14 | B-02 1, B-08 3, B-09 1, B-17 7, B-21 2 |
 | `expiringSoonCardMaxDays` | 2 | 3 | B-02 1, B-21 2 |
 | `soonBadgeMaxDays` | 4 | 1 | B-02 |
 | `kMissing` | 2 | 3 | B-08 |
@@ -379,11 +379,13 @@ A test suite that passes proves little if it would also pass with a wrong number
 | `alarmSyncToleranceSeconds` | 2 | 2 | B-22 |
 | `reportAttachmentMaxBytes` | 262145 | 2 | B-25 |
 | `reportEventLines` | 41 | 2 | B-25 |
-| `reportNoteMax` | 501 | 5 | B-25 |
-| `reportFactMax` | 61 | 5 | B-25 |
+| `reportNoteMax` | 501 | 4 | B-25 |
+| `reportFactMax` | 61 | 4 | B-25 |
 | `logMaxLines` | 201 | 1 | B-26 |
 | `eventDetailMax` | 65 | 3 | B-26 |
-| `queryTrim` without the carriage return | the three other characters | 13 | B-12 2, B-25 5, B-27 6 |
+| `queryTrim` without the carriage return | the three other characters | 5 | B-12 2, B-27 3 |
+
+The counts were measured on the committed vectors. A change to the vectors or to the oracle makes them stale, and whoever makes it measures again: run the oracle with one constant changed, compare its vectors with `fixtures/rules-vectors.json`, and count the vectors whose input is the same and whose expected value differs.
 
 ## 8. What only a phone can prove
 

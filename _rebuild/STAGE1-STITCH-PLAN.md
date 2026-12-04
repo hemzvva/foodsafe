@@ -51,3 +51,6 @@ Two replacements after the edits:
 
 ## Known follow-up (a logged, separate change)
 B-09 currently has no tie-break for "soonest rescued ingredient"; add it afterwards with new vectors, not inside the stitch.
+
+
+Note after the stitch: `_rebuild/tools/stitch_oracle.py` refuses to overwrite a file that exists unless `--force` is given. The oracle in `FoodSafe-Build-Kit/tools/rules_reference.py` is the source of truth now; it was changed after the stitch (rules added, tables generated, gaps closed), so a new stitch would bring back its first version.
