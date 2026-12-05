@@ -44,7 +44,7 @@ What Apple's pages say, as they were read:
 5. When the composer closes, its delegate method gets an `MFMailComposeResult`. The code maps `.sent` to `sent`, `.saved` to `saved`, `.cancelled` to `cancelled`, `.failed` and any future case to `failed`, writes `report.mail` with that word and closes the composer.
 6. What S-19 says afterwards follows the words, not more than they know. Apple's page: `sent` means "queued in the user's outbox"; the page also says "this class doesn't provide a way for you to verify if the email sent". The screen therefore says that the mail is queued in Mail and never that it was delivered. The strings are in `01-PRODUCT/SURFACE-SPECS.md`.
 
-S-18 (a data problem) links to S-19, because a store that does not open is the case where a report matters most. In that case `Items:` and `Reminder:` read `unknown`.
+S-18 (a data problem) links to S-19, because a store that does not open is the case where a report matters most. In that case `Items:` and `Reminder:` read `unknown`. `Items:` reads it because no count is possible (`nil`). `Reminder:` reads it because the reminder reader returns `-1` and not `nil`: `nil` prints `off` (B-25), and a person whose store did not open may well have the reminder on (`01-PRODUCT/DATA-MODEL.md` §8).
 
 ### 3.2 What Apple says about the composer
 
@@ -70,7 +70,7 @@ One small function per fact, each returning an optional and none throwing. `Fiel
 | `Time zone:` | `tzOffsetMinutes` | `TimeZone.current.secondsFromGMT(for: now) / 60`, with `now` from the clock service (C-6) |
 | `Notifications:` | `notifications` | `UNUserNotificationCenter.current().notificationSettings().authorizationStatus`: `.authorized`, `.denied` and `.notDetermined` map to the three words; `.provisional`, `.ephemeral` and any later case are `nil`. An exhaustive `switch` with `@unknown default` |
 | `Alarms:` | `alarms` | the alarm service's read of the alarm permission (`03-ENGINEERING/COOKING-TIMERS-AND-ALARMS.md`), mapped to the same three words |
-| `Reminder:` | `reminderMinute` | the setting that holds the minute of the day of the daily reminder; `nil` when the reminder is off |
+| `Reminder:` | `reminderMinute` | `StoredSettings` of the Data layer (`01-PRODUCT/DATA-MODEL.md` §8): the minute of the day when the reminder switch is on, `nil` when it is off, and `-1` when the settings cannot be read. This reader is the one that never returns `nil` for a failed read, because `nil` prints `off`; `-1` prints `unknown` |
 | `Text size:` | `textSize` | S-19 reads `\.dynamicTypeSize` from the SwiftUI environment and passes `String(describing:)` of it, such as `large` or `accessibility3` |
 | `Reduce Motion:` | `reduceMotion` | `\.accessibilityReduceMotion` from the SwiftUI environment (Apple: "Whether the system preference for Reduce Motion is enabled") |
 | `Low Power Mode:` | `lowPower` | `ProcessInfo.processInfo.isLowPowerModeEnabled` (available from iOS 9) |
@@ -270,7 +270,7 @@ Tests in `FoodSafeServicesTests` with fakes (`03-ENGINEERING/TESTING.md` §4):
 6. With sizes `[200000, 100000, 50]` on disk and a new arrival of 100 bytes, the folder keeps the new file and the 200000 file and removes the other two.
 7. With the fake mail seam saying that mail cannot be sent, the S-19 model builds a record with no diagnostic sizes and, on send, writes `report.mail unavailable` and offers the copy.
 8. Each of the four words of the composer's result is logged as `report.mail` with that word.
-9. When every reader fails, `collect` returns a record equal to `ReportRecord()`. The text built from it has the first line, `App: unknown (unknown)`, `System: iOS unknown (unknown)`, `unknown` for every other fact except `Reminder: off`, `Diagnostics: none`, `Events: 0` and `Note: none` (checked on the oracle).
+9. When every reader fails, `collect` returns a record equal to `ReportRecord()`. The text built from it has the first line, `App: unknown (unknown)`, `System: iOS unknown (unknown)`, `unknown` for every other fact except `Reminder: off`, `Diagnostics: none`, `Events: 0` and `Note: none` (checked on the oracle). This test uses fake readers that fail. The real reminder reader does not fail that way: with a store that cannot be read it returns `-1`, and a second test checks that the text then has `Reminder: unknown` and `Items: unknown`.
 10. A UI test opens S-19 on the simulator and finds the text and the note field. A simulator has no mail account, so this also runs the unavailable branch; that `canSendMail()` is `false` there is `confirm` (§11).
 
 Checks that only a phone can give are in `03-ENGINEERING/TESTING.md` §8 and in the field drill of `OWNER-FIELD-GUIDE.md`: send a report from a TestFlight build to the support address; the body equals the text that S-19 showed; the attachments are there when a payload exists; `Channel:` reads `testflight`; `Device:` and `System:` agree with Settings, General, About.
