@@ -1,0 +1,66 @@
+## 01 01-welcome
+TEXT_IDS: tagline-1 tagline-2 support-1 support-2 support-3 get-started sign-in
+ELEMENT_IDS: sun-doodle wordmark tagline-line-1 tagline-line-2 grocery-bag support-copy-line-1 support-copy-line-2 support-copy-line-3 get-started-button get-started-label sign-in-label decorative-stars
+STRINGS: Good food. | Less waste. | Your kitchen. | Your ingredients. | Better meals. | Get Started | Sign In
+
+## 02 02-my-kitchen
+TEXT_IDS: status-time page-title zone-fridge zone-pantry zone-freezer search-placeholder category-vegetables category-fruits category-dairy category-grains category-proteins category-others category-leaves quick-overview attention-summary expiring-title expiring-sub low-stock-title low-stock-sub almost-empty-title almost-empty-sub tab-home tab-inventory tab-recipes tab-more
+ELEMENT_IDS: status-row home-icon page-title favorite-icon header-sparkle storage-fridge storage-pantry storage-freezer search-field category-vegetables category-fruits category-dairy category-grains category-proteins category-others category-leaves category-decor-star quick-overview-heading quick-overview-star attention-summary attention-summary-icon expiring-soon-card expiring-soon-icon low-stock-card low-stock-icon almost-empty-card almost-empty-icon bottom-navigation
+STRINGS: 9:41 | My Kitchen | Fridge | Pantry | Freezer | Search ingredients… | Vegetables | Fruits | Dairy | Grains | Proteins | Others | Leaves | Quick Overview | 3 items need attention | Expiring Soon | 2 items · within 24h | Low Stock | 4 items | Almost Empty | 2 items | Home | Inventory | Recipes | More
+
+## 03 03-add-ingredient
+TEXT_IDS: status-time page-title tomato-name vegetable-chip quantity-label quantity-value unit-value storage-label storage-pantry storage-fridge storage-freezer expiration-label expiration-value notes-label notes-optional notes-placeholder save-label
+ELEMENT_IDS: status-row back-button page-title ingredient-image-frame ingredient-name ingredient-category-chip leaf-doodle quantity-label quantity-field unit-picker storage-zone-label storage-pantry storage-fridge storage-freezer expiration-label expiration-picker notes-label notes-field save-button save-label
+STRINGS: 9:41 | Add Ingredient | Tomatoes | Vegetable | Quantity | 500 | g | Storage Zone | Pantry | Fridge | Freezer | Expiration Date | Apr 20, 2026 | Notes | (optional) | e.g. organic, fresh, etc. | Save
+
+## 04 04-inventory
+TEXT_IDS: status-time page-title search-placeholder filter-all filter-fridge filter-pantry filter-freezer tomato-soon tomato-name tomato-meta tomato-exp eggs-name eggs-meta eggs-exp spinach-soon spinach-name spinach-meta spinach-exp pasta-name pasta-meta pasta-exp oil-name oil-meta oil-exp chicken-soon chicken-name chicken-meta chicken-exp tab-home tab-inventory tab-recipes tab-more
+ELEMENT_IDS: status-row page-title back-button search-field filter-all filter-fridge filter-pantry filter-freezer tomato-row tomato-art tomato-expiry-pill eggs-row eggs-art spinach-row spinach-art spinach-expiry-pill pasta-row pasta-art oil-row oil-art chicken-row chicken-art chicken-expiry-pill bottom-navigation
+STRINGS: 9:41 | Inventory | Search… | All | Fridge | Pantry | Freezer | Soon | Tomatoes | Exp: 2 days | Eggs | 6 pcs · Fridge | Exp: 5 days | Soon | Spinach | Exp: 1 day | Pasta | Exp: 6 months | Olive Oil | 1 L · Pantry | Exp: 1 year | Soon | Chicken Breast | Exp: 3 days | Home | Inventory | Recipes | More
+
+## 05 05-recipe-suggestions
+TEXT_IDS: status-time page-title tab-for-you tab-by-ingredient tab-by-season based-on sort-label ready-now pasta-title pasta-meta chicken-status chicken-title chicken-meta chicken-missing lentil-status lentil-title lentil-meta lentil-swap view-all-label
+ELEMENT_IDS: status-row back-button page-title tab-for-you tab-by-ingredient tab-by-season based-on-label sort-picker ready-now-heading tomato-pasta-card tomato-pasta-thumb tomato-pasta-status tomato-pasta-title tomato-pasta-meta chicken-card chicken-thumb chicken-status chicken-title chicken-meta chicken-missing lentil-card lentil-thumb lentil-status lentil-title lentil-meta lentil-swap-line view-all-button view-all-label
+STRINGS: 9:41 | Recipe Suggestions | For You | By Ingredient | By Season | Based on your kitchen | Sort: Best Match | Ready Now | Tomato Pasta | 15 min · 3 servings | Almost Ready | Chicken Stir-fry | 25 min · 2 servings | Missing: soy sauce (optional) | Smart Swap | Lentil Soup | 40 min · 4 servings | Swap: chicken → lentils | View All Suggestions
+
+## 06 06-tomato-pasta
+TEXT_IDS: status-time recipe-title ready-chip time-servings ingredients-heading pasta-name pasta-amount tomatoes-name tomatoes-amount oil-name oil-amount garlic-name garlic-amount basil-name basil-amount salt-name salt-amount pepper-name pepper-amount start-cooking-label
+ELEMENT_IDS: status-row hero-dish back-button favorite-button recipe-title ready-now-chip time-meta ingredients-heading add-ingredient-symbol ingredient-list-container ingredient-pasta ingredient-pasta-art ingredient-tomatoes ingredient-tomatoes-art ingredient-oil ingredient-oil-art ingredient-garlic ingredient-garlic-art ingredient-basil ingredient-basil-art ingredient-salt ingredient-salt-art ingredient-pepper ingredient-pepper-art start-cooking-button chef-hat-icon
+STRINGS: 9:41 | Tomato Pasta | Ready Now | 15 min · 3 servings | Ingredients | Pasta | 300 g | Tomatoes | 400 g | Olive oil | 30 ml | Garlic | 2 cloves | Basil | 10 g | Salt | 1 g | Pepper | 2 g | Start Cooking
+
+## 07 07-cooking
+TEXT_IDS: status-time page-title summary-recipe summary-step step-heading instruction-1 instruction-2 instruction-3 instruction-4 timer scaled-label back-label next-label
+ELEMENT_IDS: status-row back-button page-title recipe-step-card recipe-step-icon recipe-step-title recipe-step-count hero-pan step-heading instruction-line-1 instruction-line-2 instruction-line-3 instruction-line-4 cooking-progress timer-text scaled-banner back-button-bottom next-button
+STRINGS: 9:41 | Cooking… | Tomato Pasta | Step 2 of 7 | 2. Cook the pasta | Bring a large pot of salted water to | a boil. Add pasta and cook for 8–10 | minutes (or according to package | instructions). | 03:42 left | Scaled for 3 servings | Back | Next
+
+## 08 08-portion-scaling
+TEXT_IDS: status-time page-title recipe-name adjust-servings serving-1 serving-2 serving-3 serving-4 adjusted-quantities pasta-name pasta-amount tomatoes-name tomatoes-amount oil-name oil-amount garlic-name garlic-amount basil-name basil-amount update-label
+ELEMENT_IDS: status-row back-button page-title recipe-summary-card recipe-summary-art recipe-summary-name servings-label serving-1 serving-2 serving-3 serving-4 adjusted-quantities-heading quantities-list qty-pasta qty-pasta-art qty-tomatoes qty-tomatoes-art qty-oil qty-oil-art qty-garlic qty-garlic-art qty-basil qty-basil-art update-recipe-button
+STRINGS: 9:41 | Portion Scaling | Tomato Pasta | Adjust servings | 1 | 2 | 3 | 4 | Adjusted Quantities | Pasta | 300 g | Tomatoes | 400 g | Olive oil | 30 ml | Garlic | 2 cloves | Basil | 10 g | Update Recipe
+
+## 09 09-ingredient-swaps
+TEXT_IDS: status-time page-title intro lemon-name lemon-sub lime-name vinegar-name orange-name why why-1 why-2 use-lime-label
+ELEMENT_IDS: status-row back-button page-title intro swap-lemon swap-lemon-art swap-lemon-note swap-lime swap-lime-art swap-lime-check swap-vinegar swap-vinegar-art swap-vinegar-radio swap-orange swap-orange-art swap-orange-radio why-heading why-line-1 why-line-2 use-lime-button
+STRINGS: 9:41 | Ingredient Swaps | Try these swaps | Lemon | can be swapped with: | Lime | Vinegar | Orange | Why? | Similar acidity and flavor profile. | Works in the same type of recipes. | Use Lime Instead
+
+## 10 10-meal-suggestions
+TEXT_IDS: status-time page-title tab-ready tab-almost tab-smart pasta-status pasta-title pasta-meta pasta-availability chicken-status chicken-title chicken-meta curry-status curry-title curry-meta curry-missing lentil-status lentil-title lentil-meta lentil-swap
+ELEMENT_IDS: status-row back-button page-title ready-tab almost-tab swap-tab meal-card-pasta meal-pasta-status meal-pasta-thumb meal-pasta-title meal-pasta-meta meal-pasta-availability meal-card-chicken meal-chicken-status meal-chicken-thumb meal-chicken-title meal-chicken-meta meal-card-curry meal-curry-status meal-curry-thumb meal-curry-title meal-curry-meta meal-curry-missing meal-card-lentil meal-lentil-status meal-lentil-thumb meal-lentil-title meal-lentil-meta
+STRINGS: 9:41 | Meal Suggestions | Ready Now (2) | Ready Now | Tomato Pasta | 15 min · 3 servings | All ingredients available | Ready Now | Chicken Stir-fry | 25 min · 2 servings | Almost Ready | Vegetable Curry | 35 min · 3 servings | Missing: coconut milk (optional) | Smart Swap | Lentil Soup | 40 min · 4 servings | Swap: chicken → lentils
+
+## 11 11-lentil-soup
+TEXT_IDS: status-time page-title smart-swap time-meta ingredients-tab steps-tab step1-number step1-title step1-copy step2-number step2-title step2-copy step3-number step3-title step3-copy step4-number step4-title step4-copy start-cooking
+ELEMENT_IDS: status-row back-button page-title hero-dish smart-swap-label time-meta tab-ingredients tab-steps step-1-number step-1-title step-1-copy step-2-number step-2-title step-2-copy step-3-number step-3-title step-3-copy step-4-number step-4-title step-4-copy start-cooking-button
+STRINGS: 9:41 | Lentil Soup | Smart Swap | 40 min · 4 servings | Ingredients | Steps | 1 | Prep vegetables | Chop onion, carrot, celery. | 2 | Sauté | Cook in olive oil for 5 minutes. | 3 | Add lentils & broth | Simmer for 25 minutes. | 4 | Season | Add salt, pepper, herbs. | Start Cooking
+
+## 12 12-expiration-priority
+TEXT_IDS: status-time page-title alert-line1 alert-line2 spinach-title spinach-exp beef-title beef-exp mozz-title mozz-exp tips-title tips-line1 tips-line2
+ELEMENT_IDS: status-row back-button page-title alert-card alert-icon spinach-priority spinach-priority-art spinach-checkbox beef-priority beef-priority-art beef-checkbox mozzarella-priority mozzarella-priority-art mozzarella-checkbox tips-card tips-icon tips-title tips-copy-line-1 tips-copy-line-2
+STRINGS: 9:41 | Expiration Priority | 3 items need to be used within | 24–48 hours | Spinach | Expires in 1 day | Ground Beef | Expires in 1 day | Mozzarella Cheese | Expires in 2 days | Tips | Use these ingredients first | to reduce food waste!
+
+## 13 13-settings
+TEXT_IDS: status-time page-title storage-title storage-sub units-title units-sub offline-title offline-sub about-title about-sub tab-home tab-inventory tab-recipes tab-more
+ELEMENT_IDS: status-row settings-gear page-title storage-zones-row storage-zones-icon storage-zones-title storage-zones-subtitle units-row units-icon units-title units-subtitle offline-row offline-icon offline-title offline-subtitle offline-toggle about-row about-icon about-title about-subtitle bottom-navigation
+STRINGS: 9:41 | Settings | Storage Zones | Pantry, Fridge, Freezer | Units | Grams, milliliters, pieces | Offline Mode | Works without internet | About | Version 1.0.0 | Home | Inventory | Recipes | More
+
+ILLEGIBLE: ['50 g · Fridge', '2 pcs · Fridge', '50 g · Pantry', '400 g · Fridge', 'Almost Ready (1)', 'Smart Swap (1)']
