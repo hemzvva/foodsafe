@@ -36,7 +36,7 @@ One table for every record. A field follows its line; no record invents another 
 | A unit, a zone, an outcome, a source | `String`, the raw value of CORE-API §2.3 (`g`, `ml`, `L`, `pcs`, `cloves`; `pantry`, `fridge`, `freezer`; `used`, `thrownAway`; `cook`, `manual`) | A raw value that a later version no longer knows gives `nil` from `init(rawValue:)` and fails I-13; it never traps. The property of the class is a `String`, and a computed property converts. |
 | The id of a row, an outcome or an alarm | `String`, a UUID in lower case (`8-4-4-4-12` hexadecimal digits) | CORE-API §2.5: ids are lower-case text. |
 | The id of an ingredient or a recipe | `String`, as the content writes it (shape of I-01) | It is the key into the bundled content. |
-| The swaps of a session | one `String`: pairs `ingredientId=memberId` joined by `;`, sorted by ingredient id (scalar order), empty when there are none | An id has no `=` or `;` (I-01), so the text is unambiguous. A dictionary attribute needs a storage behaviour that no page of Apple that this work read describes (§11). A pure encoder and decoder carry a test. |
+| The swaps of a session (D-X-76) | one `String`: pairs `ingredientId=memberId` joined by `;`, sorted by ingredient id (scalar order), empty when there are none | An id has no `=` or `;` (I-01), so the text is unambiguous. A dictionary attribute needs a storage behaviour that no page of Apple that this work read describes (§11). A pure encoder and decoder carry a test. |
 | A note and a name | `String`, cleaned by `FieldText.clean` (§5) before it is written | One place decides what a stored text is. |
 | A flag | `Bool` | |
 

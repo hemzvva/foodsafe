@@ -706,7 +706,7 @@ Each edge state has one text, used wherever the state occurs. A state that shows
 **The Licenses page.** Pushed by `about-licenses`; title `Licenses`. It shows, for each of the three fonts in alphabetical order (Caveat Brush, Kalam, Patrick Hand), the font's name and then the full text of its licence file, as the file holds it (the file's first line is its copyright line). The files are the three of `assets/fonts/licenses/`, copied into the app bundle; the page reads them and types nothing of their text. A file that cannot be read shows the font's name and the line `This licence text could not be read.`, and the page still shows the others.
 
 - R-13-8 The About page and the Licenses page have no control other than the three rows and the back control.
-- R-13-9 `about-privacy` and `about-support` show only when their build value is an address that starts with `https://`. The release check of `03-ENGINEERING/BUILD-ENVIRONMENT.md` fails the build when either value is empty, so a store build never lacks them.
+- R-13-9 (D-X-93) `about-privacy` and `about-support` show only when their build value is an address that starts with `https://`. The release check of `03-ENGINEERING/BUILD-ENVIRONMENT.md` fails the build when either value is empty, so a store build never lacks them.
 
 **Acceptance.** A fresh install of version `1.0.0`, build `57`, permission for notifications not decided.
 
