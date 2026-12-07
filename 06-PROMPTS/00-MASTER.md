@@ -32,5 +32,5 @@ Begin with step 1.
 
 ## Notes for the owner (not part of the prompt)
 
-- Put the kit's contents at the root of a private GitHub repository: `.github/workflows/` only runs from the root of a repository.
+- The GitHub repository `foodsafe` already holds this kit at its root: have OpenCode clone it and work in it. If you use the zip instead, put the zip's contents at the root of a private repository (`.github/workflows/` only runs from the root of a repository).
 - GitHub Actions minutes for a private repository on macOS runners are limited by the plan; `OWNER-INPUTS.md` and `03-ENGINEERING/BUILD-ENVIRONMENT.md` §2 say how the build avoids waste.
