@@ -33,7 +33,7 @@ Ids are kebab-case and equal the catalog and recipe ids. `art-manifest.json` is 
 3. **Dish art versus recipe lists.** Some dishes show items the recipe does not list (cucumber, scallion, parmesan, thyme). Each is added as an optional garnish in the recipe data, or the dish is regenerated.
 4. **Owner eyeball.** The cilantro and parsley cutouts, and two apple images, look almost the same; check that the pairs are not swapped.
 5. **Eight new recipes have no dish art.** They show a placeholder (`cat-<category of the main ingredient>` on a card) until art exists. Prompts: section 6.
-6. **Not yet made:** cooking-scene painting (S-07), app icon (1024 x 1024, no alpha, to be composed from `spot-welcome`), Home category tile for any category beyond the six.
+6. **Not yet made:** the five cooking scenes of S-07 (`scene.prep`, `scene.pan`, `scene.pot`, `scene.oven`, `scene.plate`), app icon (1024 x 1024, no alpha, to be composed from `spot-welcome`), Home category tile for any category beyond the six.
 
 ## 5. Paper texture
 The tile is subtle (luma standard deviation 3.6, the mockup's paper pixels 4.1) and has a faint wrap seam (4.0 against 2.5 between neighbouring columns). Owner rule: the screen background is flat cream. Use the tile only after a side-by-side with the flat version, at most 0.35 opacity, multiply blend. Default: none.
@@ -43,4 +43,4 @@ Cutout template (`{s}` is the subject): "Hand-painted watercolor and ink illustr
 For white or cream subjects, change the background to a flat pale blue-grey instead of cream so the subject can be keyed without losing its interior, and key by flood fill from the border, not by colour distance (`confirm` by running it once).
 Dish template: "Hand-painted watercolor and ink illustration of {s}, seen from a three-quarter overhead angle, on a rustic wooden board with a folded linen napkin and a few scattered fresh ingredients. Warm cookbook sketchbook style with loose brown ink lines and rich, appetizing watercolor washes. The food fills most of the frame and the scene runs edge to edge. No text, no lettering, no border." Aspect 4:3, resized to 960 pixels wide.
 Subjects for the six line-art cutouts: a glass bottle of milk with a paper cap; a fresh white ball of mozzarella with a slice cut off; a block of white tofu with one cube cut; an empty small glass storage jar with a wooden lid; a block of crumbly white feta; a block of pale yellow butter partly unwrapped.
-Subjects for the new dishes and the cooking scene are written in `01-PRODUCT/RECIPE-CONTENT-SPEC.md` next to each recipe.
+Subjects for the new dishes and the five cooking scenes are written in `01-PRODUCT/RECIPE-CONTENT-SPEC.md` next to each recipe.

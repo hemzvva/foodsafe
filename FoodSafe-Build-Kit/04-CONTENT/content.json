@@ -1,0 +1,4154 @@
+{
+ "catalog": [
+  {
+   "aliases": [
+    "tomato"
+   ],
+   "artId": "ingredient.tomato",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "tomato",
+   "name": "Tomatoes",
+   "starter": true,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.spinach",
+   "category": "vegetables",
+   "clusterId": "leafy-greens",
+   "defaultQuantity": "250",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "spinach",
+   "name": "Spinach",
+   "starter": true,
+   "typicalShelfDays": 3
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.kale",
+   "category": "vegetables",
+   "clusterId": "leafy-greens",
+   "defaultQuantity": "200",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "kale",
+   "name": "Kale",
+   "starter": false,
+   "typicalShelfDays": 3
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.broccoli",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "300",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "broccoli",
+   "name": "Broccoli",
+   "starter": false,
+   "typicalShelfDays": 3
+  },
+  {
+   "aliases": [
+    "carrot"
+   ],
+   "artId": "ingredient.carrot",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "5",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "carrot",
+   "name": "Carrots",
+   "starter": true,
+   "typicalShelfDays": 14
+  },
+  {
+   "aliases": [
+    "celery stalks"
+   ],
+   "artId": "ingredient.celery",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "6",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "celery",
+   "name": "Celery",
+   "starter": false,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [
+    "onions"
+   ],
+   "artId": "ingredient.onion",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "3",
+   "defaultUnit": "pcs",
+   "defaultZone": "pantry",
+   "id": "onion",
+   "name": "Onion",
+   "starter": true,
+   "typicalShelfDays": 30
+  },
+  {
+   "aliases": [
+    "garlic cloves"
+   ],
+   "artId": "ingredient.garlic",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "10",
+   "defaultUnit": "cloves",
+   "defaultZone": "pantry",
+   "id": "garlic",
+   "name": "Garlic",
+   "starter": true,
+   "typicalShelfDays": 30
+  },
+  {
+   "aliases": [
+    "potato"
+   ],
+   "artId": "ingredient.potato",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "1000",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "potato",
+   "name": "Potatoes",
+   "starter": true,
+   "typicalShelfDays": 30
+  },
+  {
+   "aliases": [
+    "bell pepper",
+    "capsicum"
+   ],
+   "artId": "ingredient.bell-pepper",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "3",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "bell-pepper",
+   "name": "Bell Peppers",
+   "starter": false,
+   "typicalShelfDays": 4
+  },
+  {
+   "aliases": [
+    "courgette"
+   ],
+   "artId": "ingredient.zucchini",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "2",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "zucchini",
+   "name": "Zucchini",
+   "starter": false,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [
+    "mushroom"
+   ],
+   "artId": "ingredient.mushroom",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "250",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "mushroom",
+   "name": "Mushrooms",
+   "starter": false,
+   "typicalShelfDays": 3
+  },
+  {
+   "aliases": [
+    "green peas",
+    "frozen peas"
+   ],
+   "artId": "ingredient.peas",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "freezer",
+   "id": "peas",
+   "name": "Peas",
+   "starter": false,
+   "typicalShelfDays": 240
+  },
+  {
+   "aliases": [
+    "ginger root"
+   ],
+   "artId": "ingredient.ginger",
+   "category": "vegetables",
+   "clusterId": null,
+   "defaultQuantity": "100",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "ginger",
+   "name": "Ginger",
+   "starter": false,
+   "typicalShelfDays": 14
+  },
+  {
+   "aliases": [
+    "avocado"
+   ],
+   "artId": "ingredient.avocado",
+   "category": "fruits",
+   "clusterId": null,
+   "defaultQuantity": "2",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "avocado",
+   "name": "Avocados",
+   "starter": false,
+   "typicalShelfDays": 3
+  },
+  {
+   "aliases": [
+    "apple"
+   ],
+   "artId": "ingredient.apple",
+   "category": "fruits",
+   "clusterId": null,
+   "defaultQuantity": "6",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "apple",
+   "name": "Apples",
+   "starter": true,
+   "typicalShelfDays": 28
+  },
+  {
+   "aliases": [
+    "banana"
+   ],
+   "artId": "ingredient.banana",
+   "category": "fruits",
+   "clusterId": null,
+   "defaultQuantity": "5",
+   "defaultUnit": "pcs",
+   "defaultZone": "pantry",
+   "id": "banana",
+   "name": "Bananas",
+   "starter": true,
+   "typicalShelfDays": 3
+  },
+  {
+   "aliases": [
+    "lemon"
+   ],
+   "artId": "ingredient.lemon",
+   "category": "fruits",
+   "clusterId": "citrus",
+   "defaultQuantity": "3",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "lemon",
+   "name": "Lemons",
+   "starter": true,
+   "typicalShelfDays": 10
+  },
+  {
+   "aliases": [
+    "lime"
+   ],
+   "artId": "ingredient.lime",
+   "category": "fruits",
+   "clusterId": "citrus",
+   "defaultQuantity": "3",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "lime",
+   "name": "Limes",
+   "starter": false,
+   "typicalShelfDays": 10
+  },
+  {
+   "aliases": [
+    "orange"
+   ],
+   "artId": "ingredient.orange",
+   "category": "fruits",
+   "clusterId": null,
+   "defaultQuantity": "4",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "orange",
+   "name": "Oranges",
+   "starter": false,
+   "typicalShelfDays": 10
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.milk",
+   "category": "dairy",
+   "clusterId": "milk-cream",
+   "defaultQuantity": "1000",
+   "defaultUnit": "ml",
+   "defaultZone": "fridge",
+   "id": "milk",
+   "name": "Milk",
+   "starter": true,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [
+    "heavy cream",
+    "whipping cream"
+   ],
+   "artId": "ingredient.cream",
+   "category": "dairy",
+   "clusterId": "milk-cream",
+   "defaultQuantity": "250",
+   "defaultUnit": "ml",
+   "defaultZone": "fridge",
+   "id": "cream",
+   "name": "Cream",
+   "starter": false,
+   "typicalShelfDays": 10
+  },
+  {
+   "aliases": [
+    "yoghurt"
+   ],
+   "artId": "ingredient.yogurt",
+   "category": "dairy",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "yogurt",
+   "name": "Yogurt",
+   "starter": true,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.butter",
+   "category": "dairy",
+   "clusterId": null,
+   "defaultQuantity": "250",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "butter",
+   "name": "Butter",
+   "starter": true,
+   "typicalShelfDays": 30
+  },
+  {
+   "aliases": [
+    "cheddar",
+    "cheese"
+   ],
+   "artId": "ingredient.cheddar",
+   "category": "dairy",
+   "clusterId": "melting-cheese",
+   "defaultQuantity": "200",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "cheddar",
+   "name": "Cheddar Cheese",
+   "starter": true,
+   "typicalShelfDays": 21
+  },
+  {
+   "aliases": [
+    "mozzarella"
+   ],
+   "artId": "ingredient.mozzarella",
+   "category": "dairy",
+   "clusterId": "melting-cheese",
+   "defaultQuantity": "125",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "mozzarella",
+   "name": "Mozzarella Cheese",
+   "starter": false,
+   "typicalShelfDays": 14
+  },
+  {
+   "aliases": [
+    "feta"
+   ],
+   "artId": "ingredient.feta",
+   "category": "dairy",
+   "clusterId": null,
+   "defaultQuantity": "200",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "feta",
+   "name": "Feta Cheese",
+   "starter": false,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [
+    "egg"
+   ],
+   "artId": "ingredient.egg",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "12",
+   "defaultUnit": "pcs",
+   "defaultZone": "fridge",
+   "id": "egg",
+   "name": "Eggs",
+   "starter": true,
+   "typicalShelfDays": 21
+  },
+  {
+   "aliases": [
+    "chicken"
+   ],
+   "artId": "ingredient.chicken-breast",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "chicken-breast",
+   "name": "Chicken Breast",
+   "starter": true,
+   "typicalShelfDays": 1
+  },
+  {
+   "aliases": [
+    "minced beef",
+    "beef mince"
+   ],
+   "artId": "ingredient.ground-beef",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "ground-beef",
+   "name": "Ground Beef",
+   "starter": false,
+   "typicalShelfDays": 1
+  },
+  {
+   "aliases": [
+    "salmon fillet"
+   ],
+   "artId": "ingredient.salmon",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "300",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "salmon",
+   "name": "Salmon",
+   "starter": false,
+   "typicalShelfDays": 1
+  },
+  {
+   "aliases": [
+    "prawns"
+   ],
+   "artId": "ingredient.shrimp",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "250",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "shrimp",
+   "name": "Shrimp",
+   "starter": false,
+   "typicalShelfDays": 1
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.tofu",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "400",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "tofu",
+   "name": "Tofu",
+   "starter": false,
+   "typicalShelfDays": 7
+  },
+  {
+   "aliases": [
+    "lentil"
+   ],
+   "artId": "ingredient.lentils",
+   "category": "proteins",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "lentils",
+   "name": "Lentils",
+   "starter": false,
+   "typicalShelfDays": 365
+  },
+  {
+   "aliases": [
+    "garbanzo beans"
+   ],
+   "artId": "ingredient.chickpeas",
+   "category": "proteins",
+   "clusterId": "canned-beans",
+   "defaultQuantity": "400",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "chickpeas",
+   "name": "Chickpeas",
+   "starter": false,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [
+    "black bean"
+   ],
+   "artId": "ingredient.black-beans",
+   "category": "proteins",
+   "clusterId": "canned-beans",
+   "defaultQuantity": "400",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "black-beans",
+   "name": "Black Beans",
+   "starter": false,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.rice",
+   "category": "grains",
+   "clusterId": null,
+   "defaultQuantity": "1000",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "rice",
+   "name": "Rice",
+   "starter": true,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [
+    "spaghetti"
+   ],
+   "artId": "ingredient.pasta",
+   "category": "grains",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "pasta",
+   "name": "Pasta",
+   "starter": true,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [
+    "bread slices",
+    "toast"
+   ],
+   "artId": "ingredient.bread",
+   "category": "grains",
+   "clusterId": null,
+   "defaultQuantity": "10",
+   "defaultUnit": "pcs",
+   "defaultZone": "pantry",
+   "id": "bread",
+   "name": "Bread",
+   "starter": true,
+   "typicalShelfDays": 14
+  },
+  {
+   "aliases": [
+    "tortilla",
+    "wraps"
+   ],
+   "artId": "ingredient.tortilla",
+   "category": "grains",
+   "clusterId": null,
+   "defaultQuantity": "8",
+   "defaultUnit": "pcs",
+   "defaultZone": "pantry",
+   "id": "tortilla",
+   "name": "Tortillas",
+   "starter": false,
+   "typicalShelfDays": 90
+  },
+  {
+   "aliases": [
+    "rolled oats",
+    "oatmeal"
+   ],
+   "artId": "ingredient.oats",
+   "category": "grains",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "oats",
+   "name": "Oats",
+   "starter": false,
+   "typicalShelfDays": 120
+  },
+  {
+   "aliases": [
+    "plain flour"
+   ],
+   "artId": "ingredient.flour",
+   "category": "grains",
+   "clusterId": null,
+   "defaultQuantity": "1000",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "flour",
+   "name": "Flour",
+   "starter": false,
+   "typicalShelfDays": 180
+  },
+  {
+   "aliases": [
+    "oil"
+   ],
+   "artId": "ingredient.olive-oil",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "ml",
+   "defaultZone": "pantry",
+   "id": "olive-oil",
+   "name": "Olive Oil",
+   "starter": true,
+   "typicalShelfDays": 180
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.salt",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "salt",
+   "name": "Salt",
+   "starter": true,
+   "typicalShelfDays": 1825
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.black-pepper",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "50",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "black-pepper",
+   "name": "Black Pepper",
+   "starter": true,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.sugar",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "sugar",
+   "name": "Sugar",
+   "starter": false,
+   "typicalShelfDays": 540
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.honey",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "350",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "honey",
+   "name": "Honey",
+   "starter": false,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.vinegar",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "500",
+   "defaultUnit": "ml",
+   "defaultZone": "pantry",
+   "id": "vinegar",
+   "name": "Vinegar",
+   "starter": false,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.soy-sauce",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "250",
+   "defaultUnit": "ml",
+   "defaultZone": "pantry",
+   "id": "soy-sauce",
+   "name": "Soy Sauce",
+   "starter": false,
+   "typicalShelfDays": 1095
+  },
+  {
+   "aliases": [
+    "broth",
+    "stock"
+   ],
+   "artId": "ingredient.broth",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "1000",
+   "defaultUnit": "ml",
+   "defaultZone": "pantry",
+   "id": "vegetable-broth",
+   "name": "Vegetable Broth",
+   "starter": false,
+   "typicalShelfDays": 365
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.coconut-milk",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "400",
+   "defaultUnit": "ml",
+   "defaultZone": "pantry",
+   "id": "coconut-milk",
+   "name": "Coconut Milk",
+   "starter": false,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.curry-paste",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "100",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "curry-paste",
+   "name": "Curry Paste",
+   "starter": false,
+   "typicalShelfDays": 365
+  },
+  {
+   "aliases": [
+    "ground cumin"
+   ],
+   "artId": "ingredient.cumin",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "50",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "cumin",
+   "name": "Cumin",
+   "starter": false,
+   "typicalShelfDays": 1095
+  },
+  {
+   "aliases": [
+    "red pepper flakes",
+    "chilli flakes"
+   ],
+   "artId": "ingredient.chili-flakes",
+   "category": "others",
+   "clusterId": null,
+   "defaultQuantity": "30",
+   "defaultUnit": "g",
+   "defaultZone": "pantry",
+   "id": "chili-flakes",
+   "name": "Chili Flakes",
+   "starter": false,
+   "typicalShelfDays": 730
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.basil",
+   "category": "others",
+   "clusterId": "fresh-herbs",
+   "defaultQuantity": "30",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "basil",
+   "name": "Basil",
+   "starter": false,
+   "typicalShelfDays": 10
+  },
+  {
+   "aliases": [],
+   "artId": "ingredient.parsley",
+   "category": "others",
+   "clusterId": "fresh-herbs",
+   "defaultQuantity": "30",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "parsley",
+   "name": "Parsley",
+   "starter": false,
+   "typicalShelfDays": 2
+  },
+  {
+   "aliases": [
+    "coriander"
+   ],
+   "artId": "ingredient.cilantro",
+   "category": "others",
+   "clusterId": "fresh-herbs",
+   "defaultQuantity": "30",
+   "defaultUnit": "g",
+   "defaultZone": "fridge",
+   "id": "cilantro",
+   "name": "Cilantro",
+   "starter": false,
+   "typicalShelfDays": 14
+  }
+ ],
+ "recipes": [
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.tomato-pasta",
+   "id": "tomato-pasta",
+   "ingredients": [
+    {
+     "amount": "300",
+     "ingredientId": "pasta",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "400",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "basil",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "tomato",
+      "garlic",
+      "basil"
+     ],
+     "instruction": "Chop the tomatoes. Slice the garlic thinly. If you have the herb, tear it.",
+     "pictureId": "scene.prep",
+     "title": "Prep the tomatoes and garlic"
+    },
+    {
+     "ingredientIds": [
+      "pasta",
+      "salt"
+     ],
+     "instruction": "Bring a large pot of water to a boil and add the salt. Cook the pasta for 8 to 10 minutes, or as long as the package says.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 540,
+     "title": "Boil the pasta"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "garlic"
+     ],
+     "instruction": "Warm the oil in a wide pan over medium heat. Add the garlic and cook it for 1 minute, until it smells sweet. Do not let it brown.",
+     "pictureId": "scene.pan",
+     "title": "Warm the oil and garlic"
+    },
+    {
+     "ingredientIds": [
+      "tomato"
+     ],
+     "instruction": "Add the tomatoes. Simmer them over medium heat until they break down into a sauce.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 480,
+     "title": "Simmer the tomatoes"
+    },
+    {
+     "ingredientIds": [
+      "pasta"
+     ],
+     "instruction": "Scoop out some of the pasta water, then drain the pasta. Toss the pasta in the sauce. Add a splash of the water until the sauce coats it.",
+     "pictureId": "scene.pan",
+     "title": "Toss together"
+    },
+    {
+     "ingredientIds": [
+      "black-pepper",
+      "basil"
+     ],
+     "instruction": "Taste, then add the pepper. Top with the herb and serve right away.",
+     "pictureId": "scene.plate",
+     "title": "Season and serve"
+    }
+   ],
+   "title": "Tomato Pasta",
+   "totalMinutes": 25
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.chicken-stir-fry",
+   "id": "chicken-stir-fry",
+   "ingredients": [
+    {
+     "amount": "300",
+     "ingredientId": "chicken-breast",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "bell-pepper",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "broccoli",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "ginger",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "soy-sauce",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "chili-flakes",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Rinse the rice. Put it in a pot with about twice its volume of water, cover it, and simmer on low until the water is gone.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Start the rice"
+    },
+    {
+     "ingredientIds": [
+      "chicken-breast",
+      "bell-pepper",
+      "broccoli",
+      "ginger",
+      "garlic"
+     ],
+     "instruction": "Slice the chicken into thin strips. Cut the peppers and the broccoli into bite-size pieces. Grate the ginger and mince the garlic.",
+     "pictureId": "scene.prep",
+     "title": "Prep everything"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "chicken-breast"
+     ],
+     "instruction": "Heat the oil in a wok or a wide pan until it shimmers. Stir-fry the chicken until it is golden. It is done when no pink is left and a thermometer in the thickest piece reads 165°F (74°C).",
+     "pictureId": "scene.pan",
+     "timerSeconds": 360,
+     "title": "Sear the chicken"
+    },
+    {
+     "ingredientIds": [
+      "bell-pepper",
+      "broccoli",
+      "ginger",
+      "garlic"
+     ],
+     "instruction": "Add the peppers, the broccoli, the ginger and the garlic. Toss over high heat until the vegetables are just tender.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 240,
+     "title": "Add the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "soy-sauce",
+      "rice",
+      "cilantro",
+      "chili-flakes"
+     ],
+     "instruction": "Pour in the soy sauce and toss to coat. Serve over the rice, with the herb and the chili flakes on top.",
+     "pictureId": "scene.plate",
+     "title": "Glaze and serve"
+    }
+   ],
+   "title": "Chicken Stir-fry",
+   "totalMinutes": 35
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.lentil-soup",
+   "id": "lentil-soup",
+   "ingredients": [
+    {
+     "amount": "200",
+     "ingredientId": "lentils",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "celery",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "1000",
+     "ingredientId": "vegetable-broth",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "cumin",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "onion",
+      "carrot",
+      "celery",
+      "garlic",
+      "lentils"
+     ],
+     "instruction": "Chop the onion, the carrots and the celery. Mince the garlic. Rinse the lentils and pick out any small stones.",
+     "pictureId": "scene.prep",
+     "title": "Prep the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "onion",
+      "carrot",
+      "celery"
+     ],
+     "instruction": "Warm the oil in a large pot over medium heat. Cook the onion, the carrots and the celery until they are soft.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 300,
+     "title": "Soften the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "garlic",
+      "cumin",
+      "lentils",
+      "vegetable-broth"
+     ],
+     "instruction": "Stir in the garlic and the cumin for 30 seconds. Add the lentils and the broth, and bring to a boil.",
+     "pictureId": "scene.pot",
+     "title": "Add lentils and broth"
+    },
+    {
+     "ingredientIds": [
+      "lentils"
+     ],
+     "instruction": "Lower the heat and simmer, partly covered, until the lentils are completely tender.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 1500,
+     "title": "Simmer"
+    },
+    {
+     "ingredientIds": [
+      "salt",
+      "parsley"
+     ],
+     "instruction": "Add the salt. For a thicker soup, blend about half of it. Serve with the herb on top.",
+     "pictureId": "scene.plate",
+     "title": "Season and serve"
+    }
+   ],
+   "title": "Lentil Soup",
+   "totalMinutes": 45
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.vegetable-curry",
+   "id": "vegetable-curry",
+   "ingredients": [
+    {
+     "amount": "400",
+     "ingredientId": "coconut-milk",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "40",
+     "ingredientId": "curry-paste",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "240",
+     "ingredientId": "chickpeas",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "100",
+     "ingredientId": "spinach",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "ginger",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "200",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Rinse the rice. Put it in a pot with about twice its volume of water, cover it, and simmer on low until the water is gone.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Start the rice"
+    },
+    {
+     "ingredientIds": [
+      "onion",
+      "olive-oil",
+      "garlic",
+      "ginger",
+      "curry-paste"
+     ],
+     "instruction": "Chop the onion. Soften it in the oil over medium heat. Add the garlic, the ginger and the curry paste, and fry for 1 minute until fragrant.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 360,
+     "title": "Build the base"
+    },
+    {
+     "ingredientIds": [
+      "coconut-milk",
+      "chickpeas"
+     ],
+     "instruction": "Pour in the coconut milk and add the beans. Simmer until the sauce thickens a little.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 720,
+     "title": "Simmer"
+    },
+    {
+     "ingredientIds": [
+      "spinach"
+     ],
+     "instruction": "Stir in the greens until they wilt.",
+     "pictureId": "scene.pot",
+     "title": "Wilt the greens"
+    },
+    {
+     "ingredientIds": [
+      "rice",
+      "cilantro"
+     ],
+     "instruction": "Spoon the curry over the rice and scatter the herb on top.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Vegetable Curry",
+   "totalMinutes": 40
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.spinach-egg-skillet",
+   "id": "spinach-egg-skillet",
+   "ingredients": [
+    {
+     "amount": "150",
+     "ingredientId": "spinach",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "4",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "40",
+     "ingredientId": "feta",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "chili-flakes",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "tomato",
+      "garlic"
+     ],
+     "instruction": "Halve the tomatoes and slice the garlic. Warm the oil in a skillet, add both, and cook until the tomatoes soften.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 180,
+     "title": "Blister the tomatoes"
+    },
+    {
+     "ingredientIds": [
+      "spinach"
+     ],
+     "instruction": "Add the greens by the handful. Let each handful wilt before you add more.",
+     "pictureId": "scene.pan",
+     "title": "Wilt the greens"
+    },
+    {
+     "ingredientIds": [
+      "egg",
+      "salt",
+      "black-pepper"
+     ],
+     "instruction": "Make small wells in the greens and crack an egg into each. Add the salt and the pepper.",
+     "pictureId": "scene.pan",
+     "title": "Add the eggs"
+    },
+    {
+     "ingredientIds": [
+      "egg"
+     ],
+     "instruction": "Cover the skillet and cook on low until the whites and the yolks are firm. Eggs that are not firm can carry Salmonella.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 360,
+     "title": "Cover and cook"
+    },
+    {
+     "ingredientIds": [
+      "feta",
+      "chili-flakes"
+     ],
+     "instruction": "Crumble the feta over the top, add the chili flakes, and serve from the skillet.",
+     "pictureId": "scene.plate",
+     "title": "Finish"
+    }
+   ],
+   "title": "Spinach & Egg Skillet",
+   "totalMinutes": 20
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.chickpea-salad",
+   "id": "chickpea-salad",
+   "ingredients": [
+    {
+     "amount": "240",
+     "ingredientId": "chickpeas",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "200",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "0.5",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lemon",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "60",
+     "ingredientId": "feta",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "chickpeas",
+      "tomato",
+      "onion"
+     ],
+     "instruction": "Drain and rinse the beans. Chop the tomatoes. Slice the onion very thinly.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "lemon",
+      "olive-oil",
+      "salt",
+      "onion"
+     ],
+     "instruction": "Whisk the juice of the citrus with the oil and the salt. Let the onion sit in it for 5 minutes to soften its bite.",
+     "pictureId": "scene.prep",
+     "timerSeconds": 300,
+     "title": "Make the dressing"
+    },
+    {
+     "ingredientIds": [
+      "chickpeas",
+      "tomato",
+      "feta",
+      "parsley"
+     ],
+     "instruction": "Toss the beans and the tomatoes with the dressing. Top with the feta and the herb.",
+     "pictureId": "scene.plate",
+     "title": "Toss and serve"
+    }
+   ],
+   "title": "Chickpea Salad",
+   "totalMinutes": 10
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.mushroom-risotto",
+   "id": "mushroom-risotto",
+   "ingredients": [
+    {
+     "amount": "240",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "300",
+     "ingredientId": "mushroom",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "900",
+     "ingredientId": "vegetable-broth",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "60",
+     "ingredientId": "cream",
+     "isOptional": true,
+     "unit": "ml"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "vegetable-broth"
+     ],
+     "instruction": "Heat the broth in a small pot and keep it just below a simmer.",
+     "pictureId": "scene.pot",
+     "title": "Warm the broth"
+    },
+    {
+     "ingredientIds": [
+      "mushroom",
+      "butter"
+     ],
+     "instruction": "Slice the mushrooms. Melt half of the butter in a wide pan and fry the mushrooms until golden. Set them aside.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 360,
+     "title": "Brown the mushrooms"
+    },
+    {
+     "ingredientIds": [
+      "onion",
+      "garlic",
+      "butter",
+      "rice"
+     ],
+     "instruction": "Chop the onion and the garlic. Soften them in the rest of the butter. Stir in the rice for 1 minute.",
+     "pictureId": "scene.pan",
+     "title": "Toast the rice"
+    },
+    {
+     "ingredientIds": [
+      "vegetable-broth",
+      "rice"
+     ],
+     "instruction": "Add the warm broth a ladle at a time. Stir until each ladle is absorbed before you add the next. Short-grain rice gives the creamiest result.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 1080,
+     "title": "Add the broth slowly"
+    },
+    {
+     "ingredientIds": [
+      "mushroom",
+      "cream",
+      "salt",
+      "parsley"
+     ],
+     "instruction": "Fold in the mushrooms, the milk or cream and the salt. Rest for 2 minutes, then scatter the herb on top.",
+     "pictureId": "scene.plate",
+     "timerSeconds": 120,
+     "title": "Finish"
+    }
+   ],
+   "title": "Mushroom Risotto",
+   "totalMinutes": 45
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.fried-rice",
+   "id": "fried-rice",
+   "ingredients": [
+    {
+     "amount": "150",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "100",
+     "ingredientId": "peas",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "soy-sauce",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "chili-flakes",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Rinse the rice. Put it in a pot with about twice its volume of water, cover it, and simmer on low until the water is gone.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 720,
+     "title": "Cook the rice"
+    },
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Spread the hot rice on a tray so it cools quickly. Fry it within the hour, or put it in the refrigerator within 1 hour of cooking and fry it the next day. Cooked rice that has sat out for more than 2 hours should be thrown away.",
+     "pictureId": "scene.prep",
+     "title": "Cool the rice fast"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "egg"
+     ],
+     "instruction": "Heat half of the oil in a wok. Scramble the eggs until they are firm, then set them aside.",
+     "pictureId": "scene.pan",
+     "title": "Scramble the eggs"
+    },
+    {
+     "ingredientIds": [
+      "carrot",
+      "garlic",
+      "peas",
+      "olive-oil"
+     ],
+     "instruction": "Dice the carrot and mince the garlic. Stir-fry them with the peas in the rest of the oil for 2 minutes.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 120,
+     "title": "Fry the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Add the cold rice and fry until it is steaming hot all the way through. Rice kept in the refrigerator should reach 165°F (74°C).",
+     "pictureId": "scene.pan",
+     "timerSeconds": 180,
+     "title": "Add the rice"
+    },
+    {
+     "ingredientIds": [
+      "egg",
+      "soy-sauce",
+      "chili-flakes"
+     ],
+     "instruction": "Return the eggs, add the soy sauce and toss. Finish with the chili flakes.",
+     "pictureId": "scene.plate",
+     "title": "Season and serve"
+    }
+   ],
+   "title": "Egg Fried Rice",
+   "totalMinutes": 30
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.beef-tacos",
+   "id": "beef-tacos",
+   "ingredients": [
+    {
+     "amount": "6",
+     "ingredientId": "tortilla",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "400",
+     "ingredientId": "ground-beef",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "cumin",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "avocado",
+     "isOptional": true,
+     "unit": "pcs"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lime",
+     "isOptional": true,
+     "unit": "pcs"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "tomato",
+      "avocado",
+      "lime",
+      "onion",
+      "garlic"
+     ],
+     "instruction": "Dice the tomatoes and the avocado. Cut the citrus into wedges. Chop the onion and mince the garlic.",
+     "pictureId": "scene.prep",
+     "title": "Prep the toppings"
+    },
+    {
+     "ingredientIds": [
+      "ground-beef",
+      "onion",
+      "garlic"
+     ],
+     "instruction": "Cook the beef with the onion and the garlic in a pan, breaking it up. It is done when no pink is left and a thermometer reads 160°F (71°C).",
+     "pictureId": "scene.pan",
+     "timerSeconds": 480,
+     "title": "Brown the beef"
+    },
+    {
+     "ingredientIds": [
+      "cumin",
+      "salt"
+     ],
+     "instruction": "Stir in the cumin and the salt, and cook for 1 more minute.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 60,
+     "title": "Season"
+    },
+    {
+     "ingredientIds": [
+      "tortilla"
+     ],
+     "instruction": "Warm the tortillas in a dry pan, a few seconds on each side.",
+     "pictureId": "scene.pan",
+     "title": "Warm the tortillas"
+    },
+    {
+     "ingredientIds": [
+      "tortilla",
+      "ground-beef",
+      "tomato",
+      "avocado",
+      "lime",
+      "cilantro"
+     ],
+     "instruction": "Fill the tortillas with the beef and the toppings. Finish with the herb.",
+     "pictureId": "scene.plate",
+     "title": "Assemble"
+    }
+   ],
+   "title": "Beef Tacos",
+   "totalMinutes": 25
+  },
+  {
+   "baseServings": 1,
+   "heroArtId": "dish.omelette",
+   "id": "omelette",
+   "ingredients": [
+    {
+     "amount": "3",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "40",
+     "ingredientId": "cheddar",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "milk",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "egg",
+      "milk",
+      "salt",
+      "black-pepper"
+     ],
+     "instruction": "Whisk the eggs with the milk or cream, the salt and the pepper until no streaks are left.",
+     "pictureId": "scene.prep",
+     "title": "Whisk"
+    },
+    {
+     "ingredientIds": [
+      "butter",
+      "egg"
+     ],
+     "instruction": "Melt the butter in a non-stick pan over medium-low heat. Pour in the eggs and stir gently until they begin to set. Stop stirring when no liquid egg is left on top.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 120,
+     "title": "Cook"
+    },
+    {
+     "ingredientIds": [
+      "cheddar",
+      "parsley"
+     ],
+     "instruction": "Scatter the cheese over one half. Fold the omelette in half and slide it onto a plate. Top with the herb.",
+     "pictureId": "scene.plate",
+     "title": "Fill and fold"
+    }
+   ],
+   "title": "Cheese Omelette",
+   "totalMinutes": 10
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.banana-oat-pancakes",
+   "id": "banana-oat-pancakes",
+   "ingredients": [
+    {
+     "amount": "2",
+     "ingredientId": "banana",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "100",
+     "ingredientId": "oats",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "120",
+     "ingredientId": "milk",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "honey",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "banana",
+      "oats",
+      "egg",
+      "milk"
+     ],
+     "instruction": "Blend the bananas, the oats, the eggs and the milk or cream until smooth. Let the batter rest for 5 minutes.",
+     "pictureId": "scene.prep",
+     "timerSeconds": 300,
+     "title": "Blend the batter"
+    },
+    {
+     "ingredientIds": [
+      "butter"
+     ],
+     "instruction": "Melt a little of the butter in a pan over medium heat.",
+     "pictureId": "scene.pan",
+     "title": "Heat the pan"
+    },
+    {
+     "ingredientIds": [
+      "butter"
+     ],
+     "instruction": "Pour small rounds of batter. Cook for 2 minutes, flip, and cook for 2 more minutes, until golden and set in the middle. Add more butter as needed.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 240,
+     "title": "Cook the pancakes"
+    },
+    {
+     "ingredientIds": [
+      "honey"
+     ],
+     "instruction": "Stack the pancakes and drizzle with the honey.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Banana Oat Pancakes",
+   "totalMinutes": 25
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.minestrone",
+   "id": "minestrone",
+   "ingredients": [
+    {
+     "amount": "100",
+     "ingredientId": "pasta",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "zucchini",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "celery",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "400",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "240",
+     "ingredientId": "black-beans",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1200",
+     "ingredientId": "vegetable-broth",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "50",
+     "ingredientId": "spinach",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "basil",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "onion",
+      "carrot",
+      "celery",
+      "zucchini",
+      "tomato",
+      "garlic",
+      "black-beans"
+     ],
+     "instruction": "Chop the onion, the carrots, the celery, the zucchini and the tomatoes. Mince the garlic. Drain and rinse the beans.",
+     "pictureId": "scene.prep",
+     "title": "Prep the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "onion",
+      "carrot",
+      "celery",
+      "garlic"
+     ],
+     "instruction": "Warm the oil in a large pot. Cook the onion, the carrots, the celery and the garlic until soft.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 480,
+     "title": "Soften the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "tomato",
+      "zucchini",
+      "black-beans",
+      "vegetable-broth"
+     ],
+     "instruction": "Add the tomatoes, the zucchini, the beans and the broth. Bring to a boil, then simmer.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Simmer"
+    },
+    {
+     "ingredientIds": [
+      "pasta"
+     ],
+     "instruction": "Stir in the pasta and cook until it is tender, following the package.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 600,
+     "title": "Add the pasta"
+    },
+    {
+     "ingredientIds": [
+      "spinach",
+      "salt",
+      "basil"
+     ],
+     "instruction": "Stir in the greens until they wilt. Add the salt. Serve with the herb on top.",
+     "pictureId": "scene.plate",
+     "title": "Finish"
+    }
+   ],
+   "title": "Minestrone",
+   "totalMinutes": 50
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.lemon-salmon",
+   "id": "lemon-salmon",
+   "ingredients": [
+    {
+     "amount": "300",
+     "ingredientId": "salmon",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lemon",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "200",
+     "ingredientId": "broccoli",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Rinse the rice. Put it in a pot with about twice its volume of water, cover it, and simmer on low until the water is gone.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Start the rice"
+    },
+    {
+     "ingredientIds": [
+      "broccoli",
+      "garlic"
+     ],
+     "instruction": "Heat the oven to 400°F (200°C). Cut the broccoli into florets and mince the garlic.",
+     "pictureId": "scene.prep",
+     "title": "Heat the oven"
+    },
+    {
+     "ingredientIds": [
+      "salmon",
+      "broccoli",
+      "butter",
+      "garlic",
+      "salt"
+     ],
+     "instruction": "Put the salmon and the broccoli on a tray. Dot with the butter, the garlic and the salt.",
+     "pictureId": "scene.oven",
+     "title": "Prepare the tray"
+    },
+    {
+     "ingredientIds": [
+      "lemon",
+      "salmon"
+     ],
+     "instruction": "Squeeze half of the citrus over the tray and roast. The salmon is done when a thermometer reads 145°F (63°C), or when the flesh turns opaque and flakes easily with a fork.",
+     "pictureId": "scene.oven",
+     "timerSeconds": 720,
+     "title": "Roast"
+    },
+    {
+     "ingredientIds": [
+      "rice",
+      "lemon",
+      "parsley"
+     ],
+     "instruction": "Serve the salmon and the broccoli over the rice, with the rest of the citrus and the herb.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Lemon Garlic Salmon",
+   "totalMinutes": 30
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.shakshuka",
+   "id": "shakshuka",
+   "ingredients": [
+    {
+     "amount": "5",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "600",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "bell-pepper",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "cumin",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "50",
+     "ingredientId": "feta",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "4",
+     "ingredientId": "bread",
+     "isOptional": true,
+     "unit": "pcs"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "onion",
+      "bell-pepper",
+      "garlic",
+      "tomato"
+     ],
+     "instruction": "Slice the onion and the pepper. Mince the garlic. Chop the tomatoes.",
+     "pictureId": "scene.prep",
+     "title": "Prep the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "onion",
+      "bell-pepper"
+     ],
+     "instruction": "Warm the oil in a deep skillet. Cook the onion and the pepper until soft.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 480,
+     "title": "Soften the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "garlic",
+      "cumin",
+      "salt",
+      "tomato"
+     ],
+     "instruction": "Add the garlic, the cumin, the salt and the tomatoes. Simmer until the sauce is thick.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 600,
+     "title": "Make the sauce"
+    },
+    {
+     "ingredientIds": [
+      "egg"
+     ],
+     "instruction": "Make wells in the sauce and crack an egg into each. Cover and cook until the whites and the yolks are firm.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 480,
+     "title": "Poach the eggs"
+    },
+    {
+     "ingredientIds": [
+      "feta",
+      "cilantro",
+      "bread"
+     ],
+     "instruction": "Top with the feta and the herb. Serve with the bread.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Shakshuka",
+   "totalMinutes": 40
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.garlic-shrimp-pasta",
+   "id": "garlic-shrimp-pasta",
+   "ingredients": [
+    {
+     "amount": "200",
+     "ingredientId": "pasta",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "250",
+     "ingredientId": "shrimp",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "4",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lemon",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "chili-flakes",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "pasta",
+      "salt"
+     ],
+     "instruction": "Bring a large pot of water to a boil and add the salt. Cook the pasta until it is al dente, following the package.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 540,
+     "title": "Boil the pasta"
+    },
+    {
+     "ingredientIds": [
+      "garlic",
+      "shrimp"
+     ],
+     "instruction": "Slice the garlic. Pat the shrimp dry.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "butter",
+      "garlic",
+      "shrimp"
+     ],
+     "instruction": "Melt the butter in a wide pan. Add the garlic and the shrimp. Cook for 2 to 3 minutes on each side, until the shrimp are pink and opaque.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 300,
+     "title": "Cook the shrimp"
+    },
+    {
+     "ingredientIds": [
+      "pasta",
+      "lemon",
+      "chili-flakes",
+      "parsley"
+     ],
+     "instruction": "Drain the pasta and toss it in the pan with the juice of the citrus. Top with the chili flakes and the herb.",
+     "pictureId": "scene.plate",
+     "title": "Toss and serve"
+    }
+   ],
+   "title": "Garlic Shrimp Pasta",
+   "totalMinutes": 25
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.potato-frittata",
+   "id": "potato-frittata",
+   "ingredients": [
+    {
+     "amount": "400",
+     "ingredientId": "potato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "6",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "50",
+     "ingredientId": "cheddar",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "potato",
+      "onion"
+     ],
+     "instruction": "Slice the potatoes thinly. Slice the onion.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "potato",
+      "onion",
+      "olive-oil"
+     ],
+     "instruction": "Cook the potatoes and the onion gently in the oil in an oven-safe pan until the potatoes are tender.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 900,
+     "title": "Cook the potatoes"
+    },
+    {
+     "ingredientIds": [
+      "egg",
+      "salt",
+      "cheddar"
+     ],
+     "instruction": "Beat the eggs with the salt and pour them over the potatoes. Scatter the cheese on top.",
+     "pictureId": "scene.pan",
+     "title": "Add the eggs"
+    },
+    {
+     "ingredientIds": [
+      "egg"
+     ],
+     "instruction": "Cook on low until the edges are set.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 300,
+     "title": "Set the edges"
+    },
+    {
+     "ingredientIds": [
+      "egg"
+     ],
+     "instruction": "Move the pan under a hot broiler until the top is golden and the middle is firm. A thermometer in the middle should read 160°F (71°C).",
+     "pictureId": "scene.oven",
+     "timerSeconds": 300,
+     "title": "Finish under the broiler"
+    }
+   ],
+   "title": "Potato Frittata",
+   "totalMinutes": 45
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.bean-quesadillas",
+   "id": "bean-quesadillas",
+   "ingredients": [
+    {
+     "amount": "4",
+     "ingredientId": "tortilla",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "240",
+     "ingredientId": "black-beans",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "120",
+     "ingredientId": "cheddar",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "bell-pepper",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "cumin",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "avocado",
+     "isOptional": true,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lime",
+     "isOptional": true,
+     "unit": "pcs"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "black-beans",
+      "cumin",
+      "bell-pepper"
+     ],
+     "instruction": "Drain and rinse the beans. Mash them with the cumin. Dice the pepper finely.",
+     "pictureId": "scene.prep",
+     "title": "Make the filling"
+    },
+    {
+     "ingredientIds": [
+      "tortilla",
+      "black-beans",
+      "bell-pepper",
+      "cheddar"
+     ],
+     "instruction": "Spread the beans over half of each tortilla. Add the pepper and the cheese, then fold each tortilla in half.",
+     "pictureId": "scene.prep",
+     "title": "Fill"
+    },
+    {
+     "ingredientIds": [
+      "butter"
+     ],
+     "instruction": "Melt a little butter in a pan. Cook the quesadillas until golden on both sides and the cheese has melted.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 300,
+     "title": "Crisp"
+    },
+    {
+     "ingredientIds": [
+      "avocado",
+      "lime",
+      "cilantro"
+     ],
+     "instruction": "Cut into wedges. Serve with the avocado, the citrus and the herb.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Bean Quesadillas",
+   "totalMinutes": 20
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.broccoli-cheddar-soup",
+   "id": "broccoli-cheddar-soup",
+   "ingredients": [
+    {
+     "amount": "400",
+     "ingredientId": "broccoli",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "cheddar",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "flour",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "500",
+     "ingredientId": "milk",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "500",
+     "ingredientId": "vegetable-broth",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "4",
+     "ingredientId": "bread",
+     "isOptional": true,
+     "unit": "pcs"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "onion",
+      "broccoli",
+      "carrot",
+      "cheddar"
+     ],
+     "instruction": "Chop the onion and the broccoli. Grate the carrot and the cheese.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "butter",
+      "onion",
+      "flour"
+     ],
+     "instruction": "Melt the butter in a pot and soften the onion in it. Stir in the flour and cook for 1 minute.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 300,
+     "title": "Make the base"
+    },
+    {
+     "ingredientIds": [
+      "milk",
+      "vegetable-broth",
+      "broccoli",
+      "carrot"
+     ],
+     "instruction": "Slowly whisk in the milk or cream and the broth. Add the broccoli and the carrot. Simmer until the broccoli is tender.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Add the liquids"
+    },
+    {
+     "ingredientIds": [
+      "broccoli"
+     ],
+     "instruction": "Blend part of the soup, leaving some pieces. When you blend hot soup, fill the blender no more than halfway and hold the lid down with a towel.",
+     "pictureId": "scene.pot",
+     "title": "Blend"
+    },
+    {
+     "ingredientIds": [
+      "cheddar",
+      "bread"
+     ],
+     "instruction": "Take the pot off the heat. Stir in the cheese until it melts. Serve with the bread.",
+     "pictureId": "scene.plate",
+     "title": "Melt the cheese"
+    }
+   ],
+   "title": "Broccoli Cheddar Soup",
+   "totalMinutes": 40
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.yogurt-parfait",
+   "id": "yogurt-parfait",
+   "ingredients": [
+    {
+     "amount": "300",
+     "ingredientId": "yogurt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "60",
+     "ingredientId": "oats",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "apple",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "honey",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "banana",
+     "isOptional": true,
+     "unit": "pcs"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "apple",
+      "banana"
+     ],
+     "instruction": "Dice the apple. Slice the banana if you have one.",
+     "pictureId": "scene.prep",
+     "title": "Prep the fruit"
+    },
+    {
+     "ingredientIds": [
+      "yogurt",
+      "oats",
+      "apple",
+      "banana",
+      "honey"
+     ],
+     "instruction": "Layer the yogurt, the oats and the fruit in glasses. Finish with the honey.",
+     "pictureId": "scene.plate",
+     "title": "Layer"
+    }
+   ],
+   "title": "Yogurt Parfait",
+   "totalMinutes": 5
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.caprese-toast",
+   "id": "caprese-toast",
+   "ingredients": [
+    {
+     "amount": "4",
+     "ingredientId": "bread",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "125",
+     "ingredientId": "mozzarella",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "200",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "basil",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "bread"
+     ],
+     "instruction": "Toast the bread until it is golden.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 180,
+     "title": "Toast the bread"
+    },
+    {
+     "ingredientIds": [
+      "mozzarella",
+      "tomato",
+      "bread"
+     ],
+     "instruction": "Slice the cheese and the tomatoes. Layer them on the toast.",
+     "pictureId": "scene.prep",
+     "title": "Top"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "salt",
+      "black-pepper",
+      "basil"
+     ],
+     "instruction": "Drizzle with the oil. Add the salt and the pepper, and top with the herb.",
+     "pictureId": "scene.plate",
+     "title": "Finish"
+    }
+   ],
+   "title": "Caprese Toast",
+   "totalMinutes": 10
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.tofu-stir-fry",
+   "id": "tofu-stir-fry",
+   "ingredients": [
+    {
+     "amount": "350",
+     "ingredientId": "tofu",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "200",
+     "ingredientId": "broccoli",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "bell-pepper",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "40",
+     "ingredientId": "soy-sauce",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "ginger",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "honey",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "chili-flakes",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Rinse the rice. Put it in a pot with about twice its volume of water, cover it, and simmer on low until the water is gone.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Start the rice"
+    },
+    {
+     "ingredientIds": [
+      "tofu",
+      "broccoli",
+      "bell-pepper",
+      "ginger",
+      "garlic"
+     ],
+     "instruction": "Press the tofu between paper towels to dry it, then cut it into cubes. Cut the broccoli and the pepper. Grate the ginger and mince the garlic.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "tofu"
+     ],
+     "instruction": "Heat the oil in a wide pan. Fry the tofu until it is crisp on all sides.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 480,
+     "title": "Crisp the tofu"
+    },
+    {
+     "ingredientIds": [
+      "broccoli",
+      "bell-pepper",
+      "garlic",
+      "ginger"
+     ],
+     "instruction": "Add the broccoli, the pepper, the garlic and the ginger. Stir-fry until just tender.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 240,
+     "title": "Cook the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "soy-sauce",
+      "honey",
+      "rice",
+      "chili-flakes"
+     ],
+     "instruction": "Add the soy sauce and the honey. Toss until sticky. Serve over the rice with the chili flakes.",
+     "pictureId": "scene.plate",
+     "title": "Glaze and serve"
+    }
+   ],
+   "title": "Crispy Tofu Stir-fry",
+   "totalMinutes": 35
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.kale-chickpea-soup",
+   "id": "kale-chickpea-soup",
+   "ingredients": [
+    {
+     "amount": "150",
+     "ingredientId": "kale",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "480",
+     "ingredientId": "chickpeas",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "1000",
+     "ingredientId": "vegetable-broth",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lemon",
+     "isOptional": true,
+     "unit": "pcs"
+    },
+    {
+     "amount": "4",
+     "ingredientId": "bread",
+     "isOptional": true,
+     "unit": "pcs"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "onion",
+      "carrot",
+      "garlic",
+      "kale",
+      "chickpeas"
+     ],
+     "instruction": "Chop the onion and the carrots. Mince the garlic. Tear the greens off their stems. Drain and rinse the beans.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "onion",
+      "carrot",
+      "garlic"
+     ],
+     "instruction": "Warm the oil in a pot. Cook the onion, the carrots and the garlic until soft.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 360,
+     "title": "Soften the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "chickpeas",
+      "vegetable-broth"
+     ],
+     "instruction": "Add the beans and the broth. Simmer gently.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Simmer"
+    },
+    {
+     "ingredientIds": [
+      "kale",
+      "salt"
+     ],
+     "instruction": "Stir in the greens and cook until tender. Add the salt. Mash a few beans against the side of the pot to thicken the broth.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 240,
+     "title": "Add the greens"
+    },
+    {
+     "ingredientIds": [
+      "lemon",
+      "bread"
+     ],
+     "instruction": "Finish with a squeeze of the citrus. Serve with the bread.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Kale & Chickpea Soup",
+   "totalMinutes": 40
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.creamy-mushroom-pasta",
+   "id": "creamy-mushroom-pasta",
+   "ingredients": [
+    {
+     "amount": "200",
+     "ingredientId": "pasta",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "250",
+     "ingredientId": "mushroom",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "cream",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "pasta",
+      "salt"
+     ],
+     "instruction": "Bring a large pot of water to a boil and add the salt. Cook the pasta until it is al dente, following the package.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 540,
+     "title": "Boil the pasta"
+    },
+    {
+     "ingredientIds": [
+      "mushroom",
+      "garlic",
+      "butter"
+     ],
+     "instruction": "Slice the mushrooms and the garlic. Melt the butter in a wide pan and fry the mushrooms until golden.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 420,
+     "title": "Brown the mushrooms"
+    },
+    {
+     "ingredientIds": [
+      "garlic",
+      "cream"
+     ],
+     "instruction": "Add the garlic and cook for 1 minute. Pour in the milk or cream and simmer until it thickens a little.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 240,
+     "title": "Make the sauce"
+    },
+    {
+     "ingredientIds": [
+      "pasta",
+      "black-pepper",
+      "parsley"
+     ],
+     "instruction": "Drain the pasta and toss it in the sauce. Add the pepper and the herb.",
+     "pictureId": "scene.plate",
+     "title": "Toss and serve"
+    }
+   ],
+   "title": "Creamy Mushroom Pasta",
+   "totalMinutes": 30
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.chicken-fajitas",
+   "id": "chicken-fajitas",
+   "ingredients": [
+    {
+     "amount": "400",
+     "ingredientId": "chicken-breast",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "bell-pepper",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "6",
+     "ingredientId": "tortilla",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "cumin",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lime",
+     "isOptional": true,
+     "unit": "pcs"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "avocado",
+     "isOptional": true,
+     "unit": "pcs"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "chicken-breast",
+      "bell-pepper",
+      "onion",
+      "cumin",
+      "salt"
+     ],
+     "instruction": "Slice the chicken into thin strips. Slice the peppers and the onion. Toss the chicken with the cumin and the salt.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "chicken-breast"
+     ],
+     "instruction": "Heat half of the oil in a large pan over high heat. Cook the chicken until it is golden. It is done when no pink is left and a thermometer in the thickest piece reads 165°F (74°C). Set it aside.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 420,
+     "title": "Cook the chicken"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "bell-pepper",
+      "onion"
+     ],
+     "instruction": "Add the rest of the oil. Cook the peppers and the onion until they are soft and a little charred.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 300,
+     "title": "Cook the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "tortilla"
+     ],
+     "instruction": "Warm the tortillas in a dry pan, a few seconds on each side.",
+     "pictureId": "scene.pan",
+     "title": "Warm the tortillas"
+    },
+    {
+     "ingredientIds": [
+      "tortilla",
+      "chicken-breast",
+      "bell-pepper",
+      "onion",
+      "lime",
+      "cilantro",
+      "avocado"
+     ],
+     "instruction": "Fill the tortillas with the chicken and the vegetables. Serve with the citrus, the herb and the avocado.",
+     "pictureId": "scene.plate",
+     "title": "Assemble"
+    }
+   ],
+   "title": "Chicken Fajitas",
+   "totalMinutes": 30
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.black-bean-rice-bowl",
+   "id": "black-bean-rice-bowl",
+   "ingredients": [
+    {
+     "amount": "150",
+     "ingredientId": "rice",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "240",
+     "ingredientId": "black-beans",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "150",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "avocado",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "10",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "cumin",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "lime",
+     "isOptional": true,
+     "unit": "pcs"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "cilantro",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "rice"
+     ],
+     "instruction": "Rinse the rice. Put it in a pot with about twice its volume of water, cover it, and simmer on low until the water is gone.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 900,
+     "title": "Cook the rice"
+    },
+    {
+     "ingredientIds": [
+      "black-beans",
+      "olive-oil",
+      "cumin",
+      "salt"
+     ],
+     "instruction": "Drain and rinse the beans. Warm them in the oil with the cumin and the salt until they are steaming hot.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 300,
+     "title": "Warm the beans"
+    },
+    {
+     "ingredientIds": [
+      "tomato",
+      "avocado",
+      "lime"
+     ],
+     "instruction": "Dice the tomatoes and the avocado. Cut the citrus into wedges.",
+     "pictureId": "scene.prep",
+     "title": "Prep the toppings"
+    },
+    {
+     "ingredientIds": [
+      "rice",
+      "black-beans",
+      "tomato",
+      "avocado",
+      "lime",
+      "cilantro"
+     ],
+     "instruction": "Put the rice in bowls. Add the beans, the tomatoes and the avocado. Squeeze the citrus over the top and add the herb.",
+     "pictureId": "scene.plate",
+     "title": "Build the bowls"
+    }
+   ],
+   "title": "Black Bean Rice Bowl",
+   "totalMinutes": 30
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.tomato-soup",
+   "id": "tomato-soup",
+   "ingredients": [
+    {
+     "amount": "800",
+     "ingredientId": "tomato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "garlic",
+     "isOptional": false,
+     "unit": "cloves"
+    },
+    {
+     "amount": "500",
+     "ingredientId": "vegetable-broth",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "60",
+     "ingredientId": "cream",
+     "isOptional": true,
+     "unit": "ml"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "basil",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "tomato",
+      "onion",
+      "garlic"
+     ],
+     "instruction": "Chop the tomatoes and the onion. Mince the garlic.",
+     "pictureId": "scene.prep",
+     "title": "Prep"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "onion",
+      "garlic"
+     ],
+     "instruction": "Warm the oil in a pot. Cook the onion until soft. Add the garlic for 1 minute.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 300,
+     "title": "Soften the onion"
+    },
+    {
+     "ingredientIds": [
+      "tomato",
+      "vegetable-broth",
+      "salt"
+     ],
+     "instruction": "Add the tomatoes, the broth and the salt. Bring to a boil, then simmer until the tomatoes are very soft.",
+     "pictureId": "scene.pot",
+     "timerSeconds": 1500,
+     "title": "Simmer"
+    },
+    {
+     "ingredientIds": [
+      "tomato"
+     ],
+     "instruction": "Blend the soup until smooth. When you blend hot soup, fill the blender no more than halfway and hold the lid down with a towel.",
+     "pictureId": "scene.pot",
+     "title": "Blend"
+    },
+    {
+     "ingredientIds": [
+      "cream",
+      "black-pepper",
+      "basil"
+     ],
+     "instruction": "Stir in the milk or cream if you like. Add the pepper. Serve with the herb on top.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Tomato Soup",
+   "totalMinutes": 45
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.zucchini-fritters",
+   "id": "zucchini-fritters",
+   "ingredients": [
+    {
+     "amount": "2",
+     "ingredientId": "zucchini",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "egg",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "60",
+     "ingredientId": "flour",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "80",
+     "ingredientId": "feta",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "zucchini",
+      "salt"
+     ],
+     "instruction": "Grate the zucchini. Toss it with half of the salt and let it sit for 10 minutes.",
+     "pictureId": "scene.prep",
+     "timerSeconds": 600,
+     "title": "Grate and salt"
+    },
+    {
+     "ingredientIds": [
+      "zucchini"
+     ],
+     "instruction": "Squeeze the zucchini in a clean towel to remove as much water as you can.",
+     "pictureId": "scene.prep",
+     "title": "Squeeze"
+    },
+    {
+     "ingredientIds": [
+      "zucchini",
+      "egg",
+      "flour",
+      "salt",
+      "black-pepper",
+      "feta",
+      "parsley"
+     ],
+     "instruction": "Mix the zucchini with the eggs, the flour, the rest of the salt and the pepper. Crumble in the feta and add the herb.",
+     "pictureId": "scene.prep",
+     "title": "Mix the batter"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil"
+     ],
+     "instruction": "Warm the oil in a wide pan over medium heat. Drop spoonfuls of the batter and flatten them. Cook for 3 minutes on each side, until golden and firm in the middle.",
+     "pictureId": "scene.pan",
+     "timerSeconds": 360,
+     "title": "Fry"
+    },
+    {
+     "ingredientIds": [],
+     "instruction": "Serve the fritters warm.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Zucchini Fritters",
+   "totalMinutes": 35
+  },
+  {
+   "baseServings": 3,
+   "heroArtId": "dish.roasted-vegetables",
+   "id": "roasted-vegetables",
+   "ingredients": [
+    {
+     "amount": "500",
+     "ingredientId": "potato",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "zucchini",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "onion",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "40",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "3",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [],
+     "instruction": "Heat the oven to 425°F (220°C).",
+     "pictureId": "scene.oven",
+     "title": "Heat the oven"
+    },
+    {
+     "ingredientIds": [
+      "potato",
+      "carrot",
+      "zucchini",
+      "onion"
+     ],
+     "instruction": "Cut the potatoes and the carrots into pieces about the same size. Cut the zucchini and the onion into larger pieces, because they cook faster.",
+     "pictureId": "scene.prep",
+     "title": "Cut the vegetables"
+    },
+    {
+     "ingredientIds": [
+      "potato",
+      "carrot",
+      "zucchini",
+      "onion",
+      "olive-oil",
+      "salt",
+      "black-pepper"
+     ],
+     "instruction": "Toss the vegetables on a tray with the oil, the salt and the pepper. Spread them in one layer.",
+     "pictureId": "scene.prep",
+     "title": "Season"
+    },
+    {
+     "ingredientIds": [
+      "potato",
+      "carrot",
+      "zucchini",
+      "onion"
+     ],
+     "instruction": "Roast the tray, turning the vegetables once halfway, until the potatoes are tender and golden at the edges.",
+     "pictureId": "scene.oven",
+     "timerSeconds": 2400,
+     "title": "Roast"
+    },
+    {
+     "ingredientIds": [
+      "parsley"
+     ],
+     "instruction": "Scatter the herb on top and serve hot.",
+     "pictureId": "scene.plate",
+     "title": "Serve"
+    }
+   ],
+   "title": "Roasted Vegetables",
+   "totalMinutes": 50
+  },
+  {
+   "baseServings": 4,
+   "heroArtId": "dish.apple-oat-crisp",
+   "id": "apple-oat-crisp",
+   "ingredients": [
+    {
+     "amount": "4",
+     "ingredientId": "apple",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "80",
+     "ingredientId": "oats",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "50",
+     "ingredientId": "butter",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "40",
+     "ingredientId": "sugar",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "30",
+     "ingredientId": "flour",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [],
+     "instruction": "Heat the oven to 350°F (180°C).",
+     "pictureId": "scene.oven",
+     "title": "Heat the oven"
+    },
+    {
+     "ingredientIds": [
+      "apple"
+     ],
+     "instruction": "Core the apples and slice them thin. Spread them in a baking dish.",
+     "pictureId": "scene.prep",
+     "title": "Prep the apples"
+    },
+    {
+     "ingredientIds": [
+      "butter",
+      "oats",
+      "sugar",
+      "flour",
+      "salt"
+     ],
+     "instruction": "Rub the butter into the oats, the sugar, the flour and the salt with your fingertips until it looks like coarse crumbs.",
+     "pictureId": "scene.prep",
+     "title": "Make the topping"
+    },
+    {
+     "ingredientIds": [
+      "apple"
+     ],
+     "instruction": "Spread the topping over the apples. Bake until the top is golden and the apples are soft.",
+     "pictureId": "scene.oven",
+     "timerSeconds": 2100,
+     "title": "Bake"
+    },
+    {
+     "ingredientIds": [],
+     "instruction": "Let the crisp rest for 10 minutes before serving. It will be very hot inside.",
+     "pictureId": "scene.plate",
+     "timerSeconds": 600,
+     "title": "Rest"
+    }
+   ],
+   "title": "Apple Oat Crisp",
+   "totalMinutes": 55
+  },
+  {
+   "baseServings": 2,
+   "heroArtId": "dish.orange-carrot-salad",
+   "id": "orange-carrot-salad",
+   "ingredients": [
+    {
+     "amount": "3",
+     "ingredientId": "carrot",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "2",
+     "ingredientId": "orange",
+     "isOptional": false,
+     "unit": "pcs"
+    },
+    {
+     "amount": "20",
+     "ingredientId": "olive-oil",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "15",
+     "ingredientId": "vinegar",
+     "isOptional": false,
+     "unit": "ml"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "salt",
+     "isOptional": false,
+     "unit": "g"
+    },
+    {
+     "amount": "1",
+     "ingredientId": "black-pepper",
+     "isOptional": true,
+     "unit": "g"
+    },
+    {
+     "amount": "5",
+     "ingredientId": "parsley",
+     "isOptional": true,
+     "unit": "g"
+    }
+   ],
+   "steps": [
+    {
+     "ingredientIds": [
+      "carrot"
+     ],
+     "instruction": "Peel and grate the carrots.",
+     "pictureId": "scene.prep",
+     "title": "Grate the carrots"
+    },
+    {
+     "ingredientIds": [
+      "orange"
+     ],
+     "instruction": "Peel the oranges, removing the white pith. Cut them into segments and keep the juice.",
+     "pictureId": "scene.prep",
+     "title": "Prep the oranges"
+    },
+    {
+     "ingredientIds": [
+      "olive-oil",
+      "vinegar",
+      "salt",
+      "orange"
+     ],
+     "instruction": "Whisk the oil, the vinegar, the salt and a splash of the orange juice.",
+     "pictureId": "scene.prep",
+     "title": "Make the dressing"
+    },
+    {
+     "ingredientIds": [
+      "carrot",
+      "orange",
+      "black-pepper",
+      "parsley"
+     ],
+     "instruction": "Toss the carrots and the orange segments with the dressing. Add the pepper and the herb.",
+     "pictureId": "scene.plate",
+     "title": "Toss and serve"
+    }
+   ],
+   "title": "Orange Carrot Salad",
+   "totalMinutes": 15
+  }
+ ],
+ "swapClusters": [
+  {
+   "id": "leafy-greens",
+   "memberIds": [
+    "spinach",
+    "kale"
+   ],
+   "reasons": [
+    "Both are leafy greens that cook down in a pan or a pot.",
+    "Kale needs a few minutes longer than spinach."
+   ]
+  },
+  {
+   "id": "fresh-herbs",
+   "memberIds": [
+    "basil",
+    "parsley",
+    "cilantro"
+   ],
+   "reasons": [
+    "Each is a fresh herb that goes in at the end.",
+    "Each has its own flavor, so the dish will taste different."
+   ]
+  },
+  {
+   "id": "citrus",
+   "memberIds": [
+    "lemon",
+    "lime"
+   ],
+   "reasons": [
+    "Both give the dish a sour, fresh juice.",
+    "The taste is close but not the same."
+   ]
+  },
+  {
+   "id": "melting-cheese",
+   "memberIds": [
+    "cheddar",
+    "mozzarella"
+   ],
+   "reasons": [
+    "Both melt smoothly when they are heated.",
+    "Mozzarella is milder than cheddar."
+   ]
+  },
+  {
+   "id": "canned-beans",
+   "memberIds": [
+    "chickpeas",
+    "black-beans"
+   ],
+   "reasons": [
+    "Both are cooked beans that only need heating through.",
+    "They look and taste different, so the dish will change."
+   ]
+  },
+  {
+   "id": "milk-cream",
+   "memberIds": [
+    "milk",
+    "cream"
+   ],
+   "reasons": [
+    "Both add a smooth, milky body to a dish.",
+    "Cream is richer, so the dish will be richer with it."
+   ]
+  }
+ ],
+ "swapFactors": []
+}
