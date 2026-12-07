@@ -1,2 +1,25 @@
+# Generated or local only
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcarchive
+*.ipa
+*.dSYM
+build/
+# Secrets and signing: never committed
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+# Tools
+__pycache__/
+.DS_Store
+# Field data stays on the owner's machine
+field-inbox/
+private/
+
 __pycache__/
 *.pyc
