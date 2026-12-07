@@ -80,7 +80,7 @@ Amounts inside a metadata line ("50 g · Fridge") use the `metadata` face and si
 | TY-10 | Bold Text (section 6) is honoured through `legibilityWeight`. | `LegibilityMappingTests` |
 | TY-11 | One card shows at most three faces; every screen shows at least two. | design review at the first screenshot set |
 | TY-12 | The fonts are registered in the app bundle and a test proves the five names resolve. SwiftUI falls back to the system font without any error when a name is wrong, so this test is the only thing that catches it. | `FontRegistrationTests` |
-| TY-13 | The three OFL licence texts ship in the bundle and the Licences screen (Settings, About) shows each font's copyright line and licence text in full. | `LicencesScreenTests`; screenshot |
+| TY-13 | The three OFL licence texts ship in the bundle and the Licenses page (Settings, About; S-13 of `01-PRODUCT/SURFACE-SPECS.md`) shows each font's copyright line and licence text in full. | `LicensesScreenTests`; screenshot |
 
 ## 5. Digits and timers
 
@@ -121,7 +121,7 @@ Tests (app-hosted, so the registered fonts exist):
 | `RoleTableTests` | the 21 roles equal the table in section 3; every size is at least 14 except `tabLabel`; every Kalam Light role is at least 20; no role is missing a `relativeTo` |
 | `DigitCellTests` | digit cell is at least the widest digit advance of Caveat Brush times the size; the colon cell is at least the colon advance |
 | `LegibilityMappingTests` | the mapping in section 6 for each face |
-| `LicencesScreenTests` | the three licence files exist in the bundle and are non-empty |
+| `LicensesScreenTests` | the three licence files exist in the bundle, are non-empty, and the page of S-13 shows each text byte for byte (A-13-8) |
 
 Licences. OFL 1.1 conditions that apply here (from the three licence texts, read on 2026-11-27): the fonts may be bundled with software; they are not sold by themselves; the copyright notice and the licence text accompany every copy; the files are shipped unmodified, so the Reserved Font Name clause is not in play. The licence files are in `assets/fonts/licenses/`.
 
