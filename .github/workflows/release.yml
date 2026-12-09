@@ -1,0 +1,231 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-check:
+    name: release-check
+    runs-on: macos-26
+    steps:
+      - name: Print the toolchain
+        shell: bash
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes
+          swift --version
+
+      - uses: actions/checkout@v4
+
+      - name: Required repository variables
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+          FS_SUPPORT_EMAIL: ${{ vars.FS_SUPPORT_EMAIL }}
+          FS_PRIVACY_URL: ${{ vars.FS_PRIVACY_URL }}
+          FS_SUPPORT_URL: ${{ vars.FS_SUPPORT_URL }}
+          BUILD_NUMBER_OFFSET: ${{ vars.BUILD_NUMBER_OFFSET }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=""
+          for name in APPLE_TEAM_ID BUNDLE_ID FS_SUPPORT_EMAIL FS_PRIVACY_URL FS_SUPPORT_URL BUILD_NUMBER_OFFSET; do
+            if [ -z "${!name:-}" ]; then
+              missing="$missing $name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "Missing repository variables:$missing"
+            echo "See OWNER-INPUTS.md. Nothing was archived or uploaded."
+            exit 1
+          fi
+          echo "Repository variables present."
+
+      - name: Required secrets
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          missing=""
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+            if [ -z "${!name:-}" ]; then
+              missing="$missing $name"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "Missing repository secrets:$missing"
+            echo "See OWNER-INPUTS.md. Nothing was archived or uploaded."
+            exit 1
+          fi
+          echo "Repository secrets present."
+
+      - name: Kit checks
+        run: python3 -I tools/kit_check.py
+
+      - name: Banned API
+        run: bash tools/check_banned_api.sh
+
+  archive:
+    name: archive
+    needs: release-check
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+      FS_SUPPORT_EMAIL: ${{ vars.FS_SUPPORT_EMAIL }}
+      FS_PRIVACY_URL: ${{ vars.FS_PRIVACY_URL }}
+      FS_SUPPORT_URL: ${{ vars.FS_SUPPORT_URL }}
+      BUILD_NUMBER_OFFSET: ${{ vars.BUILD_NUMBER_OFFSET }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+    steps:
+      - name: Select Xcode and print versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for candidate in /Applications/Xcode_26.6*.app; do
+            if [ -d "$candidate" ]; then
+              sudo xcode-select -s "$candidate"
+              break
+            fi
+          done
+          echo "Xcode used: $(xcode-select -p)"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          swift --version
+
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xcodegen > /dev/null || brew install xcodegen
+          xcodegen --version
+
+      - name: Generate the project
+        run: xcodegen generate
+
+      - name: Build number
+        id: number
+        shell: bash
+        run: |
+          set -euo pipefail
+          build=$((GITHUB_RUN_NUMBER + BUILD_NUMBER_OFFSET))
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          echo "Build number: $build"
+
+      - name: Write the App Store Connect key
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          printf '%s' "$ASC_PRIVATE_KEY" > "$RUNNER_TEMP/asc.p8"
+          test -s "$RUNNER_TEMP/asc.p8"
+
+      - name: Archive
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/FoodSafe.xcarchive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            CURRENT_PROJECT_VERSION="${{ steps.number.outputs.build }}" \
+            FS_SUPPORT_EMAIL="$FS_SUPPORT_EMAIL" \
+            FS_PRIVACY_URL="$FS_PRIVACY_URL" \
+            FS_SUPPORT_URL="$FS_SUPPORT_URL" \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES
+
+      - name: Seven release checks
+        env:
+          # T-22 replaces 0 with the number read from App Store Connect.
+          LAST_UPLOADED_BUILD: "0"
+        run: bash tools/release_check.sh build/FoodSafe.xcarchive/Products/Applications/FoodSafe.app
+
+      - name: Export options
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>app-store-connect</string>
+              <key>destination</key>
+              <string>upload</string>
+              <key>signingStyle</key>
+              <string>automatic</string>
+              <key>teamID</key>
+              <string>$APPLE_TEAM_ID</string>
+              <key>uploadSymbols</key>
+              <true/>
+          </dict>
+          </plist>
+          PLIST
+          plutil -lint ExportOptions.plist
+
+      - name: Export and upload
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -exportArchive \
+            -archivePath build/FoodSafe.xcarchive \
+            -exportOptionsPlist ExportOptions.plist \
+            -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "### FoodSafe build ${{ steps.number.outputs.build }}"
+            echo "Uploaded to App Store Connect."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Symbols
+        if: always()
+        shell: bash
+        run: |
+          if [ -d build/FoodSafe.xcarchive/dSYMs ]; then
+            ditto -c -k --sequesterRsrc --keepParent build/FoodSafe.xcarchive/dSYMs build/FoodSafe-dSYMs.zip
+          fi
+
+      - name: Upload the symbols
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FoodSafe-dSYMs
+          path: build/FoodSafe-dSYMs.zip
+          if-no-files-found: ignore
+
+      - name: Delete the key
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/asc.p8"

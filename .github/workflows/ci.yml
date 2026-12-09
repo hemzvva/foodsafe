@@ -1,0 +1,301 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.changed.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect a code change
+        id: changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            base="${{ github.event.before }}"
+          fi
+          if [ -z "$base" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --quiet "$base" HEAD -- Packages App project.yml assets 04-CONTENT .github/workflows \
+              tools/check_banned_api.sh tools/check_banned_api_selftest.sh tools/release_check.sh; then
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Kit checks
+        run: python3 -I tools/kit_check.py
+
+      - name: Rules oracle
+        run: python3 -I tools/rules_reference.py --check 03-ENGINEERING/fixtures
+
+      - name: Banned API
+        run: bash tools/check_banned_api.sh
+
+      - name: Banned API self-test
+        run: bash tools/check_banned_api_selftest.sh
+
+  build-test:
+    name: build-test
+    needs: checks
+    if: needs.checks.outputs.code == 'true'
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - name: Select Xcode and print versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for candidate in /Applications/Xcode_26.6*.app; do
+            if [ -d "$candidate" ]; then
+              sudo xcode-select -s "$candidate"
+              break
+            fi
+          done
+          echo "Xcode used: $(xcode-select -p)"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          swift --version
+
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xcodegen > /dev/null || brew install xcodegen
+          xcodegen --version
+
+      - name: Core tests on the host
+        shell: bash
+        run: |
+          set -o pipefail
+          swift test --package-path Packages/FoodSafeKit --filter FoodSafeCoreTests -Xswiftc -warnings-as-errors
+
+      - name: Generate the project and list the scheme
+        shell: bash
+        run: |
+          xcodegen generate
+          xcodebuild -list -project FoodSafe.xcodeproj
+
+      - name: Pick an iPhone with iOS 26 or later
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          picked="$(xcrun simctl list devices available --json | python3 -c '
+          import json, re, sys
+          data = json.load(sys.stdin)
+          best = None
+          for runtime, devices in data.get("devices", {}).items():
+              match = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not match:
+                  continue
+              version = (int(match.group(1)), int(match.group(2)))
+              if version < (26, 0):
+                  continue
+              for device in devices:
+                  name = device.get("name", "")
+                  if "iPhone" not in name:
+                      continue
+                  score = (version, 1 if "Pro" in name else 0, name)
+                  if best is None or score > best[0]:
+                      best = (score, device["udid"], name)
+          if best is None:
+              sys.exit("no iPhone simulator with iOS 26 or later")
+          print(f"{best[2]}|{best[1]}")
+          ')"
+          IFS='|' read -r name udid <<< "$picked"
+          test -n "$udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Simulator: $name ($udid)"
+
+      - name: Build and test (warnings are errors)
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/test.xcresult \
+            -skip-testing:FoodSafeUITests \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES \
+            BUNDLE_ID=com.foodsafe.ci \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Build Release with the owner values
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -configuration Release \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/ReleaseData \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES \
+            BUNDLE_ID=com.foodsafe.ci \
+            FS_SUPPORT_EMAIL=support@example.com \
+            FS_PRIVACY_URL=https://example.com/privacy \
+            FS_SUPPORT_URL=https://example.com/support \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: The Release Info.plist holds the keys
+        shell: bash
+        run: |
+          set -euo pipefail
+          plist=build/ReleaseData/Build/Products/Release-iphonesimulator/FoodSafe.app/Info.plist
+          test "$(/usr/libexec/PlistBuddy -c 'Print :FSSupportEmail' "$plist")" = "support@example.com"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :FSPrivacyURL' "$plist")" = "https://example.com/privacy"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :FSSupportURL' "$plist")" = "https://example.com/support"
+          test -n "$(/usr/libexec/PlistBuddy -c 'Print :NSAlarmKitUsageDescription' "$plist")"
+          test "$(python3 -I - "$plist" <<'PY'
+          import plistlib
+          import sys
+          with open(sys.argv[1], "rb") as handle:
+              info = plistlib.load(handle)
+          print(",".join(sorted(key for key in info if key.endswith("UsageDescription"))))
+          PY
+          )" = "NSAlarmKitUsageDescription"
+
+      - name: An empty-value build fails the first release check
+        shell: bash
+        run: |
+          set -euo pipefail
+          app=build/DerivedData/Build/Products/Debug-iphonesimulator/FoodSafe.app
+          set +e
+          output="$(LAST_UPLOADED_BUILD=0 bash tools/release_check.sh "$app" 2>&1)"
+          status=$?
+          set -e
+          printf '%s\n' "$output"
+          test "$status" -ne 0
+          printf '%s\n' "$output" | grep -q 'release_check: 1/7'
+
+      - name: Upload the result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-test-xcresult
+          path: build/test.xcresult
+          if-no-files-found: ignore
+
+  ui-tests:
+    name: ui-tests
+    needs: checks
+    if: needs.checks.outputs.code == 'true'
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - name: Select Xcode and print versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for candidate in /Applications/Xcode_26.6*.app; do
+            if [ -d "$candidate" ]; then
+              sudo xcode-select -s "$candidate"
+              break
+            fi
+          done
+          echo "Xcode used: $(xcode-select -p)"
+          xcodebuild -version
+          xcrun simctl list runtimes
+          swift --version
+
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v xcodegen > /dev/null || brew install xcodegen
+          xcodegen --version
+
+      - name: Generate the project and list the scheme
+        shell: bash
+        run: |
+          xcodegen generate
+          xcodebuild -list -project FoodSafe.xcodeproj
+
+      - name: Pick an iPhone with iOS 26 or later
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          picked="$(xcrun simctl list devices available --json | python3 -c '
+          import json, re, sys
+          data = json.load(sys.stdin)
+          best = None
+          for runtime, devices in data.get("devices", {}).items():
+              match = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not match:
+                  continue
+              version = (int(match.group(1)), int(match.group(2)))
+              if version < (26, 0):
+                  continue
+              for device in devices:
+                  name = device.get("name", "")
+                  if "iPhone" not in name:
+                      continue
+                  score = (version, 1 if "Pro" in name else 0, name)
+                  if best is None or score > best[0]:
+                      best = (score, device["udid"], name)
+          if best is None:
+              sys.exit("no iPhone simulator with iOS 26 or later")
+          print(f"{best[2]}|{best[1]}")
+          ')"
+          IFS='|' read -r name udid <<< "$picked"
+          test -n "$udid"
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Simulator: $name ($udid)"
+
+      - name: UI tests
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -destination "platform=iOS Simulator,id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/ui.xcresult \
+            -only-testing:FoodSafeUITests \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES \
+            BUNDLE_ID=com.foodsafe.ci \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload the result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-tests-xcresult
+          path: build/ui.xcresult
+          if-no-files-found: ignore
