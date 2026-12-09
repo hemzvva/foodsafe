@@ -31,6 +31,7 @@ targets:
     sources:
       - path: App/Sources
       - path: App/Resources
+        optional: true
       - path: 04-CONTENT/content.json
       - path: assets/art
         type: folder
