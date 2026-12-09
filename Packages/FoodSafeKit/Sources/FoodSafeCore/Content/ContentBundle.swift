@@ -90,7 +90,7 @@ public struct ContentBundle: Sendable, Equatable {
     }
 }
 
-private struct FactorKey: Hashable, Sendable {
+struct FactorKey: Hashable, Sendable {
     let fromId: String
     let unit: MeasureUnit
     let toId: String
