@@ -54,7 +54,7 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 | T-10 | core substitution and cooking | done | CI run [48421333017](https://github.com/hemzvva/foodsafe/actions/runs/48421333017): `checks`, `build-test`, `ui-tests` all green; B-08, B-09, B-10, B-16, B-21 and B-23 vectors pass |
 | T-10b | core timers and alarm plan | done | CI run [48424182905](https://github.com/hemzvva/foodsafe/actions/runs/48424182905): `checks`, `build-test`, `ui-tests` all green; B-22 vectors pass (`fill` within tolerance) |
 | T-10c | core report and log | done | CI run [48424182905](https://github.com/hemzvva/foodsafe/actions/runs/48424182905) (same run as T-10b); B-25 and B-26 vectors pass; every rule of the vectors file is now handled by the harness |
-| T-11 | data layer | not started | |
+| T-11 | data layer | done | CI run [48432605522](https://github.com/hemzvva/foodsafe/actions/runs/48432605522): `checks`, `build-test`, `ui-tests` all green; every DATA-MODEL §10 test passes on in-memory stores plus the §9 migration test with one stub step; details in `DOUBT-LOG.md` D-111 to D-113 |
 | T-01 | design system | not started | |
 | T-02 | services | not started | |
 | T-12 | shell, launch, first run | not started | |
