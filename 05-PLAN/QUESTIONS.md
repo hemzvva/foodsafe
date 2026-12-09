@@ -19,6 +19,10 @@ Status: open | settled | owner-needed
 |---|---|---|---|
 | Q-01 | T-02, T-16 | A backup for a missed system alarm | open |
 | Q-02 | T-01, T-12 | The system's glass tab bar on a flat paper app | open |
+| Q-03 | T-00 | Fixtures inside the package test target | settled |
+| Q-04 | T-00 | Fonts: a folder reference or a flat group | open |
+| Q-05 | T-00 | The bundle id before the owner's variable exists | settled |
+| Q-06 | T-00 | The last uploaded build number in the release check | settled |
 
 ### Q-01 T-02, T-16 A backup for a missed system alarm
 Question or challenge: D-X-83 makes the system alarm the only alert of a timer. Developers report late, silent and lost AlarmKit alarms on iOS 26.0 to 27.0 that Apple has not said it fixed (`03-ENGINEERING/COOKING-TIMERS-AND-ALARMS.md` §7.1). A timer that does not ring is the one failure a cooking app cannot blame on the person. The alternative: also schedule a time-sensitive local notification at `endsAt` for each running timer, with the identifier `timer-` and the step position, removed when the timer is removed or when the app is open at zero.
@@ -33,3 +37,31 @@ Chose: the system's bars as they come, tinted `greenDeep`, over a flat `paper` p
 Why: it keeps the native behaviour that D-X-77 chose the system's bar for, and the cream of the page shows through the glass, so the bars read as part of it. It is a judgement made without a screenshot.
 Would change if: the first screenshot of Home on the simulator shows the bar fighting the paper (grey cast, unreadable labels, a selected capsule that clashes with the green). Then try the ladder of DESIGN-SYSTEM §5 in order and tell the owner which step was taken, with the screenshot.
 Status: open
+
+### Q-03 T-00 Fixtures inside the package test target
+Question or challenge: T-00 step 8 asks for the kit fixtures in the resources of `FoodSafeCoreTests` "by a project resource rule", but the test targets live in the local package (ARCHITECTURE §2), and SwiftPM only accepts resources inside the target folder. A folder reference in `project.yml` cannot reach a package target, and a symlink to `03-ENGINEERING/fixtures` is copied into the bundle as a broken link (D-103).
+Chose: byte copies in `Tests/FoodSafeCoreTests/Fixtures`, written only by `tools/sync_fixtures.sh`, loaded as a SwiftPM resource; CI runs `rules_reference.py --check` on the copy folder, so a kit change that is not synced turns the run red.
+Why: it is the only mechanism that keeps the fixtures byte-identical and checked without editing a generated file by hand, and it satisfies the intent of the step (a fixture change reaches the tests) with the proof the kit already names in CORE-API §5.
+Would change if: SwiftPM gains a way to reference resources outside a target folder, or the test targets move into the Xcode project.
+Status: settled
+
+### Q-04 T-00 Fonts: a folder reference or a flat group
+Question or challenge: `02-DESIGN/TYPOGRAPHY.md` (Registration) says the five fonts live in `App/Resources/Fonts/` and are copied to the bundle root with bare `UIAppFonts` names, while ARCHITECTURE §2 and T-00 say `assets/fonts` is a folder reference that the project reads where it is and never copies. The two decisions cannot both hold.
+Chose: the folder reference of `assets/fonts`, with `UIAppFonts` entries `fonts/<name>.ttf`; a local build shows the bundle path is `fonts/` (D-101).
+Why: the card and the architecture are the later engineering decision, and reading the fonts from one place keeps the kit's files the only copy; the bare-name assumption of TYPOGRAPHY was written before the folder-reference decision and was never tested.
+Would change if: the first simulator screenshot or `FontRegistrationTests` shows a font not loading, or the owner prefers a copied flat group.
+Status: open
+
+### Q-05 T-00 The bundle id before the owner's variable exists
+Question or challenge: `BUNDLE_ID` is an owner input (OWNER-INPUTS), but the first CI run has no repository variable, and an app without a bundle id cannot be installed on the simulator.
+Chose: `project.yml` sets `BUNDLE_ID` to `com.foodsafe.app` as a default, and the build passes the owner's value as a setting when it exists.
+Why: a default that the owner's variable overrides keeps the skeleton runnable now and needs no change later.
+Would change if: the owner's real identifier must never collide with the default.
+Status: settled
+
+### Q-06 T-00 The last uploaded build number in the release check
+Question or challenge: BUILD-ENVIRONMENT §7 check 6 wants a build number higher than the last uploaded one, but nothing in the kit says where that number is read from, and reading App Store Connect in a shell script is not specified.
+Chose: `release_check.sh` compares with `LAST_UPLOADED_BUILD` when the release job provides it, and otherwise only checks that both numbers are present and positive.
+Why: the upload itself refuses a reused build number, so the check is a fast warning, not the only guard; adding an App Store Connect query would be a rule the kit does not decide.
+Would change if: the owner's upload history becomes available to the workflow, for example as a repository variable.
+Status: settled

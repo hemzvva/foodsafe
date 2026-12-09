@@ -49,7 +49,7 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 
 | Card | What | Status | Evidence |
 |---|---|---|---|
-| T-00 | skeleton and CI | not started | |
+| T-00 | skeleton and CI | done | CI run 48395751980 on `fork/t00-skeleton` (PR #1): `checks`, `build-test` and `ui-tests` green; `swift test` of Core on the host; `check_banned_api_selftest` OK; `release_check.sh` fails on the first empty variable |
 | T-09 | core foundation | not started | |
 | T-10 | core substitution and cooking | not started | |
 | T-10b | core timers and alarm plan | not started | |
