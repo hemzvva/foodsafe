@@ -49,8 +49,8 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 
 | Card | What | Status | Evidence |
 |---|---|---|---|
-| T-00 | skeleton and CI | in progress | `Packages/FoodSafeKit/Package.swift`, `project.yml`, `App/`, `tools/check_banned_api.sh`, `tools/check_banned_api_selftest.sh`, `tools/release_check.sh`, `.github/workflows/ci.yml`, `.github/workflows/release.yml` written; first CI run pending |
-| T-09 | core foundation | not started | |
+| T-00 | skeleton and CI | done | CI run [48391174908](https://github.com/hemzvva/foodsafe/actions/runs/48391174908): `checks`, `build-test`, `ui-tests` all green; Xcode 26.6, Swift 6.3.3, iPhone 17 Pro Max (iOS 26.5); details in `DOUBT-LOG.md` D-100 to D-105 |
+| T-09 | core foundation | in progress | `Policy.swift`, `CalendarDay.swift`, `DecimalSupport.swift`, `SortKey.swift`, `TextSupport.swift`, types and `Row` written; 33 package tests green on the host |
 | T-10 | core substitution and cooking | not started | |
 | T-10b | core timers and alarm plan | not started | |
 | T-10c | core report and log | not started | |

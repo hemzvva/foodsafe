@@ -10,6 +10,5 @@ struct FoodSafeServicesSmokeTests {
     func targetLoads() {
         #expect(ServicesScaffold.layerName == "FoodSafeServices")
         #expect(DataScaffold.layerName == "FoodSafeData")
-        #expect(CoreScaffold.layerName == "FoodSafeCore")
     }
 }

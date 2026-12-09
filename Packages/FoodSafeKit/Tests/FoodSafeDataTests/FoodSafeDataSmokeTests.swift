@@ -8,6 +8,5 @@ struct FoodSafeDataSmokeTests {
     @Test("T-00 the FoodSafeData target loads")
     func targetLoads() {
         #expect(DataScaffold.layerName == "FoodSafeData")
-        #expect(CoreScaffold.layerName == "FoodSafeCore")
     }
 }
