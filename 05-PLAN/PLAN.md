@@ -50,7 +50,7 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 | Card | What | Status | Evidence |
 |---|---|---|---|
 | T-00 | skeleton and CI | done | CI run [48391174908](https://github.com/hemzvva/foodsafe/actions/runs/48391174908): `checks`, `build-test`, `ui-tests` all green; Xcode 26.6, Swift 6.3.3, iPhone 17 Pro Max (iOS 26.5); details in `DOUBT-LOG.md` D-100 to D-105 |
-| T-09 | core foundation | in progress | `Policy.swift`, `CalendarDay.swift`, `DecimalSupport.swift`, `SortKey.swift`, `TextSupport.swift`, types and `Row` written; 33 package tests green on the host |
+| T-09 | core foundation | done | CI run [48397523481](https://github.com/hemzvva/foodsafe/actions/runs/48397523481): `checks`, `build-test`, `ui-tests` all green (first attempt's UI launch timed out on the runner; the re-run passed); B-01, B-02, B-03, B-05, B-06, B-07, B-11, B-12, B-17, B-18, B-20, B-24 and B-27 vectors pass; details in `DOUBT-LOG.md` D-063, D-108 to D-110 |
 | T-10 | core substitution and cooking | not started | |
 | T-10b | core timers and alarm plan | not started | |
 | T-10c | core report and log | not started | |
