@@ -52,8 +52,8 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 | T-00 | skeleton and CI | done | CI run [48391174908](https://github.com/hemzvva/foodsafe/actions/runs/48391174908): `checks`, `build-test`, `ui-tests` all green; Xcode 26.6, Swift 6.3.3, iPhone 17 Pro Max (iOS 26.5); details in `DOUBT-LOG.md` D-100 to D-105 |
 | T-09 | core foundation | done | CI run [48397523481](https://github.com/hemzvva/foodsafe/actions/runs/48397523481): `checks`, `build-test`, `ui-tests` all green (first attempt's UI launch timed out on the runner; the re-run passed); B-01, B-02, B-03, B-05, B-06, B-07, B-11, B-12, B-17, B-18, B-20, B-24 and B-27 vectors pass; details in `DOUBT-LOG.md` D-063, D-108 to D-110 |
 | T-10 | core substitution and cooking | done | CI run [48421333017](https://github.com/hemzvva/foodsafe/actions/runs/48421333017): `checks`, `build-test`, `ui-tests` all green; B-08, B-09, B-10, B-16, B-21 and B-23 vectors pass |
-| T-10b | core timers and alarm plan | not started | |
-| T-10c | core report and log | not started | |
+| T-10b | core timers and alarm plan | done | CI run [48424182905](https://github.com/hemzvva/foodsafe/actions/runs/48424182905): `checks`, `build-test`, `ui-tests` all green; B-22 vectors pass (`fill` within tolerance) |
+| T-10c | core report and log | done | CI run [48424182905](https://github.com/hemzvva/foodsafe/actions/runs/48424182905) (same run as T-10b); B-25 and B-26 vectors pass; every rule of the vectors file is now handled by the harness |
 | T-11 | data layer | not started | |
 | T-01 | design system | not started | |
 | T-02 | services | not started | |
