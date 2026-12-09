@@ -145,8 +145,9 @@ struct RoundTripTests {
         #expect(added.notes.unicodeScalars.count == 200)
 
         #expect(FieldText.clean("  hi\tthere\n", max: 60) == "hi there")
-        #expect(FieldText.clean("ab\u{0301}cd", max: 3) == "ab")
-        #expect(FieldText.clean("ab\u{0301}cd", max: 4) == "ab\u{0301}")
+        #expect(FieldText.clean("ab\u{0301}cd", max: 2) == "a")
+        #expect(FieldText.clean("ab\u{0301}cd", max: 3) == "ab\u{0301}")
+        #expect(FieldText.clean("ab\u{0301}cd", max: 4) == "ab\u{0301}c")
         for sample in ["  x  ", "a\tb\r\nc", "e\u{0301} 🍎 test"] {
             #expect(FieldText.clean(FieldText.clean(sample, max: 5), max: 5) == FieldText.clean(sample, max: 5))
         }
