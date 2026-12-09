@@ -393,7 +393,9 @@ CI cannot show these. They are checks of the owner on a TestFlight build, writte
 
 | Check | Steps | Pass when |
 |---|---|---|
-| Alarm with the app closed | start a one-minute timer in a cooking step, lock the phone, wait | the alarm rings; the delay is written down, because the support forum reports alarms late by 20 seconds to over 4 minutes on a locked iOS 26 phone, and the in-app countdown is always the true one |
+| Alarm with the app closed | start a one-minute timer in a cooking step, lock the phone, wait; do it five times in a row | every alarm rings within 10 seconds of the end; each delay is written down, because the support forum reports alarms late by 20 seconds to over 4 minutes, or silent until the phone is tapped, on locked iOS 26 phones (`03-ENGINEERING/COOKING-TIMERS-AND-ALARMS.md` §7.1), and the in-app countdown is always the true one. One miss moves Q-01 to `owner-needed` |
+| Alarm after a long wait | start a 15-minute timer, lock the phone and leave it untouched | the alarm rings within 10 seconds of the end |
+| Two alarms close together | start a one-minute and a two-minute timer on two steps, lock the phone and do not touch it | both alarms alert; the report that a later alarm stays silent while an earlier one rings (845563) is not seen |
 | Silent switch and Focus | repeat with the silent switch on, then with a Focus on | Apple's page says an alarm overrides both when necessary; this confirms it for this app |
 | Permission refused | refuse the alarm permission, start a timer | the countdown still runs in the app and a notice says that the alarm will not ring |
 | Daily reminder | set the reminder two minutes ahead with an item that expires today | the reminder arrives with the text of B-17; tapping it opens the app |

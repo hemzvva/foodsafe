@@ -34,7 +34,7 @@ Read on `2026-12-02` in the AlarmKit pages of developer.apple.com: the article "
 | `NSAlarmKitUsageDescription` must be in `Info.plist` with a text; when the key is missing or its value is empty, apps cannot schedule alarms | the article |
 | `AlarmManager.shared.requestAuthorization()` is `async throws` and returns an `AlarmManager.AuthorizationState` with the cases `authorized`, `denied` and `notDetermined`. Without the authorization an alarm "isn't scheduled and subsequently doesn't alert". When a person adds the first alarm, AlarmKit asks on the app's behalf | the article, `AlarmManager`, `AuthorizationState` |
 | An alarm without a countdown "specifies only an alert state": `AlarmPresentation(alert:)` alone | the article, code comment |
-| "AlarmKit expects a widget extension if an app supports a countdown presentation. Otherwise, the system may unexpectedly dismiss alarms and fail to alert." The app has no countdown presentation (§4); whether an alert-only alarm needs the extension is `confirm` (§8) | the article, Important note |
+| "AlarmKit expects a widget extension if an app supports a countdown presentation. Otherwise, the system may unexpectedly dismiss alarms and fail to alert." The app has no countdown presentation (§4); the WWDC text below says an alert-only alarm needs only the alert; whether it alerts reliably is `confirm` (§8) | the article, Important note |
 | `Alarm.Schedule.fixed(Date)` is "a one-shot alarm that fires at a specific time, not a time relative to the current time zone" | `Alarm.Schedule` |
 | The current initializer is `AlarmPresentation.Alert(title:secondaryButton:secondaryButtonBehavior:)`, with `title` a `LocalizedStringResource` and "a system-provided stop control". The initializer with `stopButton:` is listed as deprecated. The article's sample still uses the deprecated one, so a copy of the sample would warn | `AlarmPresentation.Alert` |
 | `AlarmAttributes(presentation:metadata:tintColor:)`; `metadata` is any `AlarmMetadata`, a protocol of `Codable`, `Hashable` and `Sendable` whose "implementation can be empty" | `AlarmAttributes`, `AlarmMetadata` |
@@ -42,10 +42,36 @@ Read on `2026-12-02` in the AlarmKit pages of developer.apple.com: the article "
 | "An Alarm that's not included in the `alarmUpdates` asynchronous stream is no longer scheduled with AlarmKit" | the article |
 | `Alarm` has `id`, `state` and `schedule`; `Alarm.State` has `alerting` ("currently firing"), `countdown`, `paused` and `scheduled` | `Alarm`, `Alarm.State` |
 | `AlarmManager.AlarmError.maximumLimitReached`: "A maximum number of alarms is already scheduled." The limit is not given | `AlarmError` |
+| `AlarmManager.AlarmConfiguration` has a type method `alarm(schedule:attributes:appEntityIdentifier:stopIntent:secondaryIntent:sound:)` described as "a configuration that behaves like a traditional alarm", and an initializer `init(countdownDuration:schedule:attributes:appEntityIdentifier:stopIntent:secondaryIntent:sound:)` described as "a configuration that behaves like a countdown". The intents are `(any LiveActivityIntent)?`. The page does not show default values | `AlarmManager.AlarmConfiguration`, read on `2026-12-08` |
+
+Read on `2026-12-08` in the transcript of WWDC25 session 230 (a stored copy; the times are the page's approximate marks):
+
+| Fact | Where |
+|---|---|
+| "If your alarm just needs to show an alert, this is all you need to do to set up its appearance." | about 9:00 |
+| "If your alarm supports countdown functionality, your app is required to implement it using a Live Activity." and "You will need to add your countdown Live Activity to your app’s widget extension." | about 8:30 to 9:15 |
+| "A fixed schedule specifies a single future date at which the alarm will alert. This schedule is absolute and does not change when device timezone changes." | about 4:40 |
+| "When it fires, the alert breaks through the silent mode and the current focus." | about 0:32 |
+| "If denied, it’s important to make it clear in your app’s interface that the alarm will not be scheduled." | about 1:39 |
+| "In some cases, your Live Activity cannot be shown, for example, after device restarts and before it’s first unlocked." The app has no Live Activity | about 11:00 to 12:03 |
+
+### 3.1 What an Apple engineer says in the forum
+
+Read on `2026-12-08`: the thread "AlarmKit FAQ" (developer.apple.com/forums/thread/797158), posted by an Apple DTS engineer on `2025-08-15` and locked. It is a forum post and not documentation. The answers that matter here, in its words:
+
+| Question | Answer |
+|---|---|
+| A limit on the number of alarms | "There is no set number as a limit", but "the device may impose a limit"; at the limit `maximumLimitReached` is thrown |
+| Alarms after a restart, a force quit or a crash | "all alarms are expected to persist regardless of app or device state changes, once they are successfully scheduled" |
+| An app that is hidden or needs a passcode to open | "Hidden or passcode required apps do not work with AlarmKit", and their scheduled alarms "will silently fail" |
+| Focus | "AlarmKit alarms can break through all focus modes" |
+| Several alarms for the same time | which one gets activated "is non-deterministic" |
+| A physical button | "Pressing a physical button will dismiss all currently alerting alarms" |
+| Code on dismissal | "the stopIntent set in the AlarmConfiguration is called" when an alarm is dismissed |
 
 ## 4. Building the alarm
 
-The Services layer holds the only code that calls AlarmKit, behind a seam with a fake (TESTING §4). The shape below is what the pages above support; the build decides the exact parameter set (§8).
+The Services layer holds the only code that calls AlarmKit, behind a seam with a fake (TESTING §4). The shape below is what the pages above support. It uses the type method `alarm(schedule:attributes:...)`, which Apple describes as the traditional alarm; the build decides the exact parameter set, because the page shows no default values (§8).
 
 ```swift
 import AlarmKit
@@ -63,8 +89,7 @@ func scheduleAlarm(title: String, fireDate: Double, tint: Color) async throws ->
         presentation: AlarmPresentation(alert: alert),
         metadata: TimerAlarmInfo(),
         tintColor: tint)
-    let configuration = AlarmManager.AlarmConfiguration(
-        countdownDuration: nil,
+    let configuration = AlarmManager.AlarmConfiguration.alarm(
         schedule: .fixed(Date(timeIntervalSince1970: fireDate)),
         attributes: attributes)
     let alarm = try await AlarmManager.shared.schedule(id: UUID(), configuration: configuration)
@@ -181,16 +206,64 @@ The title of an alarm is the step title, ` · `, the recipe title:
 | `cancel` throws | ignored; if the alarm is still there at the next plan, it is cancelled again | `alarm.cancel` with the error domain, a colon and the error code |
 | The alarm of a running timer is gone from the system | the next plan schedules it again (the case "the alarm is gone from the system") | `alarm.schedule` |
 | The app starts after a timer ended | the timer reads `Time's up`; its alarm stays until the system drops it; then the `alarmId` is forgotten | `timer.finish` is written when the app sees a timer reach zero |
+| An alarm stays `alerting` in the system with no sound and no screen (the report of §7.1 about the area under the stop slider) | the next plan, made after `Dismiss`, `Cancel timer` or the end of the session, cancels it; when it is still listed as `alerting` after that, the caller stops it (§8) | `alarm.cancel` when a call throws |
+| The alarm rings late or not at all | nothing can be done while the app is suspended, and the app cannot see it; the countdown and `Time's up` in the app are exact, and the screen reads `Time's up` as soon as the app is open (§7) | none |
 | A session is discarded by the six-hour rule | its timers go with it and the next plan cancels their alarms | `cook.discard` |
 
 The detail of an error event is the domain of the error, a colon and its code, read as `(error as NSError).domain` and `.code`, then cut and cleaned by B-26's detail rule. The list of event codes is in `03-ENGINEERING/FIELD-QUALITY.md`.
 
 ## 7. What cannot be promised
 
-- **A late alarm.** A thread of Apple's developer forum reports alarms from AlarmKit that rang 20 seconds to over 4 minutes late on a locked iOS 26 phone. That is a report and not a verified fact, and Apple's pages say nothing about delivery times. The app shows the exact countdown in any case, and the owner's guide says that the alarm is the system's. `confirm` on a device (TESTING §8).
-- **The number of alarms.** The system has a maximum and Apple does not give it. A recipe with a timer in each step is far below any plausible limit, and `maximumLimitReached` is handled (§6).
-- **A phone that is off, or an app that is force-quit.** An alarm belongs to the system, so it should ring with the app closed, but the pages do not say what a force-quit or a restart does to it. `confirm` on a device.
-- **A clock set by hand** (§2).
+The system alarm is the one part of a timer that the app does not control, and the reports about it are not good. So the app never lets the alarm decide what is true: the label, the ring, `Time's up` and the haptic come from `endsAt` and the clock (§2), and no text of the app promises the alarm (§1). This section holds what is reported (§7.1), what the build does about it (§7.2), what it leaves out and why (§7.3) and what a phone has to show (§7.4).
+
+### 7.1 What is reported
+
+Read on `2026-12-08` in the Apple Developer Forums, in stored copies; the date of some posts is not on the page. Each row is what a developer or an Apple engineer wrote there. This kit reproduced none of it, so none of it is a verified fact about this app. No page says that an iOS release fixed any of it.
+
+| Thread | What is reported | System | What Apple answered on the page |
+|---|---|---|---|
+| 846063 | Relative-schedule alarms do not ring at the set time, or stay silent until the phone is woken by a tap, most often overnight. About one alarm in three to five on the poster's test phones; the poster's app, with a few thousand daily users, gets complaints at least once a day. Reproduced with the WWDC25 sample. The system lists the alarm as scheduled with the right time | iOS 26.0 up to the iOS 27.0 release candidate | An Apple engineer asks for a sysdiagnose, knows of no workaround and cannot share updates on reports |
+| 825427 | Fixed-date alarms on a locked phone are late by about 20 seconds to over 4 minutes, or ring only after the phone is tapped awake; about 30 % of the tries in one test, seen after repeated rounds of scheduling, pausing and cancelling, only on real phones; a restart helps for a while. A commenter says an app that is hidden or restricted gets no alarm | iOS 26.x; the test on iOS 26.5, iPhone 15 Pro | none |
+| 820388 | Fixed-date alarms ring at midnight instead of their time. One app counts 1 to 2 users per several thousand per day; another sees 10 to 15 % of its rings between 21:00 and 01:00 in 30 days (about 13,000 rings) while under 0.5 % of its users set evening alarms. Opening the Clock app often makes a late alarm ring. One poster says that a shared system cause is unproven | iOS 26.1 to 26.5 | none; the posters have filed reports |
+| 815714 | Fixed-date alarms ring at midnight. One developer stopped it by no longer cancelling and recreating alarms on every update (stable ids, compared with the wanted set); others say that did not stop it for them | not on the page | no substantive answer |
+| 844479 | On the beta: `alarmUpdates` did not deliver `alerting` while the app was suspended and delivered it when the app next ran, from 81 seconds to almost 20 hours later; a system alert appeared hours late; with Do Not Disturb the sound played without the lock-screen alert. The same app behaved on iOS 26 | iOS 27.0 beta, iPhone 17 Pro Max | An Apple engineer thanks for the bug and cannot share updates on reports |
+| 845563 | Three fixed-date alarms 60, 180 and 300 seconds ahead: each new alert silenced the earlier ones while all three were listed as alerting; a single alarm sounded for over 3 minutes. Cancelling the first from the foreground made the next one sound | iOS 26.6.2 | none |
+| 842638 | Touching the area below the stop slider can dismiss an alert without running the stop or secondary intent; the alarm then stays `alerting` in `alarms` with no sound and no screen | iOS 26.6 and 26.6.1 | none |
+| 831257 | With Apple's demo app, collapsing the Dynamic Island of an alerting alarm left it black until the phone was switched off, or another alarm was set and dismissed | iOS 26.5.1 | An Apple frameworks engineer asks for a feedback report |
+| 797618 | A relative-schedule alarm one to two minutes ahead showed no alert while the phone was unlocked, sometimes with the sound only; with the phone locked it alerted | not on the page | An Apple engineer asks for a report |
+| 806681 | No alert while another app was in the foreground in landscape. A developer's fix was a 1 second `preAlert`; the poster of 852856 describes `preAlert` as the countdown before an alarm fires | iOS 26.2 beta | none |
+| 812784 | An alarm set for a time already past did not ring after the clock was set back by hand | iOS 26.2, iPhone 14 Pro | none |
+| 852856 | An alerting alarm does not stop by itself: the sound ran past 15 seconds until it was stopped, and nothing limits it | iOS 27.0.1 | A reply signed by an Apple engineer (the page cannot prove it): no API ends the alert after a time while the app is not running; while it runs, the app can call `cancel(id:)`; when the device is unlocked, dismissing the alert runs the app's code |
+| 809398 | Alarms scheduled on iOS 26.1 stopped ringing after an update to iOS 26.2 beta 3, with Apple's demo too | iOS 26.2 beta 3 | none |
+
+The numbers differ by a factor of a thousand between threads, so the rate for this app is not known. What the threads share is the shape: a locked phone, a short silence or a long delay, and no word from Apple about a fix.
+
+### 7.2 What the build does
+
+1. The countdown, the label, `Time's up` and the haptic never depend on the alarm (§2).
+2. The cooking screen keeps the phone awake (D-X-89), so a person who is cooking and looking at the phone sees `Time's up` from the app itself.
+3. The plan touches no alarm that is in sync (§5.2): a timer's alarm is scheduled once and cancelled once, and `+1 min` is the only reason to replace one. One developer ties midnight alarms to churn (815714); that is one report, and the plan avoids churn for its own reason.
+4. Every time the app becomes active the plan is made again (§5.4), so an alarm that the system lost is scheduled again while its timer runs.
+5. `Dismiss` and `Cancel timer` remove the timer, and the next plan cancels its alarm; an alarm that is then still listed as `alerting` is stopped (§6). That also clears an entry that stays `alerting` with no sound (842638).
+6. An alarm that rings is left to ring until a person stops it. The app sets no time limit, because Apple's engineer says no API exists for one while the app is not running (852856).
+7. The alarm cannot ring for an app that is hidden or locked behind a passcode (§3.1), and the app cannot see that. The support text of T-21 says so.
+
+### 7.3 What the build leaves out, and why
+
+- **A backup notification** at `endsAt`. It would reach a person when the alarm is late or silent. Its costs: a second permission at the first timer (D-X-90 asks for notifications only with the daily reminder); two alerts when both work, because ending the notice when the alarm is stopped needs code that runs at the stop, and the reports say that code does not always run (842638) and runs when the device is unlocked (852856), so on a locked phone the notice would still arrive. Apple says a time-sensitive notification "can break through system controls such as Notification Summary and Focus" and that the person can turn that off (read on `2026-12-08`, stored copy of `2026-12-06`); whether it sounds with the silent switch on, and the entitlement key it needs, are `confirm`. The challenge is written in `05-PLAN/QUESTIONS.md` as Q-01, with the decision rule of §7.4.
+- **A `preAlert`.** It would turn the alarm into one with a countdown, and Apple's WWDC text requires a Live Activity in a widget extension for a countdown (§3). The app is portrait only; a person who watches a landscape video when the timer ends may miss the alert (806681).
+- **Sound from the app.** D-X-83: a second source of truth about whether a timer rang.
+- **A repair for two alarms ending close together** (845563). Nothing can run in the background. In the foreground, `Dismiss` of the first timer cancels its alarm, and the report says that lets the next one sound.
+
+### 7.4 What a phone has to show
+
+TESTING §8 holds the checks. The numbers are the kit's choice and not from a source: an alarm is on time when it rings within 10 seconds of `endsAt`; anything else is a miss and is written down with its delay. One miss in the checks of TESTING §8 moves Q-01 to `owner-needed`.
+
+### 7.5 What stays unknown
+
+- **The number of alarms.** The FAQ says there is no set number and that the device may impose a limit (§3.1). A recipe with a timer in each step is far below any plausible limit, and `maximumLimitReached` is handled (§6).
+- **A phone that is off, or an app that is force-quit.** The FAQ says that alarms are expected to persist; 809398 reports alarms lost across a beta update. `confirm` on a device.
+- **A clock set by hand** (§2, 812784).
 
 ## 8. To confirm
 
@@ -198,11 +271,13 @@ Each item is `confirm` until the step named in the last column has run.
 
 | Item | What is not known | Settled by |
 |---|---|---|
-| Configuration initializer | the parameter set of `AlarmManager.AlarmConfiguration` that compiles with `countdownDuration: nil` and a fixed schedule: Apple's `Alarm` page passes `countdownDuration`, `schedule`, `attributes`, `secondaryIntent` and `sound`, the article passes `stopIntent` and `secondaryIntent` and no `sound` | the first build of the alarm service |
+| Configuration | which parameters of `AlarmManager.AlarmConfiguration.alarm(schedule:attributes:...)` have defaults: the page lists `appEntityIdentifier`, `stopIntent`, `secondaryIntent` and `sound` without defaults | the first build of the alarm service |
 | Title text | that `LocalizedStringResource("\(title)")` shows the title unchanged | the first build, then a device |
-| Alert-only alarm | that an alarm without countdown presentation alerts reliably without a widget extension | a device (TESTING §8) |
-| Force-quit and restart | that an alarm still rings after the app was force-quit or the phone restarted | a device |
-| Alarm in the foreground | what the system shows at the fire time while the app is open | a device |
+| Alert-only alarm | that an alert-only alarm alerts without a widget extension: the WWDC text says it needs only the alert, the article's Important note names the countdown presentation | a device (TESTING §8) |
+| Late, silent and lost alarms | how often an alarm of this app is late (over 10 seconds), silent or lost on a locked phone, on the owner's phone and on the iOS versions of the testers | a device (TESTING §8), then Q-01 |
+| Force-quit and restart | that an alarm still rings after the app was force-quit or the phone restarted; the FAQ says it is expected to | a device |
+| Alarm in the foreground | what the system shows at the fire time while the app is open or the phone is unlocked (797618 reports a sound without a screen) | a device |
+| Second alarm while one rings | whether a later alarm sounds while an earlier one is alerting (845563) | a device (TESTING §8) |
 | Alerting alarm | whether `cancel(id:)` ends an alarm in the state `alerting`, or `stop(id:)` is needed; until then the caller calls `cancel` and, when the alarm is still in `alarms` after the next read and its state is `alerting`, `stop` | a device |
 | `alarms` | that `AlarmManager.shared.alarms` lists an alarm in the state `alerting` | a device |
 | Alarm limit | the maximum number of alarms | a device, or Apple's documentation when it says |

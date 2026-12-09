@@ -7,6 +7,7 @@ The distilled result of the doubt log (`DOUBT-LOG.md`, which holds every doubt, 
 | Area | Fact | Where it is used |
 |---|---|---|
 | Rules | the oracle `tools/rules_reference.py` holds B-01 to B-27 (24 written, 3 unassigned), 652 vectors and 1311 hand-checked cases; every policy constant fails a vector when changed; the mutation runs found no unexplained gap | CORE-API, TESTING |
+| Alarms | an alert-only fixed-date alarm needs no Live Activity or widget extension according to the WWDC25 text; Apple's engineer says alarms are expected to persist after restart, force quit and crash, that hidden or passcode-locked apps silently fail, and that the number of alarms has no set limit | COOKING-TIMERS-AND-ALARMS §3, §3.1 |
 | Rules | the alarm plan settles in one pass in 20,000 random scenarios | COOKING-TIMERS-AND-ALARMS §5 |
 | Content | the 30-recipe bundle passes the invariants and the content rules; with the 21 starters it gives 4 Ready Now, 5 Almost Ready and 1 Smart Swap | RECIPE-CONTENT-SPEC §8 |
 | Food | the safe temperatures of the recipes are the foodsafety.gov values: poultry 165°F (74°C), ground beef 160°F (71°C), fish 145°F (63°C), egg dishes 160°F (71°C), leftovers 165°F (74°C) | RECIPE-CONTENT-SPEC §3 |
@@ -22,7 +23,8 @@ The distilled result of the doubt log (`DOUBT-LOG.md`, which holds every doubt, 
 | Open item | Settled by |
 |---|---|
 | Minimum iOS 26.1 versus an older minimum; the owner's iPhone model and iOS version | the owner (`OWNER-INPUTS.md`, D-028) |
-| AlarmKit alarms can be late or lost when the system ends the app; the exact parameter set of the schedule call; whether the title shows unchanged | T-02 on the simulator, then the owner's phone (TESTING §8, D-029, D-030) |
+| AlarmKit alarms are reported late, silent or lost by several developers on iOS 26.0 to 27.0 with no fix announced; the rate for this app is not known; Q-01 holds a backup notification | the owner's phone (TESTING §8, D-089, D-091) |
+| The default values of `AlarmManager.AlarmConfiguration.alarm(...)`; whether the title shows unchanged | T-02 on the simulator (D-029) |
 | `NSDecimalRound` with `.plain` rounding every tie up; typed throws in Core | the first Swift test run of T-09 (D-063) |
 | `@Model` classes nested in a `VersionedSchema` without a warning in Swift 6 mode; bit-exact `Double` and `Int` round trips; `save()` atomicity | the first CI runs of T-11 (D-074, D-077) |
 | Whether `MXMetricManager` gives a deprecation warning on Xcode 26.6 | the first build of T-02 (D-044) |
