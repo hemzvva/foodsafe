@@ -6,13 +6,13 @@ struct HarnessGuardTests {
     /// The rules whose parameterized test this card added.
     private static let handled: Set<String> = [
         "B-01", "B-02", "B-03", "B-05", "B-06", "B-07", "B-08", "B-09", "B-10", "B-11", "B-12",
-        "B-16", "B-17", "B-18", "B-20", "B-21", "B-23", "B-24", "B-27"
+        "B-16", "B-17", "B-18", "B-20", "B-21", "B-22", "B-23", "B-24", "B-27"
     ]
 
     /// The rules that later cards add; a rule outside both sets is a vector that
     /// no test reads, and this guard fails.
     private static let deferred: Set<String> = [
-        "B-22", "B-25", "B-26"
+        "B-25", "B-26"
     ]
 
     @Test("the vectors file has schema 1")

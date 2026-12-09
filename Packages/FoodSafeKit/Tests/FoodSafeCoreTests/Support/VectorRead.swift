@@ -58,6 +58,21 @@ enum VectorRead {
         return outcome
     }
 
+    /// A JSON number as a `Double` (B-22); a boolean or a text fails, never coerces.
+    static func number(_ value: JSONValue?) throws -> Double {
+        guard let value else {
+            throw VectorError("missing number")
+        }
+        switch value {
+        case .int(let number):
+            return Double(number)
+        case .double(let number):
+            return number
+        default:
+            throw VectorError("not a number: \(value)")
+        }
+    }
+
     static func ids(_ value: JSONValue) throws -> [String] {
         try value.array().map { try $0.string() }
     }
