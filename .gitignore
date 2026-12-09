@@ -17,6 +17,8 @@ build/
 # Tools
 __pycache__/
 .DS_Store
+# Copy of the kit's fixtures, made by CI before the build (BUILD-ENVIRONMENT §3)
+Packages/FoodSafeKit/Tests/FoodSafeCoreTests/Fixtures/
 # Field data stays on the owner's machine
 field-inbox/
 private/

@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    paths-ignore:
+      - '**/*.md'
+      - '00-READ-FIRST/**'
+      - '01-PRODUCT/**'
+      - '05-PLAN/**'
+      - '06-PROMPTS/**'
+      - '_workspace/**'
+      - 'design-package/**'
+  pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - '00-READ-FIRST/**'
+      - '01-PRODUCT/**'
+      - '05-PLAN/**'
+      - '06-PROMPTS/**'
+      - '_workspace/**'
+      - 'design-package/**'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kit checks
+        run: python3 -I tools/kit_check.py
+      - name: Oracle check of the fixtures
+        run: python3 -I tools/rules_reference.py --check 03-ENGINEERING/fixtures
+      - name: Banned API
+        run: bash tools/check_banned_api.sh
+      - name: Banned API self-test
+        run: bash tools/check_banned_api_selftest.sh
+      - name: Release check refuses an empty value
+        run: |
+          python3 - <<'PY'
+          import os, plistlib
+          os.makedirs("/tmp/rc/FoodSafe.app", exist_ok=True)
+          with open("/tmp/rc/FoodSafe.app/Info.plist", "wb") as f:
+              plistlib.dump({
+                  "FSSupportEmail": "",
+                  "FSPrivacyURL": "https://example.invalid/privacy",
+                  "FSSupportURL": "https://example.invalid/support",
+              }, f)
+          PY
+          out="$(bash tools/release_check.sh /tmp/rc/FoodSafe.app 2>&1 || true)"
+          echo "$out"
+          grep -q "check 1: FSSupportEmail" <<<"$out"
+
+  build-test:
+    runs-on: macos-26
+    env:
+      FS_SUPPORT_EMAIL: ${{ vars.FS_SUPPORT_EMAIL }}
+      FS_PRIVACY_URL: ${{ vars.FS_PRIVACY_URL }}
+      FS_SUPPORT_URL: ${{ vars.FS_SUPPORT_URL }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID || 'com.example.foodsafe' }}
+    steps:
+      - name: Xcode, runtime and Swift versions
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          xcodebuild -version
+          xcrun simctl list runtimes
+          swift --version
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Copy the kit fixtures into the Core tests
+        run: |
+          mkdir -p Packages/FoodSafeKit/Tests/FoodSafeCoreTests/Fixtures
+          cp 03-ENGINEERING/fixtures/*.json Packages/FoodSafeKit/Tests/FoodSafeCoreTests/Fixtures/
+          python3 -I tools/rules_reference.py --check Packages/FoodSafeKit/Tests/FoodSafeCoreTests/Fixtures
+      - name: Package tests on the host, warnings as errors
+        run: swift test --package-path Packages/FoodSafeKit -Xswiftc -warnings-as-errors
+      - name: Find an iPhone simulator for iOS 26.5
+        id: device
+        run: |
+          DEVICE="$(xcrun simctl list devices available | awk '/-- iOS 26.5 --/ {on=1; next} /^--/ {on=0} on && /iPhone/ {sub(/^ +/, ""); sub(/ \(.*/, ""); print; exit}')"
+          [ -n "$DEVICE" ] || { echo "no iPhone simulator for iOS 26.5"; exit 1; }
+          echo "name=$DEVICE" >> "$GITHUB_OUTPUT"
+      - name: Build and test the app, warnings as errors
+        run: |
+          xcodebuild test -project FoodSafe.xcodeproj -scheme FoodSafe \
+            -destination "platform=iOS Simulator,name=${{ steps.device.outputs.name }},OS=26.5" \
+            -skip-testing:FoodSafeUITests -resultBundlePath build/test.xcresult \
+            CODE_SIGNING_ALLOWED=NO SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES
+      - name: Keep the result bundle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-test-xcresult
+          path: build/test.xcresult
+
+  ui-tests:
+    runs-on: macos-26
+    env:
+      FS_SUPPORT_EMAIL: ${{ vars.FS_SUPPORT_EMAIL }}
+      FS_PRIVACY_URL: ${{ vars.FS_PRIVACY_URL }}
+      FS_SUPPORT_URL: ${{ vars.FS_SUPPORT_URL }}
+      APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID || 'com.example.foodsafe' }}
+    steps:
+      - name: Xcode, runtime and Swift versions
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.6.app
+          xcodebuild -version
+          xcrun simctl list runtimes
+          swift --version
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Find an iPhone simulator for iOS 26.5
+        id: device
+        run: |
+          DEVICE="$(xcrun simctl list devices available | awk '/-- iOS 26.5 --/ {on=1; next} /^--/ {on=0} on && /iPhone/ {sub(/^ +/, ""); sub(/ \(.*/, ""); print; exit}')"
+          [ -n "$DEVICE" ] || { echo "no iPhone simulator for iOS 26.5"; exit 1; }
+          echo "name=$DEVICE" >> "$GITHUB_OUTPUT"
+      - name: UI tests
+        run: |
+          xcodebuild test -project FoodSafe.xcodeproj -scheme FoodSafe \
+            -destination "platform=iOS Simulator,name=${{ steps.device.outputs.name }},OS=26.5" \
+            -only-testing:FoodSafeUITests -resultBundlePath build/ui.xcresult \
+            CODE_SIGNING_ALLOWED=NO SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES
+      - name: Keep the UI result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-tests-xcresult
+          path: build/ui.xcresult

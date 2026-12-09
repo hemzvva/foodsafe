@@ -49,7 +49,7 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 
 | Card | What | Status | Evidence |
 |---|---|---|---|
-| T-00 | skeleton and CI | not started | |
+| T-00 | skeleton and CI | in progress | files written; the first CI run of `ci.yml` is pending (`checks`, `build-test`, `ui-tests`) |
 | T-09 | core foundation | not started | |
 | T-10 | core substitution and cooking | not started | |
 | T-10b | core timers and alarm plan | not started | |
