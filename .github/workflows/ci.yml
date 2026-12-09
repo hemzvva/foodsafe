@@ -1,0 +1,159 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "00-READ-FIRST/**"
+      - "01-PRODUCT/**"
+      - "02-DESIGN/**"
+      - "05-PLAN/**"
+      - "06-PROMPTS/**"
+      - "design-package/**"
+      - "_workspace/**"
+  pull_request:
+    paths-ignore:
+      - "**/*.md"
+      - "00-READ-FIRST/**"
+      - "01-PRODUCT/**"
+      - "02-DESIGN/**"
+      - "05-PLAN/**"
+      - "06-PROMPTS/**"
+      - "design-package/**"
+      - "_workspace/**"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  XCODE_PATH: /Applications/Xcode_26.6.app
+
+jobs:
+  checks:
+    name: Kit and API checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kit checks
+        run: python3 -I tools/kit_check.py
+      - name: Rules oracle check
+        run: python3 -I tools/rules_reference.py --check 03-ENGINEERING/fixtures
+      - name: Fixture copy in the test target matches the kit
+        run: python3 -I tools/rules_reference.py --check Packages/FoodSafeKit/Tests/FoodSafeCoreTests/Fixtures
+      - name: Banned API
+        run: bash tools/check_banned_api.sh
+      - name: Banned API selftest
+        run: bash tools/check_banned_api_selftest.sh
+      - name: Release check fails while the owner's variables are empty
+        run: |
+          if bash tools/release_check.sh; then
+            echo "release_check must fail when FS_SUPPORT_EMAIL is empty"
+            exit 1
+          fi
+
+  build-test:
+    name: Build and test
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode and print the versions
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Choose an iPhone simulator
+        run: |
+          list="$(xcrun simctl list devices available)"
+          udid="$(printf '%s\n' "$list" | awk -F'[()]' '
+            /-- iOS 26\.5 --/ { wanted = 1; next }
+            /-- iOS / { wanted = 0 }
+            wanted && /iPhone/ { print $2; exit }')"
+          if [ -z "$udid" ]; then
+            udid="$(printf '%s\n' "$list" | awk -F'[()]' '/iPhone/ { print $2; exit }')"
+          fi
+          if [ -z "$udid" ]; then
+            echo "no iPhone simulator is available"
+            exit 1
+          fi
+          echo "Using simulator $udid"
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+      - name: Core tests on the host
+        run: swift test --package-path Packages/FoodSafeKit --filter FoodSafeCoreTests
+      - name: Test with warnings as errors
+        run: |
+          xcodebuild test \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -destination "id=$SIMULATOR_UDID" \
+            -skip-testing:FoodSafeUITests \
+            -resultBundlePath build/test.xcresult \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES
+      - name: Upload the result bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: build/test.xcresult
+          if-no-files-found: ignore
+
+  ui-tests:
+    name: UI tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode and print the versions
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Choose an iPhone simulator
+        run: |
+          list="$(xcrun simctl list devices available)"
+          udid="$(printf '%s\n' "$list" | awk -F'[()]' '
+            /-- iOS 26\.5 --/ { wanted = 1; next }
+            /-- iOS / { wanted = 0 }
+            wanted && /iPhone/ { print $2; exit }')"
+          if [ -z "$udid" ]; then
+            udid="$(printf '%s\n' "$list" | awk -F'[()]' '/iPhone/ { print $2; exit }')"
+          fi
+          if [ -z "$udid" ]; then
+            echo "no iPhone simulator is available"
+            exit 1
+          fi
+          echo "Using simulator $udid"
+          echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
+      - name: UI tests
+        run: |
+          xcodebuild test \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -destination "id=$SIMULATOR_UDID" \
+            -only-testing:FoodSafeUITests \
+            -resultBundlePath build/ui.xcresult \
+            SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
+            GCC_TREAT_WARNINGS_AS_ERRORS=YES
+      - name: Export the screenshots
+        if: always()
+        run: xcrun xcresulttool export attachments --path build/ui.xcresult --output-path build/screenshots || true
+      - name: Upload the result bundle and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-results
+          path: |
+            build/ui.xcresult
+            build/screenshots
+          if-no-files-found: ignore

@@ -1,0 +1,133 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  XCODE_PATH: /Applications/Xcode_26.6.app
+
+jobs:
+  release:
+    name: Check, archive and upload
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode and print the versions
+        run: |
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+          swift --version
+          xcrun simctl list runtimes
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate the project
+        run: xcodegen generate
+      - name: Write the App Store Connect key
+        env:
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          key="$RUNNER_TEMP/asc_key.p8"
+          printf '%s' "$ASC_PRIVATE_KEY" > "$key"
+          chmod 600 "$key"
+          echo "ASC_KEY_PATH=$key" >> "$GITHUB_ENV"
+      - name: Set the build number
+        run: |
+          number="$(( ${BUILD_NUMBER_OFFSET:-0} + GITHUB_RUN_NUMBER ))"
+          echo "BUILD_NUMBER=$number" >> "$GITHUB_ENV"
+          echo "### FoodSafe release build $number" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the Release app for the checks
+        env:
+          FS_SUPPORT_EMAIL: ${{ vars.FS_SUPPORT_EMAIL }}
+          FS_PRIVACY_URL: ${{ vars.FS_PRIVACY_URL }}
+          FS_SUPPORT_URL: ${{ vars.FS_SUPPORT_URL }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+        run: |
+          xcodebuild build \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/dd \
+            CODE_SIGNING_ALLOWED=NO \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            BUNDLE_ID="$BUNDLE_ID" \
+            FS_SUPPORT_EMAIL="$FS_SUPPORT_EMAIL" \
+            FS_PRIVACY_URL="$FS_PRIVACY_URL" \
+            FS_SUPPORT_URL="$FS_SUPPORT_URL"
+      - name: Release check
+        env:
+          FS_SUPPORT_EMAIL: ${{ vars.FS_SUPPORT_EMAIL }}
+          FS_PRIVACY_URL: ${{ vars.FS_PRIVACY_URL }}
+          FS_SUPPORT_URL: ${{ vars.FS_SUPPORT_URL }}
+          LAST_UPLOADED_BUILD: ${{ vars.LAST_UPLOADED_BUILD }}
+        run: |
+          APP_PATH=build/dd/Build/Products/Release-iphoneos/FoodSafe.app \
+            bash tools/release_check.sh
+      - name: Archive
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild archive \
+            -project FoodSafe.xcodeproj \
+            -scheme FoodSafe \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/FoodSafe.xcarchive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            BUNDLE_ID="$BUNDLE_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID"
+      - name: Keep the symbols
+        uses: actions/upload-artifact@v4
+        with:
+          name: dSYMs
+          path: build/FoodSafe.xcarchive/dSYMs
+          if-no-files-found: ignore
+      - name: Write ExportOptions
+        env:
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          mkdir -p build
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>app-store-connect</string>
+              <key>destination</key>
+              <string>upload</string>
+              <key>uploadSymbols</key>
+              <true/>
+              <key>signingStyle</key>
+              <string>automatic</string>
+              <key>teamID</key>
+              <string>$APPLE_TEAM_ID</string>
+          </dict>
+          </plist>
+          PLIST
+      - name: Export and upload
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath build/FoodSafe.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+      - name: Delete the App Store Connect key
+        if: always()
+        run: rm -f "$ASC_KEY_PATH"
