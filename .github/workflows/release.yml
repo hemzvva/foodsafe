@@ -22,7 +22,7 @@ jobs:
           xcrun simctl list runtimes
           swift --version
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Required repository variables
         env:
@@ -106,7 +106,7 @@ jobs:
           xcrun simctl list runtimes
           swift --version
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install XcodeGen
         shell: bash
@@ -219,7 +219,7 @@ jobs:
 
       - name: Upload the symbols
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: FoodSafe-dSYMs
           path: build/FoodSafe-dSYMs.zip

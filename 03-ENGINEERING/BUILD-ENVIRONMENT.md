@@ -12,20 +12,20 @@ How the app is built, tested, archived and uploaded without the owner's Mac. The
 
 ## 2. The runner
 
-- **Label:** `runs-on: macos-26`. The workflow selects the Xcode explicitly in its first step (`sudo xcode-select -s /Applications/Xcode_26.6.app`; `confirm` the exact path from the run's listing) and prints `xcodebuild -version`, `xcrun simctl list runtimes` and `swift --version`, so that a failure after an image change is explained by the log.
-- **XcodeGen** is installed in the workflow (`brew install xcodegen`, `confirm` that it is on the image) and generates `FoodSafe.xcodeproj` from `project.yml`. The project is never committed.
+- **Label:** `runs-on: macos-26`. The workflow selects the newest installed `/Applications/Xcode_26.6*.app` in its first step (the first run found `Xcode_26.6.0.app` and selected it with `sudo xcode-select -s`) and prints `xcodebuild -version`, `xcrun simctl list runtimes` and `swift --version`, so that a failure after an image change is explained by the log.
+- **XcodeGen** is installed in the workflow: the first run found no XcodeGen on the image, and `brew install xcodegen` installed 2.49.0. It generates `FoodSafe.xcodeproj` from `project.yml`. The project is never committed.
 - **A private repository** costs minutes on a macOS runner; a build that is not needed is not run: documents-only commits skip the build (`paths-ignore` for `*.md` and the kit folders that hold no code), and runs of the same branch cancel the earlier one (`concurrency`). `confirm` the minutes of the owner's plan in `OWNER-INPUTS.md`.
 
 ## 3. Commands
 
-Each command is run from the repository root. The scheme and destination names are `confirm` until `xcodebuild -list` and `simctl list` print them.
+Each command is run from the repository root. The scheme is `FoodSafe`; the workflow picks the newest available iOS 26 iPhone by UDID (the first run chose iPhone 17 Pro Max on iOS 26.5).
 
 | Step | Command |
 |---|---|
 | Generate the project | `xcodegen generate` |
 | Banned-API check | `bash tools/check_banned_api.sh` |
 | Kit checks | `python3 -I tools/kit_check.py` |
-| Core tests on the host | `swift test --package-path Packages/FoodSafeKit --filter FoodSafeCoreTests` (`confirm`; ARCHITECTURE §2 gives the fallback) |
+| Core tests on the host | `swift test --package-path Packages/FoodSafeKit --filter FoodSafeCoreTests` (passed on the runner, Swift 6.3.3) |
 | All tests on the simulator | `xcodebuild test -project FoodSafe.xcodeproj -scheme FoodSafe -destination 'platform=iOS Simulator,name=<iPhone name from the list>,OS=26.5' -resultBundlePath build/test.xcresult` |
 | Zero warnings | the same run with `SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES` |
 | Archive | `xcodebuild archive -project FoodSafe.xcodeproj -scheme FoodSafe -configuration Release -destination 'generic/platform=iOS' -archivePath build/FoodSafe.xcarchive` plus the signing arguments of §6 |
@@ -84,9 +84,9 @@ The archive is built with debug symbols (`DEBUG_INFORMATION_FORMAT = dwarf-with-
 
 | What | How |
 |---|---|
-| Exact Xcode path, scheme, simulator names | the first run of T-00 prints them |
-| XcodeGen `type: folder` for a resource folder | the first generated project builds and the resources are in the bundle (`FoodSafeAppTests`) |
-| `swift test` of Core on the host | ARCHITECTURE §2 |
+| Exact Xcode path, scheme, simulator names | CI run 48389334048: Xcode 26.6.0, scheme `FoodSafe`, iPhone 17 Pro Max on iOS 26.5; the workflows still pick both dynamically |
+| XcodeGen `type: folder` for a resource folder | the generated project built and `FoodSafeAppTests` found `content.json`, `art/` and `fonts/` in the bundle |
+| `swift test` of Core on the host | passed on the runner (Swift 6.3.3) |
 | Automatic signing through the API key on a runner | the first release run |
 | Upload through `exportArchive` with `destination: upload` | the first release run |
 | What the free runner minutes allow | `OWNER-INPUTS.md` |
