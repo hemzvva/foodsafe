@@ -47,8 +47,8 @@ App/
 .github/workflows/       ci.yml, release.yml
 ```
 
-- **One local package** holds the four layers and the fakes. Each layer is a library target; a test target depends on its own layer and on the layers to its left, never on a layer to its right (TESTING §1). `Package.swift` declares the Swift 6 language mode for every target (`swiftLanguageModes: [.v6]`), the platform `iOS` at the minimum system of the kit and `macOS` at the version that lets Core tests run with `swift test` on the runner (the first run of T-00 accepted both lines and ran the Core tests that way).
-- **The Xcode project is generated** from `project.yml` by XcodeGen on the runner and is never committed (`.gitignore`). `project.yml` holds the app target, `FoodSafeAppTests`, `FoodSafeUITests`, the package reference, the resource folders (`04-CONTENT/content.json`, `assets/art` and `assets/fonts` as folder references, `type: folder`; the first run of T-00 put them in the bundle as `content.json`, `art/` and `fonts/`), the Info.plist values and the build settings. The exact build commands are in `03-ENGINEERING/BUILD-ENVIRONMENT.md`.
+- **One local package** holds the four layers and the fakes. Each layer is a library target; a test target depends on its own layer and on the layers to its left, never on a layer to its right (TESTING §1). `Package.swift` declares the Swift 6 language mode for every target (`swiftLanguageModes: [.v6]`), the platform `iOS` at the minimum system of the kit and `macOS` at the version that lets Core tests run with `swift test` on the runner (`confirm`: the first build shows whether the macOS platform line is accepted; if it is not, Core tests run with `xcodebuild test` on the simulator like the others, and the card T-09 notes it in `05-PLAN/QUESTIONS.md`).
+- **The Xcode project is generated** from `project.yml` by XcodeGen on the runner and is never committed (`.gitignore`). `project.yml` holds the app target, `FoodSafeAppTests`, `FoodSafeUITests`, the package reference, the resource folders (`04-CONTENT/content.json`, `assets/art` and `assets/fonts` as folder references, `type: folder`, `confirm` in BUILD-ENVIRONMENT), the Info.plist values and the build settings. The exact build commands are in `03-ENGINEERING/BUILD-ENVIRONMENT.md`.
 - **The target names** are `FoodSafeCore`, `FoodSafeData`, `FoodSafeServices`, `FoodSafeFeatures`, `FoodSafeFakes`, `FoodSafeCoreTests`, `FoodSafeDataTests`, `FoodSafeServicesTests`, `FoodSafeFeaturesTests`, `FoodSafeAppTests`, `FoodSafeUITests`, and the app target `FoodSafe`. The bundle identifier is an owner input (`OWNER-INPUTS.md`).
 - **File size.** No view file has more than 200 lines and no type more than 300 (CODING-STANDARDS). A surface that needs more is split into subviews in its own folder.
 
@@ -116,9 +116,9 @@ The App target reads the launch argument `-FoodSafeUITest` under `#if DEBUG` onl
 
 ## 9. To confirm
 
-Settled by the first run of T-00: the macOS platform line is accepted (the Core tests ran with `swift test` on the runner), and a package target is linked into the app and tested through XcodeGen's `packages:` key without a manual scheme.
-
 | What | How it is checked |
 |---|---|
+| The macOS platform line of the package | the first CI run (§2) |
+| That a package target can be linked into the app and tested through XcodeGen's `packages:` key without a manual scheme | the first CI run; the exact commands go to BUILD-ENVIRONMENT |
 | That `#if DEBUG` inside a package target follows the app's configuration | a Release build and a symbol check (§7) |
 | Typed throws in Core | CORE-API §7 |

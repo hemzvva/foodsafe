@@ -12,13 +12,13 @@ How the app is built, tested, archived and uploaded without the owner's Mac. The
 
 ## 2. The runner
 
-- **Label:** `runs-on: macos-26`. The workflow selects the Xcode explicitly in its first step (`sudo xcode-select -s /Applications/Xcode_26.6.app`: the path of the first run of T-00) and prints `xcodebuild -version`, `xcrun simctl list runtimes` and `swift --version`, so that a failure after an image change is explained by the log.
-- **XcodeGen** is installed in the workflow (`brew install xcodegen`; the first run of T-00 installed 2.49.0) and generates `FoodSafe.xcodeproj` from `project.yml`. The project is never committed.
+- **Label:** `runs-on: macos-26`. The workflow selects the Xcode explicitly in its first step (`sudo xcode-select -s /Applications/Xcode_26.6.app`; `confirm` the exact path from the run's listing) and prints `xcodebuild -version`, `xcrun simctl list runtimes` and `swift --version`, so that a failure after an image change is explained by the log.
+- **XcodeGen** is installed in the workflow (`brew install xcodegen`, `confirm` that it is on the image) and generates `FoodSafe.xcodeproj` from `project.yml`. The project is never committed.
 - **A private repository** costs minutes on a macOS runner; a build that is not needed is not run: documents-only commits skip the build (`paths-ignore` for `*.md` and the kit folders that hold no code), and runs of the same branch cancel the earlier one (`concurrency`). `confirm` the minutes of the owner's plan in `OWNER-INPUTS.md`.
 
 ## 3. Commands
 
-Each command is run from the repository root. The scheme is `FoodSafe`. A simulator is chosen by UDID, never by name: the first iPhone of the newest available iOS 26.x runtime (iPhone 17 Pro on iOS 26.5 in the first run of T-00).
+Each command is run from the repository root. The scheme and destination names are `confirm` until `xcodebuild -list` and `simctl list` print them.
 
 | Step | Command |
 |---|---|
@@ -82,10 +82,11 @@ The archive is built with debug symbols (`DEBUG_INFORMATION_FORMAT = dwarf-with-
 
 ## 9. To confirm
 
-Settled by the first run of `ci.yml` in T-00: the Xcode path `/Applications/Xcode_26.6.app` (Xcode 26.6, Build 17F113), the scheme `FoodSafe`, the simulator iPhone 17 Pro on iOS 26.5, `brew install xcodegen` (2.49.0), `swift test` of Core on the host, and `type: folder` for a resource folder (the app bundle test finds `content.json`, `art/` and `fonts/`).
-
 | What | How |
 |---|---|
+| Exact Xcode path, scheme, simulator names | the first run of T-00 prints them |
+| XcodeGen `type: folder` for a resource folder | the first generated project builds and the resources are in the bundle (`FoodSafeAppTests`) |
+| `swift test` of Core on the host | ARCHITECTURE §2 |
 | Automatic signing through the API key on a runner | the first release run |
 | Upload through `exportArchive` with `destination: upload` | the first release run |
 | What the free runner minutes allow | `OWNER-INPUTS.md` |
