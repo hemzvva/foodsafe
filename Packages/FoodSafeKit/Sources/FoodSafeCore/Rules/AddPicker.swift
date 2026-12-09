@@ -103,6 +103,6 @@ public enum AddPicker {
         if firstName != secondName {
             return firstName < secondName
         }
-        return SortKey(verbatim: first.id) < SortKey(verbatim: second.id)
+        return SortKey(verbatim: first.id.lowercased()) < SortKey(verbatim: second.id.lowercased())
     }
 }
