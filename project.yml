@@ -80,6 +80,9 @@ targets:
       - path: App/AppTests
     dependencies:
       - target: FoodSafe
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 
   FoodSafeUITests:
     type: bundle.ui-testing
@@ -89,6 +92,9 @@ targets:
       - path: App/UITests
     dependencies:
       - target: FoodSafe
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
 
 schemes:
   FoodSafe:
