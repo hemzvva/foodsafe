@@ -30,7 +30,7 @@ The first 22 recipes are the recipes of the test app (a test app that the owner 
 | RC-09 | Every line appears in at least one step, and every id in a step is a line of its recipe. |
 | RC-10 | Where the food needs it, a step states when it is done and says so with the temperature that the source gives (section 3). The temperature is written with both scales: `165°F (74°C)`. |
 | RC-11 | A step has a timer only when the person waits for something. The timer is in seconds and is the time the step says; a timer of one hour or more is a whole number of minutes (I-19). |
-| RC-12 | A step that touches a hazard that has no source below carries one plain sentence of warning and is a `confirm`: blending hot soup (fill the blender no more than halfway and hold the lid down with a towel) and removing the water from grated zucchini are the cases in this bundle. |
+| RC-12 | A step that touches a hazard says what the source says and carries no number that no source gives. Blending hot soup follows the blender makers' pages of section 3; a hazard that has no source is not written, or is a `confirm`. |
 | RC-13 | A step's picture is one of five scenes: `scene.prep` (the board, the knife, the bowl), `scene.pan`, `scene.pot`, `scene.oven`, `scene.plate`. A scene never shows a particular ingredient, because the same scene serves every recipe. |
 | RC-14 | Titles are in American English and in title case, at most 40 characters. A step's title is a short imperative. |
 
@@ -46,7 +46,9 @@ Each is a line the content states, with the page it comes from. The pages were r
 | Eggs are cooked until the yolk and the white are firm. An egg dish such as a frittata reaches `160°F (71°C)`. Used in `spinach-egg-skillet`, `shakshuka`, `potato-frittata`, `fried-rice`, `omelette` and the others that cook eggs. | the same page | `2026-12-06` |
 | Leftovers and reheated rice reach `165°F (74°C)`. Used in `fried-rice`. | the same page, and the FSIS page "Leftovers and Food Safety" | `2026-12-06`, `2026-12-07` |
 | Cooked rice is cooled fast and refrigerated within 1 hour; rice that has sat out for more than 2 hours is thrown away. The sources say 2 hours, or 1 hour when the room is 90°F or hotter; the content uses the shorter time so that no condition has to be read. Used in `fried-rice`. | the FSIS page "Leftovers and Food Safety" (shows no date) and the University of Maine Cooperative Extension article "Is Your Leftover Rice Safe?" of `2026-03-05` | `2026-12-07` |
-| Shrimp are cooked until pink and opaque. Used in `garlic-shrimp-pasta`. | No source was read for this line. It carries no temperature. | `confirm` |
+| Shrimp are cooked until the flesh is firm, pearly and opaque. Used in `garlic-shrimp-pasta`. The page also says that most seafood is cooked to `145°F`; the step gives no temperature, because a thermometer in a shrimp is not how it is cooked. | the FDA page "Selecting and Serving Fresh and Frozen Seafood Safely" (content current as of `2024-03-05`; a stored copy) | `2026-12-07` |
+| When you blend hot soup, do not fill the blender to the top, start on the lowest speed and keep the lid firmly in place, because steam can push it off. Used in `tomato-soup` and `broccoli-cheddar-soup`. | the Vitamix owner's manual for the Professional Series 200 ("Do not fill container to the maximum capacity", "Always begin processing on the lowest speed setting", "The lid must always be secured when processing, especially hot liquids that may scald"; a stored copy) and the Breville page "How to use a blender" ("A hot mixture can create steam or pressure, possibly pushing up and removing the top of a blender"; no date). Neither page says half full or a towel, so the line says neither | `2026-12-08` |
+| The water of grated zucchini is squeezed out before frying. Used in `zucchini-fritters`. This is a cooking technique, not a hazard. | the Food Network Kitchen recipe "Zucchini Fritters": salt, rest 10 minutes and "squeeze out the liquid", which "keeps these golden brown fritters from becoming soggy". The page does not mention a towel; the towel is the kit's technique | `2026-12-08` |
 
 The app does not tell anyone that food is safe to eat or that it has spoiled. It shows a number of days that comes from a typical shelf life (section 4).
 
@@ -54,11 +56,16 @@ The app does not tell anyone that food is safe to eat or that it has spoiled. It
 
 57 ingredients, as in the bundle. `Days` is `typicalShelfDays`: it fills the starting date of a new row, which the person can change, and the row shows it as an estimate (D-X-87). 21 ingredients are starters.
 
-**Source of the days.** The USDA FoodKeeper data, in a copy that a third party keeps (the repository `jelera/food-shelflife-db`, commit `a7bf41f2a07823039e9169b538f0c42a29336eb7` of `2019-06-28`), read on `2026-12-07`. The USDA's own file `foodkeeper.json` could not be fetched on that day (the shell's proxy refused the host and the fetch tool failed), so the numbers are the USDA's of 2019 through a copy, and the first step of any later review is to read the current file. A number marked `FoodKeeper copy` is the lower bound of the range that the copy gives for how the item is bought and kept, with a week as 7 days, a month as 30 and a year as 365. A number marked `confirm` has no range in the copy: it is an estimate of this kit.
+**Source of the days.** Four classes, written in the column `Source`.
+
+- `FoodKeeper copy`: the USDA FoodKeeper data, in a copy that a third party keeps (the repository `jelera/food-shelflife-db`, commit `a7bf41f2a07823039e9169b538f0c42a29336eb7` of `2019-06-28`), read on `2026-12-07`. The USDA's own file `foodkeeper.json` could not be read on `2026-12-07` or `2026-12-08` (the shell's proxy refused the host and the fetch tool failed twice, also for the data.gov link, whose page says the dataset was last updated `2025-01-22`), so these numbers are the USDA's of 2019 through a copy, and the first step of any later review is to read the current file. The number is the lower bound of the range that the copy gives for how the item is bought and kept, with a week as 7 days, a month as 30 and a year as 365.
+- `extension chart`: a university extension or NSF chart that names the item or its class; where two charts differ the lower number is used. Milk: 5 days (Ohio State University Extension, fact sheet HYG-5403) and 7 days (NSF, "Cold and Frozen Food Storage"). Soft cheese, for `mozzarella` and `feta`: 1 week (NSF, brie as its example; a proxy, because neither cheese is named). Tomatoes: "until ripe, then 7 days" on the counter and "1 to 2 days if ripe" in the refrigerator (University of Nebraska-Lincoln, "Food Storage"; Ohio State agrees on 1 to 2 days for a ripe tomato), so the tomato is kept on the counter. Frozen vegetables: 8 to 12 months at `0°F` for best quality and "still be safe" after (National Center for Home Food Preservation, source credit April 2005): 8 months is 240 days. The charts are stored copies read on `2026-12-08`; two carry no date.
+- `manufacturer`: Morton Salt, "Morton Salt expiration guide" (published `2021-02-25`, modified `2026-10-09`): "salt itself has no expiration date"; plain and iodized table salt are listed at 5 years, which is 1825 days. A salt row should not show an expiry that means anything, so the number stays at the manufacturer's figure.
+- `confirm`: no source was found, so the number is an estimate of this kit.
 
 | Id | Name | Category | Starts at | Zone | Days | Source | Starter | Cluster |
 |---|---|---|---|---|---|---|---|---|
-| `tomato` | Tomatoes | vegetables | 500 g | fridge | 7 | `confirm` | yes | none |
+| `tomato` | Tomatoes | vegetables | 500 g | pantry | 7 | `extension chart` | yes | none |
 | `spinach` | Spinach | vegetables | 250 g | fridge | 3 | FoodKeeper copy | yes | `leafy-greens` |
 | `kale` | Kale | vegetables | 200 g | fridge | 3 | FoodKeeper copy | no | `leafy-greens` |
 | `broccoli` | Broccoli | vegetables | 300 g | fridge | 3 | FoodKeeper copy | no | none |
@@ -70,7 +77,7 @@ The app does not tell anyone that food is safe to eat or that it has spoiled. It
 | `bell-pepper` | Bell Peppers | vegetables | 3 pcs | fridge | 4 | FoodKeeper copy | no | none |
 | `zucchini` | Zucchini | vegetables | 2 pcs | fridge | 7 | FoodKeeper copy | no | none |
 | `mushroom` | Mushrooms | vegetables | 250 g | fridge | 3 | FoodKeeper copy | no | none |
-| `peas` | Peas | vegetables | 500 g | freezer | 240 | `confirm` | no | none |
+| `peas` | Peas | vegetables | 500 g | freezer | 240 | `extension chart` | no | none |
 | `ginger` | Ginger | vegetables | 100 g | fridge | 14 | FoodKeeper copy | no | none |
 | `avocado` | Avocados | fruits | 2 pcs | fridge | 3 | FoodKeeper copy | no | none |
 | `apple` | Apples | fruits | 6 pcs | fridge | 28 | FoodKeeper copy | yes | none |
@@ -78,13 +85,24 @@ The app does not tell anyone that food is safe to eat or that it has spoiled. It
 | `lemon` | Lemons | fruits | 3 pcs | fridge | 10 | FoodKeeper copy | yes | `citrus` |
 | `lime` | Limes | fruits | 3 pcs | fridge | 10 | FoodKeeper copy | no | `citrus` |
 | `orange` | Oranges | fruits | 4 pcs | fridge | 10 | FoodKeeper copy | no | none |
-| `milk` | Milk | dairy | 1000 ml | fridge | 7 | `confirm` | yes | `milk-cream` |
+| `milk` | Milk | dairy | 1000 ml | fridge | 5 | `extension chart` | yes | `milk-cream` |
+
+What the pages say, cluster by cluster:
+
+| Cluster | Check |
+|---|---|
+| `citrus` | Healthline, "Lemon Juice Substitute": lime juice is "a one-to-one replacement" that gives "a slightly different flavor" but stays tart and citrusy. Supported |
+| `leafy-greens` | Healthline, "Spinach Substitute": kale is usually larger than spinach, so chop it; in cooked dishes any kind of kale works. No page gives a cooking time, so "a few minutes longer" is the kit's judgement `confirm` |
+| `melting-cheese` | The Wisconsin Cheese page "Cheese Substitutes" says cheddar melts easily unless it is aged and that mozzarella is mild, creamy and melts easily, but it gives each its own substitutes (colby, monterey jack or gouda for cheddar; provolone, queso oaxaca or havarti for mozzarella) and does not pair the two. The pair is the kit's judgement `confirm` |
+| `milk-cream` | The Illinois Extension page "Recipe Substitutions" replaces heavy whipping cream with butter and milk, for baking only, and the Purdue Extension sheet "Recipe Substitutions" replaces heavy cream in soups and casseroles with evaporated skim milk; neither lists milk and cream 1 to 1. The reason now says that milk makes the dish thinner. The 1 to 1 amount is the kit's judgement `confirm` |
+| `fresh-herbs` | No page was read in full. `confirm` |
+| `canned-beans` | No page was read. `confirm` |
 | `cream` | Cream | dairy | 250 ml | fridge | 10 | FoodKeeper copy | no | `milk-cream` |
 | `yogurt` | Yogurt | dairy | 500 g | fridge | 7 | FoodKeeper copy | yes | none |
 | `butter` | Butter | dairy | 250 g | fridge | 30 | FoodKeeper copy | yes | none |
 | `cheddar` | Cheddar Cheese | dairy | 200 g | fridge | 21 | FoodKeeper copy | yes | `melting-cheese` |
-| `mozzarella` | Mozzarella Cheese | dairy | 125 g | fridge | 14 | `confirm` | no | `melting-cheese` |
-| `feta` | Feta Cheese | dairy | 200 g | fridge | 7 | `confirm` | no | none |
+| `mozzarella` | Mozzarella Cheese | dairy | 125 g | fridge | 7 | `extension chart` | no | `melting-cheese` |
+| `feta` | Feta Cheese | dairy | 200 g | fridge | 7 | `extension chart` | no | none |
 | `egg` | Eggs | proteins | 12 pcs | fridge | 21 | FoodKeeper copy | yes | none |
 | `chicken-breast` | Chicken Breast | proteins | 500 g | fridge | 1 | FoodKeeper copy | yes | none |
 | `ground-beef` | Ground Beef | proteins | 500 g | fridge | 1 | FoodKeeper copy | no | none |
@@ -101,7 +119,7 @@ The app does not tell anyone that food is safe to eat or that it has spoiled. It
 | `oats` | Oats | grains | 500 g | pantry | 120 | FoodKeeper copy | no | none |
 | `flour` | Flour | grains | 1000 g | pantry | 180 | FoodKeeper copy | no | none |
 | `olive-oil` | Olive Oil | others | 500 ml | pantry | 180 | FoodKeeper copy | yes | none |
-| `salt` | Salt | others | 500 g | pantry | 1825 | `confirm` | yes | none |
+| `salt` | Salt | others | 500 g | pantry | 1825 | `manufacturer` | yes | none |
 | `black-pepper` | Black Pepper | others | 50 g | pantry | 730 | FoodKeeper copy | yes | none |
 | `sugar` | Sugar | others | 500 g | pantry | 540 | FoodKeeper copy | no | none |
 | `honey` | Honey | others | 350 g | pantry | 730 | FoodKeeper copy | no | none |
@@ -116,11 +134,11 @@ The app does not tell anyone that food is safe to eat or that it has spoiled. It
 | `parsley` | Parsley | others | 30 g | fridge | 2 | FoodKeeper copy | no | `fresh-herbs` |
 | `cilantro` | Cilantro | others | 30 g | fridge | 14 | FoodKeeper copy | no | `fresh-herbs` |
 
-The nine values marked `confirm` are `tomato`, `banana`, `milk`, `mozzarella`, `feta`, `salt`, `peas`, `vegetable-broth` and `curry-paste`. Salt has 1825 days because the number must be at least 1 and a salt row should not show an expiry that means anything.
+Three values stay `confirm`: `banana` (3 days on the counter: the charts give 3 days for a ripe banana in the refrigerator and no counter number), `vegetable-broth` (365 days unopened) and `curry-paste` (365 days unopened). The six others now have a source of the classes above; `mozzarella` and `feta` rest on a class value for soft cheese.
 
 ## 5. Swap clusters
 
-A swap is allowed between members of one cluster, 1 to 1 in the same unit (B-10). A cluster whose members are in unlike kinds would need a factor of the content; none of these does. The clusters are culinary judgement and have no source. None of them touches food safety: the protein of chicken and tofu was left out because the doneness line of the step would be wrong after the swap.
+A swap is allowed between members of one cluster, 1 to 1 in the same unit (B-10). A cluster whose members are in unlike kinds would need a factor of the content; none of these does. Read on `2026-12-08`, the substitution pages that could be read support one cluster fully and the others in part (the table below); the clusters stay culinary judgement and each unsupported part is a `confirm`. None of them touches food safety: the protein of chicken and tofu was left out because the doneness line of the step would be wrong after the swap.
 
 | Cluster | Members | Reason 1 | Reason 2 |
 |---|---|---|---|
@@ -129,7 +147,7 @@ A swap is allowed between members of one cluster, 1 to 1 in the same unit (B-10)
 | `citrus` | `lemon`, `lime` | Both give the dish a sour, fresh juice. | The taste is close but not the same. |
 | `melting-cheese` | `cheddar`, `mozzarella` | Both melt smoothly when they are heated. | Mozzarella is milder than cheddar. |
 | `canned-beans` | `chickpeas`, `black-beans` | Both are cooked beans that only need heating through. | They look and taste different, so the dish will change. |
-| `milk-cream` | `milk`, `cream` | Both add a smooth, milky body to a dish. | Cream is richer, so the dish will be richer with it. |
+| `milk-cream` | `milk`, `cream` | Both add a smooth, milky body to a dish. | Cream is richer than milk: the dish will be richer with cream and thinner with milk. |
 
 ## 6. The recipes
 

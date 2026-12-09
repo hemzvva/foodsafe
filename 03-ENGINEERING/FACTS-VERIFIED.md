@@ -30,9 +30,9 @@ The distilled result of the doubt log (`DOUBT-LOG.md`, which holds every doubt, 
 | Whether `MXMetricManager` gives a deprecation warning on Xcode 26.6 | the first build of T-02 (D-044) |
 | The privacy-manifest reason code for reading free storage | T-21, from Apple's page (D-047) |
 | Whether TestFlight can be told from the App Store at run time | T-02 and T-22 (D-046) |
-| Shelf-life numbers of nine ingredients (`tomato`, `banana`, `milk`, `mozzarella`, `feta`, `salt`, `peas`, `vegetable-broth`, `curry-paste`); the current USDA FoodKeeper file has not been read | T-21 (D-034) |
-| Two warning lines of recipes (blending hot soup, squeezing grated zucchini) have no source; shrimp doneness has no source | T-21 (RC-12) |
-| Taste and safety of the six swap clusters | the owner tasting; no source exists (D-087) |
+| Shelf-life numbers of `banana`, `vegetable-broth` and `curry-paste` have no source; the current USDA FoodKeeper file could not be read (the others rest on a 2019 copy, an extension chart or the maker) | T-21 (D-034, D-094) |
+| Hot-soup wording follows the Vitamix manual and a Breville page; shrimp doneness follows the FDA page; the zucchini step is a technique with a recipe source (D-095) | held; a later review reads the pages again |
+| Swap clusters: `citrus` is supported by one page; `leafy-greens`, `melting-cheese` and `milk-cream` are supported in part; `fresh-herbs` and `canned-beans` were not checked (D-087, D-096) | the owner tasting |
 | The look of eleven dish pictures at full size; cilantro versus parsley and the two apples | T-18 and the owner (D-016, D-019) |
 | The terms of the tool that made the art and the copyright status of generated art | the owner (D-018) |
 | Automatic signing through the API key on a runner; upload through `exportArchive` | T-22 (BUILD-ENVIRONMENT §6) |

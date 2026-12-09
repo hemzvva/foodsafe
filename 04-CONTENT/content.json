@@ -9,7 +9,7 @@
    "clusterId": null,
    "defaultQuantity": "500",
    "defaultUnit": "g",
-   "defaultZone": "fridge",
+   "defaultZone": "pantry",
    "id": "tomato",
    "name": "Tomatoes",
    "starter": true,
@@ -307,7 +307,7 @@
    "id": "milk",
    "name": "Milk",
    "starter": true,
-   "typicalShelfDays": 7
+   "typicalShelfDays": 5
   },
   {
    "aliases": [
@@ -382,7 +382,7 @@
    "id": "mozzarella",
    "name": "Mozzarella Cheese",
    "starter": false,
-   "typicalShelfDays": 14
+   "typicalShelfDays": 7
   },
   {
    "aliases": [
@@ -2504,7 +2504,7 @@
       "garlic",
       "shrimp"
      ],
-     "instruction": "Melt the butter in a wide pan. Add the garlic and the shrimp. Cook for 2 to 3 minutes on each side, until the shrimp are pink and opaque.",
+     "instruction": "Melt the butter in a wide pan. Add the garlic and the shrimp. Cook for 2 to 3 minutes on each side, until the shrimp are firm, pearly and opaque.",
      "pictureId": "scene.pan",
      "timerSeconds": 300,
      "title": "Cook the shrimp"
@@ -2823,7 +2823,7 @@
      "ingredientIds": [
       "broccoli"
      ],
-     "instruction": "Blend part of the soup, leaving some pieces. When you blend hot soup, fill the blender no more than halfway and hold the lid down with a towel.",
+     "instruction": "Blend part of the soup, leaving some pieces. When you blend hot soup, do not fill the blender to the top, start on the lowest speed and keep the lid firmly in place, because steam can push it off.",
      "pictureId": "scene.pot",
      "title": "Blend"
     },
@@ -3666,7 +3666,7 @@
      "ingredientIds": [
       "tomato"
      ],
-     "instruction": "Blend the soup until smooth. When you blend hot soup, fill the blender no more than halfway and hold the lid down with a towel.",
+     "instruction": "Blend the soup until smooth. When you blend hot soup, do not fill the blender to the top, start on the lowest speed and keep the lid firmly in place, because steam can push it off.",
      "pictureId": "scene.pot",
      "title": "Blend"
     },
@@ -4146,7 +4146,7 @@
    ],
    "reasons": [
     "Both add a smooth, milky body to a dish.",
-    "Cream is richer, so the dish will be richer with it."
+    "Cream is richer than milk: the dish will be richer with cream and thinner with milk."
    ]
   }
  ],
