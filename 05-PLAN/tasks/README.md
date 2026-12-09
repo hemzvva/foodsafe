@@ -35,7 +35,7 @@ Before a claim that the card does not prove (an Apple API shape, a build setting
 1. **Never edit a generated file.** `03-ENGINEERING/fixtures/`, `tools/replica-texts.json` and the blocks marked `GENERATED` are written by tools.
 2. **Never weaken a test to pass.** A failing vector means the Swift is wrong, unless Routine U changes the rule first.
 3. **Tests come with the code**, in the same step (`03-ENGINEERING/TESTING.md` §2).
-4. **A surface is done only when its acceptance list passes** (`01-PRODUCT/SURFACE-SPECS.md`, the `A-NN-k` of the surface), its identifiers and labels exist (R-00-11), and its motion rows exist (`02-DESIGN/MOTION-AND-HAPTICS.md`).
+4. **A surface is done only when its acceptance list passes** (`01-PRODUCT/SURFACE-SPECS.md`, the `A-NN-k` of the surface), its identifiers and labels exist (R-00-11), its motion rows exist (`02-DESIGN/MOTION-AND-HAPTICS.md`), and its components take their sizes, corners and tilt from `02-DESIGN/DESIGN-SYSTEM.md`.
 5. **No inert controls, no placeholder handlers, no fake data in the release build** (R-00-4).
 6. **Keep the doubt log honest.** An open doubt stays open until a test or a source closes it.
 7. **Use whatever coordination your tools offer.** Split a card into steps, run steps in parallel where they do not touch the same files, and review your own work with a reviewer prompt (`06-PROMPTS/review.md`). The kit assumes no particular tool.

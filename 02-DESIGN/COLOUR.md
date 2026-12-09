@@ -88,7 +88,7 @@ Provenance: the text colours `coralText`, `amberText`, `blueText` first appeared
 
 1. Light appearance only: `UIUserInterfaceStyle` is `Light`; no dark palette exists.
 2. Flat `paper` background. The texture tile in `assets/art/texture/` is off by default and may be used only after a side-by-side with the flat version, at 0.35 opacity at most, multiply blend.
-3. Shadows: none, or one soft shadow of at most 2 pt. No blur, no glass, no gradients.
+3. Shadows: none, or one soft shadow of at most 2 pt. No blur, no glass, no gradients on anything the app draws. The system's own tab bar and navigation bar are the one exception, as the system draws them (`DESIGN-SYSTEM.md` §5, Q-02).
 4. Increase Contrast (`colorSchemeContrast == .increased`): `inkSoft` becomes `ink` and `lineSoft` becomes `lineStrong`.
 5. A control is never identified by an outline of `lineSoft` alone: an unselected chip differs from a selected one by fill and text colour, and its label is `ink`.
 6. Colour never carries meaning alone: expiry also says the number of days in words, Almost ready also says what is missing.
