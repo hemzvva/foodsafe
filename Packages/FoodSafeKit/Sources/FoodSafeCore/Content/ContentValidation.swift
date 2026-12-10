@@ -167,7 +167,7 @@ enum ContentValidation {
         var probe = value
         var digits = 0
         while digits <= 6 {
-            var scaled = probe
+            let scaled = probe
             var raw = scaled
             var whole = Decimal()
             NSDecimalRound(&whole, &raw, 0, .plain)
