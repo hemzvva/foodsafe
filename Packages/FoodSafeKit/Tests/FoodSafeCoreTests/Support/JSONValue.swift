@@ -2,7 +2,7 @@ import Foundation
 
 /// A JSON value with strict accessors, so that a vector with a value of the wrong type fails instead of being coerced
 /// (`CORE-API.md` §5, `TESTING.md` §3.1).
-enum JSONValue: Decodable, Equatable, Sendable {
+enum JSONValue: Decodable, Encodable, Equatable, Sendable {
     case null
     case bool(Bool)
     case int(Int)
@@ -29,6 +29,19 @@ enum JSONValue: Decodable, Equatable, Sendable {
             self = .object(value)
         } else {
             throw DecodingError.dataCorruptedError(in: container, debugDescription: "not a JSON value")
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        switch self {
+        case .null: try container.encodeNil()
+        case .bool(let value): try container.encode(value)
+        case .int(let value): try container.encode(value)
+        case .double(let value): try container.encode(value)
+        case .string(let value): try container.encode(value)
+        case .array(let values): try container.encode(values)
+        case .object(let values): try container.encode(values)
         }
     }
 

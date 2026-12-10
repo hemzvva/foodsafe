@@ -119,7 +119,7 @@ struct ContentTests {
             do {
                 _ = try ContentBundle.decode(data)
                 Issue.record("\(label): no error")
-            } catch let error as ContentError {
+            } catch let error {
                 #expect(error.code == expected, "\(label): \(error.code)")
             }
         }
@@ -131,10 +131,8 @@ struct ContentTests {
             do {
                 _ = try ContentBundle.decode(data)
                 Issue.record("no error")
-            } catch let error as ContentError {
+            } catch let error {
                 #expect(error.code == "unreadable")
-            } catch {
-                Issue.record("another error")
             }
         }
     }
@@ -153,7 +151,7 @@ struct ContentTests {
                     _ = try ContentBundle.decode(data)
                     withFactors += 1
                     #expect(!parsed.ingredients.isEmpty)
-                } catch let error as ContentError {
+                } catch let error {
                     #expect(error.code == "missingFactor")
                     withoutFactors += 1
                 }
