@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-23: the plain-text list that the Share action hands to the system.
 public enum ShareText {
     /// B-23: the recipe and the lines the screen shows as missing; nil when there is nothing to share.

@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-01, B-02, B-03: the days left of a row, the three alert sets, the badge and the two expiry texts.
 public enum Expiry {
     /// B-01: the number of calendar days from `today` to `expiry`.

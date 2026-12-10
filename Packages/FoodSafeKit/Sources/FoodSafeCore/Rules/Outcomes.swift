@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-18: the monthly tally of the outcomes.
 public enum Outcomes {
     /// A stored outcome, with the day of its instant in the person's calendar.

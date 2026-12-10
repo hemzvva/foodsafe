@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-17: the requests of the daily reminder.
 public enum DailyReminder {
     /// One local notification of the reminder.
