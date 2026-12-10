@@ -18,7 +18,7 @@ public enum Availability {
         rows: [Row],
         today: CalendarDay
     ) -> Bool {
-        let matching = rows(of: ingredientId, in: rows, today: today)
+        let matching = Availability.rows(of: ingredientId, in: rows, today: today)
         guard !matching.isEmpty else { return false }
         if matching.contains(where: { $0.unit.kind != unit.kind }) { return true }
         var total = Decimal(0)

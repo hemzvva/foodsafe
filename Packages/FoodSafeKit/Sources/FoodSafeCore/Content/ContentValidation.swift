@@ -1,3 +1,5 @@
+import Foundation
+
 /// The invariants of the bundled content (`CORE-API.md` §3.1), checked in order; the first that fails is thrown.
 enum ContentValidation {
     static func check(_ bundle: ContentBundle) throws(ContentError) {

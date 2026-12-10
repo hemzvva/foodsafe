@@ -114,8 +114,8 @@ public enum ProblemReport {
         lines.append("Text size: " + factText(record.textSize))
         lines.append("Reduce Motion: " + onOff(record.reduceMotion))
         lines.append("Low Power Mode: " + onOff(record.lowPower))
-        lines.append("Storage free: " + whole(record.freeMB).map { "\($0) MB" } ?? "unknown")
-        lines.append("Items: " + whole(record.items).map(String.init) ?? "unknown")
+        lines.append("Storage free: " + wholeText(record.freeMB, suffix: " MB"))
+        lines.append("Items: " + wholeText(record.items, suffix: ""))
         lines.append("Diagnostics: " + diagnosticsText(record.diagnosticSizes))
         let shown = EventLog.keep(record.eventLines, newest: Policy.reportEventLines)
         if shown.count == record.eventLines.count {
@@ -145,6 +145,12 @@ public enum ProblemReport {
     static func whole(_ value: Int?) -> Int? {
         guard let value, value >= 0 else { return nil }
         return value
+    }
+
+    /// A count and its unit, or `unknown`.
+    static func wholeText(_ value: Int?, suffix: String) -> String {
+        guard let number = whole(value) else { return "unknown" }
+        return String(number) + suffix
     }
 
     /// B-25: `UTC+01:00` for -720 to 840 minutes; anything else reads `unknown`.
