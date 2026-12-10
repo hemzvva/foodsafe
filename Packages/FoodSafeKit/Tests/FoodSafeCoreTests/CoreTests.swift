@@ -173,22 +173,54 @@ struct ContentTests {
     }
 
     private var changes: [(String, (inout [String: Any]) -> Void, String)] {
-        [
-            ("I-01 an id with a capital", { raw in Self.catalog(raw)[0]["id"] = "Tomato" }, "badId"),
-            ("I-01 two ingredients with one id", { raw in Self.catalog(raw)[1]["id"] = "tomato" }, "badId"),
-            ("I-02 an empty name", { raw in Self.catalog(raw)[0]["name"] = "  " }, "badIngredient"),
-            ("I-02 a shelf life of 0", { raw in Self.catalog(raw)[0]["typicalShelfDays"] = 0 }, "badIngredient"),
-            ("I-02 a default quantity of 0", { raw in Self.catalog(raw)[0]["defaultQuantity"] = "0" }, "badIngredient"),
-            ("I-02 three decimals", { raw in Self.catalog(raw)[0]["defaultQuantity"] = "1.234" }, "badIngredient"),
-            ("I-02 a cluster that does not exist", { raw in Self.catalog(raw)[0]["clusterId"] = "nowhere" }, "badIngredient"),
-            ("I-03 a line of an unknown ingredient", { raw in Self.recipeLine(raw)[0]["ingredientId"] = "nowhere" }, "badLine"),
-            ("I-03 an amount of 0", { raw in Self.recipeLine(raw)[0]["amount"] = "0" }, "badLine"),
-            ("I-03 two lines of one ingredient", { raw in Self.recipeLine(raw)[1]["ingredientId"] = "pasta" }, "badLine"),
-            ("I-04 a base of 0", { raw in Self.recipe(raw)[0]["baseServings"] = 0 }, "badRecipe"),
-            ("I-04 no step", { raw in Self.recipe(raw)[0]["steps"] = [] }, "badRecipe"),
-            ("I-05 an empty instruction", { raw in Self.step(raw)[0]["instruction"] = " " }, "badStep"),
-            ("I-05 a timed step of 0 seconds", { raw in Self.step(raw)[1]["timerSeconds"] = 0 }, "badTimer"),
-            ("I-06 an art id without a dot", { raw in Self.recipe(raw)[0]["heroArtId"] = "recipe" }, "badArtId"),
+        func catalogChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
+            { raw in
+                var items = Self.catalog(raw)
+                items[index][key] = value
+                raw["catalog"] = items
+            }
+        }
+        func recipeChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
+            { raw in
+                var items = Self.recipe(raw)
+                items[index][key] = value
+                raw["recipes"] = items
+            }
+        }
+        func lineChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
+            { raw in
+                var recipes = Self.recipe(raw)
+                var lines = recipes[0]["ingredients"] as? [[String: Any]] ?? []
+                lines[index][key] = value
+                recipes[0]["ingredients"] = lines
+                raw["recipes"] = recipes
+            }
+        }
+        func stepChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
+            { raw in
+                var recipes = Self.recipe(raw)
+                var steps = recipes[0]["steps"] as? [[String: Any]] ?? []
+                steps[index][key] = value
+                recipes[0]["steps"] = steps
+                raw["recipes"] = recipes
+            }
+        }
+        return [
+            ("I-01 an id with a capital", catalogChange(0, "id", "Tomato"), "badId"),
+            ("I-01 two ingredients with one id", catalogChange(1, "id", "tomato"), "badId"),
+            ("I-02 an empty name", catalogChange(0, "name", "  "), "badIngredient"),
+            ("I-02 a shelf life of 0", catalogChange(0, "typicalShelfDays", 0), "badIngredient"),
+            ("I-02 a default quantity of 0", catalogChange(0, "defaultQuantity", "0"), "badIngredient"),
+            ("I-02 three decimals", catalogChange(0, "defaultQuantity", "1.234"), "badIngredient"),
+            ("I-02 a cluster that does not exist", catalogChange(0, "clusterId", "nowhere"), "badIngredient"),
+            ("I-03 a line of an unknown ingredient", lineChange(0, "ingredientId", "nowhere"), "badLine"),
+            ("I-03 an amount of 0", lineChange(0, "amount", "0"), "badLine"),
+            ("I-03 two lines of one ingredient", lineChange(1, "ingredientId", "pasta"), "badLine"),
+            ("I-04 a base of 0", recipeChange(0, "baseServings", 0), "badRecipe"),
+            ("I-04 no step", recipeChange(0, "steps", [Any]()), "badRecipe"),
+            ("I-05 an empty instruction", stepChange(0, "instruction", " "), "badStep"),
+            ("I-05 a timed step of 0 seconds", stepChange(1, "timerSeconds", 0), "badTimer"),
+            ("I-06 an art id without a dot", recipeChange(0, "heroArtId", "recipe"), "badArtId"),
             ("I-07 a cluster of one member", {
                 var clusters = raw["swapClusters"] as? [[String: Any]] ?? []
                 clusters[0]["memberIds"] = ["chicken"]

@@ -107,7 +107,7 @@ struct StockSuite: RuleSuite {
             let zoneText = try vector.input.optionalString("zone")
             let zone = zoneText.flatMap { StorageZone(rawValue: $0) }
             let text = try vector.input.optionalString("text") ?? ""
-            let rows = try StockRules.search(try vector.rows(), text: text, zone: zone)
+            let rows = StockRules.search(try vector.rows(), text: text, zone: zone)
             #expect(rows.map(\.id) == (try vector.expected.stringList()), "\(vector.label)")
         default:
             Issue.record("\(vector.label): unknown kind \(vectorKind(vector))")
