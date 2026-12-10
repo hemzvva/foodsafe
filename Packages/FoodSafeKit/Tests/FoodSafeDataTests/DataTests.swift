@@ -5,20 +5,15 @@ import FoodSafeCore
 @testable import FoodSafeData
 
 /// A recording sink: every event the store sends, as `code detail` lines.
-final class Recorder: @unchecked Sendable {
-    private let lock = NSLock()
-    private var storage: [String] = []
+final class Recorder: Sendable {
+    private let storage = OSAllocatedUnfairLock<[String]>(initialState: [])
 
     var lines: [String] {
-        lock.lock()
-        defer { lock.unlock() }
-        return storage
+        storage.withLock { $0 }
     }
 
     func record(_ code: EventCode, _ detail: String) {
-        lock.lock()
-        storage.append("\(code.rawValue) \(detail)")
-        lock.unlock()
+        storage.withLock { $0.append("\(code.rawValue) \(detail)") }
     }
 
     func contains(_ line: String) -> Bool { lines.contains(line) }
@@ -26,15 +21,14 @@ final class Recorder: @unchecked Sendable {
 }
 
 /// A counting id maker that still produces lower-case UUID shapes (I-11).
-final class Counter: @unchecked Sendable {
-    private let lock = NSLock()
-    private var value = 0
+final class Counter: Sendable {
+    private let storage = OSAllocatedUnfairLock<Int>(initialState: 0)
 
     func next() -> String {
-        lock.lock()
-        value += 1
-        let n = value
-        lock.unlock()
+        let n = storage.withLock { state in
+            state += 1
+            return state
+        }
         return String(format: "%08x-0000-4000-8000-%012x", n, n)
     }
 }
@@ -147,7 +141,7 @@ struct RoundTripSuite {
         for text in ["0.01", "0.97", "1234.56", "99999.99"] {
             let added = try store.add(DataFactory.draft(quantity: text), at: 100)
             #expect(added.row.quantity == (Decimal(string: text) ?? -1), "\(text)")
-            let read = try #require(store.stock(id: added.id))
+            let read = try #require(try store.stock(id: added.id))
             #expect(read.row.quantity == (Decimal(string: text) ?? -1), "\(text) stored")
             #expect(read.row.startingQuantity == read.row.quantity)
         }
@@ -170,7 +164,7 @@ struct RoundTripSuite {
             DataFactory.draft(name: "Herbs 🌿", quantity: "2.50", unit: .pcs, zone: .freezer, expiry: expiry, isEstimate: true, notes: "cafe\u{0301} corner 🧀"),
             at: 1700000000
         )
-        let read = try #require(store.stock(id: added.id))
+        let read = try #require(try store.stock(id: added.id))
         #expect(read.row.ingredientId == nil)
         #expect(read.row.name == "Herbs 🌿")
         #expect(read.row.quantity == Decimal(string: "2.50") ?? -1)
@@ -557,9 +551,7 @@ struct FailureSuite {
         let counter = Counter()
         var caught: StoreError?
         do {
-            _ = try KitchenStore.open(content: DataFactory.content, sink: recorder.record, makeId: counter.next) {
-                throw SyntheticError()
-            }
+            _ = try KitchenStore.open(content: DataFactory.content, sink: recorder.record, makeId: counter.next, makeContainer: { throw SyntheticError() })
         } catch let error as StoreError {
             caught = error
         } catch {
