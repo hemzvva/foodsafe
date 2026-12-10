@@ -9,15 +9,17 @@ public final class KitchenStore {
     let content: ContentBundle
     let sink: EventSink
     let makeId: IdMaker
+    let commitBlock: (ModelContext) throws -> Void
     var container: ModelContainer?
 
     private var reportedWords = Set<String>()
 
-    init(context: ModelContext, content: ContentBundle, sink: @escaping EventSink, makeId: @escaping IdMaker) {
+    init(context: ModelContext, content: ContentBundle, sink: @escaping EventSink, makeId: @escaping IdMaker, commitBlock: @escaping (ModelContext) throws -> Void = { context in try context.save() }) {
         self.context = context
         self.content = content
         self.sink = sink
         self.makeId = makeId
+        self.commitBlock = commitBlock
     }
 
     /// The default container: the schema of §3, the plan of §3 and a store on disk.
@@ -31,6 +33,7 @@ public final class KitchenStore {
         content: ContentBundle,
         sink: @escaping EventSink,
         makeId: @escaping IdMaker = { UUID().uuidString.lowercased() },
+        commit: @escaping (ModelContext) throws -> Void = { context in try context.save() },
         makeContainer: () throws -> ModelContainer = { try defaultContainer() }
     ) throws -> KitchenStore {
         let container: ModelContainer
@@ -43,7 +46,7 @@ public final class KitchenStore {
         }
         let context = container.mainContext
         context.autosaveEnabled = false
-        let store = KitchenStore(context: context, content: content, sink: sink, makeId: makeId)
+        let store = KitchenStore(context: context, content: content, sink: sink, makeId: makeId, commitBlock: commit)
         store.container = container
         store.runCheck()
         store.makeSettingsIfMissing()
@@ -275,7 +278,7 @@ public final class KitchenStore {
     /// One operation's ending: commit, or roll back and report `store.save.fail`.
     func commit(_ word: String) throws {
         do {
-            try context.save()
+            try commitBlock(context)
         } catch {
             context.rollback()
             let failure = StoreFailure(error)
