@@ -49,13 +49,13 @@ Values: `not started`, `in progress`, `done`, `done-with-gaps` (say which in the
 
 | Card | What | Status | Evidence |
 |---|---|---|---|
-| T-00 | skeleton and CI | in progress | files written; the first CI run of `ci.yml` is pending (`checks`, `build-test`, `ui-tests`) |
-| T-09 | core foundation | not started | |
-| T-10 | core substitution and cooking | not started | |
-| T-10b | core timers and alarm plan | not started | |
-| T-10c | core report and log | not started | |
-| T-11 | data layer | not started | |
-| T-01 | design system | not started | |
+| T-00 | skeleton and CI | done-with-gaps | `ci.yml` runs and its `checks` job is green; the two macOS jobs still fail (see evidence of T-09) |
+| T-09 | core foundation | in progress | rules, content decoding, the vector harness and the hand tests are written; the first green run of `Package tests on the host` is pending |
+| T-10 | core substitution and cooking | in progress | written with its vectors; waits for the same green run |
+| T-10b | core timers and alarm plan | in progress | written with its vectors; waits for the same green run |
+| T-10c | core report and log | in progress | written with its vectors; waits for the same green run |
+| T-11 | data layer | in progress | the schema, the store and the check are written; the Data tests are not yet written |
+| T-01 | design system | in progress | the tokens and the twenty-one text roles are written; the components, the art loader, the copy and the gallery are not |
 | T-02 | services | not started | |
 | T-12 | shell, launch, first run | not started | |
 | T-13 | home, this month, use first | not started | |
