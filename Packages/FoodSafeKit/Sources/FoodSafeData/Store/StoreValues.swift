@@ -1,4 +1,5 @@
 import Foundation
+import FoodSafeCore
 
 /// The numbers of `DATA-MODEL.md` §5. A test lists the same numbers as literals, so that a change in one place alone fails.
 public enum StoreLimits {

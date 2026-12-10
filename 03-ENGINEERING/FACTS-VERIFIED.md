@@ -13,6 +13,7 @@ The distilled result of the doubt log (`DOUBT-LOG.md`, which holds every doubt, 
 | Food | the safe temperatures of the recipes are the foodsafety.gov values: poultry 165°F (74°C), ground beef 160°F (71°C), fish 145°F (63°C), egg dishes 160°F (71°C), leftovers 165°F (74°C) | RECIPE-CONTENT-SPEC §3 |
 | Food | cooked rice: cool within 1 hour when it is 90°F or hotter, and no recipe states a number of days | RECIPE-CONTENT-SPEC §3 |
 | Build | the `macos-26` image has Xcode 26.6 by default and simulators 26.2, 26.4 and 26.5 | BUILD-ENVIRONMENT §1 |
+| Build | the owner's phone is an iPhone 16e on iOS 27.2.1, so the minimum system of iOS 26.1 stands (D-028, Q-07) | OWNER-INPUTS, QUESTIONS Q-07 |
 | Design | every text colour pair passes 4.5 to 1 and is recomputed by `kit_check.py`; light appearance only | COLOUR |
 | Design | the five fonts are open-licence (OFL) and ship unmodified with their licences shown in the app | TYPOGRAPHY, S-13 |
 | Store | the guidelines ask for an in-app privacy-policy link (5.1.1) and easy contact information (1.5) | S-13 |
@@ -22,7 +23,7 @@ The distilled result of the doubt log (`DOUBT-LOG.md`, which holds every doubt, 
 
 | Open item | Settled by |
 |---|---|
-| Minimum iOS 26.1 versus an older minimum; the owner's iPhone model and iOS version | the owner (`OWNER-INPUTS.md`, D-028) |
+| The pipeline has no iOS 27 simulator (the runner tops out at iOS 26.5), so how the app behaves on iOS 27 is confirmed on the owner's phone only | the owner's phone, once a TestFlight build exists (signing is deferred by the owner) |
 | AlarmKit alarms are reported late, silent or lost by several developers on iOS 26.0 to 27.0 with no fix announced; the rate for this app is not known; Q-01 holds a backup notification | the owner's phone (TESTING §8, D-089, D-091) |
 | The default values of `AlarmManager.AlarmConfiguration.alarm(...)`; whether the title shows unchanged | T-02 on the simulator (D-029) |
 | `NSDecimalRound` with `.plain` rounding every tie up; typed throws in Core | the first Swift test run of T-09 (D-063) |

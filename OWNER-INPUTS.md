@@ -27,8 +27,8 @@ Only for the manual signing path of `03-ENGINEERING/BUILD-ENVIRONMENT.md` §6: `
 
 | What | Why |
 |---|---|
-| The iPhone model and its iOS version | decides whether the minimum system stays 26.1 (`05-PLAN/QUESTIONS.md`) |
-| A paid Apple developer account | needed for TestFlight and the App Store |
+| The iPhone model and its iOS version | decides whether the minimum system stays 26.1 (`05-PLAN/QUESTIONS.md`); supplied: iPhone 16e, iOS 27.2.1 (Q-07) |
+| A paid Apple developer account | needed for TestFlight and the App Store; deferred by the owner, so the app is finished and proven unsigned first |
 | The owner's reading of the terms of the image tool that made the art | `assets/art/ART-README.md` §2 |
 | A privacy policy page and a support page, at addresses the owner controls | the store listing and the About page |
 | The owner's eyes on the first screenshots | `05-PLAN/PLAN.md` |

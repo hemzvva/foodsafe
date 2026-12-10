@@ -23,6 +23,7 @@ Status: open | settled | owner-needed
 | Q-04 | T-00 | The release workflow before T-21 and T-22 | open |
 | Q-05 | T-00 | CI skips documents-only pushes | settled |
 | Q-06 | T-00 | Package tests outside the app scheme | open |
+| Q-07 | T-00 | The owner's phone and the minimum system | open |
 
 ### Q-01 T-02, T-16 A backup for a missed system alarm
 Question or challenge: D-X-83 makes the system alarm the only alert of a timer. Developers report late, silent and lost AlarmKit alarms on iOS 26.0 to 27.0 that Apple has not said it fixed (`03-ENGINEERING/COOKING-TIMERS-AND-ALARMS.md` §7.1). A timer that does not ring is the one failure a cooking app cannot blame on the person. The alternative: also schedule a time-sensitive local notification at `endsAt` for each running timer, with the identifier `timer-` and the step position, removed when the timer is removed or when the app is open at zero.
@@ -66,4 +67,12 @@ Question or challenge: BUILD-ENVIRONMENT §3 says the scheme's test action lists
 Chose: the four package test targets run with `swift test --package-path Packages/FoodSafeKit` on the runner (build-test job). The scheme runs `FoodSafeAppTests` and, in the UI job, `FoodSafeUITests`.
 Why: the package tests are plain Swift tests and need no simulator. The scheme alone would silently skip them.
 Would change if: the first CI run shows that `swift test` on the runner cannot run the Core tests (BUILD-ENVIRONMENT §9); then the fallback of ARCHITECTURE §2 applies and the card notes it here.
+Status: open
+
+
+### Q-07 T-00 The owner's phone and the minimum system
+Question or challenge: D-028 makes the minimum system (iOS 26.1) an owner veto item and says the owner's phone model decides it. The owner supplied the phone: iPhone 16e, iOS 27.2.1.
+Chose: the minimum system stays 26.1. The phone satisfies it with room to spare.
+Why: the owner's device is the input D-028 asked for, and nothing in it forces a higher minimum. A higher minimum would only cut off other people's phones sooner.
+Would change if: the owner later names an older phone as the reference device, or a store requirement forces the iOS 27 SDK before submission.
 Status: open
