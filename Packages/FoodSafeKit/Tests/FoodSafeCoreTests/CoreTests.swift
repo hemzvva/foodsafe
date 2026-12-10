@@ -175,21 +175,21 @@ struct ContentTests {
     private var changes: [(String, (inout [String: Any]) -> Void, String)] {
         func catalogChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
             { raw in
-                var items = Self.catalog(raw)
+                var items = Self.catalog(&raw)
                 items[index][key] = value
                 raw["catalog"] = items
             }
         }
         func recipeChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
             { raw in
-                var items = Self.recipe(raw)
+                var items = Self.recipe(&raw)
                 items[index][key] = value
                 raw["recipes"] = items
             }
         }
         func lineChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
             { raw in
-                var recipes = Self.recipe(raw)
+                var recipes = Self.recipe(&raw)
                 var lines = recipes[0]["ingredients"] as? [[String: Any]] ?? []
                 lines[index][key] = value
                 recipes[0]["ingredients"] = lines
@@ -198,7 +198,7 @@ struct ContentTests {
         }
         func stepChange(_ index: Int, _ key: String, _ value: Any) -> (inout [String: Any]) -> Void {
             { raw in
-                var recipes = Self.recipe(raw)
+                var recipes = Self.recipe(&raw)
                 var steps = recipes[0]["steps"] as? [[String: Any]] ?? []
                 steps[index][key] = value
                 recipes[0]["steps"] = steps
@@ -221,12 +221,12 @@ struct ContentTests {
             ("I-05 an empty instruction", stepChange(0, "instruction", " "), "badStep"),
             ("I-05 a timed step of 0 seconds", stepChange(1, "timerSeconds", 0), "badTimer"),
             ("I-06 an art id without a dot", recipeChange(0, "heroArtId", "recipe"), "badArtId"),
-            ("I-07 a cluster of one member", {
+            ("I-07 a cluster of one member", { raw in
                 var clusters = raw["swapClusters"] as? [[String: Any]] ?? []
                 clusters[0]["memberIds"] = ["chicken"]
                 raw["swapClusters"] = clusters
             }, "badCluster"),
-            ("I-09 a factor that joins a member to itself", {
+            ("I-09 a factor that joins a member to itself", { raw in
                 raw["swapFactors"] = [["fromId": "chicken", "fromUnit": "g", "toId": "chicken", "toUnit": "g", "toAmountPerFromUnit": "1"]]
             }, "badFactor"),
         ]
