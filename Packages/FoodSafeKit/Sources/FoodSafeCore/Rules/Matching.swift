@@ -148,7 +148,7 @@ public enum Matching {
                 }
             }
             return "Swap: " + pairs.joined(separator: ", ")
-        case .almostReady, nil:
+        case .almostReady:
             var required = [String]()
             var optional = [String]()
             for (index, status) in statuses.enumerated() {
@@ -158,11 +158,16 @@ public enum Matching {
                 default: break
                 }
             }
-            let names = required + optional
+            return "Missing: " + (required + optional).joined(separator: ", ")
+        case nil:
+            var required = [String]()
+            for (index, status) in statuses.enumerated() where status == .missing {
+                required.append(name(index))
+            }
             if required.count > 3 {
                 return "Missing: " + required.prefix(3).joined(separator: ", ") + " and \(required.count - 3) more"
             }
-            return "Missing: " + names.joined(separator: ", ")
+            return "Missing: " + required.joined(separator: ", ")
         }
     }
 

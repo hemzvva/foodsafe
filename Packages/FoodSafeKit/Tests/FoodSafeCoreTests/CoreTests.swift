@@ -38,8 +38,8 @@ struct CalendarDayTests {
         ]
         for (iso, number) in table {
             let day = try #require(CalendarDay(iso: iso), "\(iso)")
-            #expect(day.dayNumber == number, "\(iso)")
-            #expect(CalendarDay(dayNumber: number).iso == iso, "\(iso) round trip")
+            #expect(day.dayNumber == number, "\(iso): got dayNumber \(day.dayNumber), want \(number)")
+            #expect(CalendarDay(dayNumber: number).iso == iso, "\(iso) round trip: got \(CalendarDay(dayNumber: number).iso)")
         }
     }
 

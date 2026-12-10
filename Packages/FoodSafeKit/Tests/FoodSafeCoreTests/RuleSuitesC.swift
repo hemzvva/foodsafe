@@ -64,7 +64,7 @@ struct SubstitutionSuite: RuleSuite {
     func handles(_ vector: Vector) -> Bool { true }
 
     func check(_ vector: Vector) throws {
-        let content = try vector.content()
+        let content = try vector.parsedContent()
         let line = RecipeLine(
             ingredientId: try vector.input.required("fromIngredientId").string(),
             amount: try decimal(vector.input.required("amount").string()),

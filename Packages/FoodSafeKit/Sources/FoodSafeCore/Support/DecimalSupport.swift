@@ -24,7 +24,7 @@ public enum DecimalSupport {
             }
             return nil
         }
-        guard integerDigits > 0, fractionDigits <= 6 else { return nil }
+        guard integerDigits > 0, fractionDigits <= 6, !sawPoint || fractionDigits >= 1 else { return nil }
         return Decimal(string: text, locale: Locale(identifier: "en_US_POSIX"))
     }
 
