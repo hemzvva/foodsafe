@@ -164,7 +164,7 @@ enum Fixtures {
             zone: zone,
             expiry: expiry,
             addedAt: addedAt,
-            isEstimate: isEstimate ?? false
+            isEstimate: isEstimate
         )
     }
 
@@ -207,7 +207,7 @@ enum Fixtures {
         }
         do {
             return validating ? try ContentBundle.decode(data) : try ContentBundle.parse(data)
-        } catch let error as ContentError {
+        } catch let error {
             throw VectorError.missingKey("content \(error.code) at \(error.place)")
         }
     }
