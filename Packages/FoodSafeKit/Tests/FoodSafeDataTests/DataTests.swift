@@ -73,6 +73,7 @@ enum DataFactory {
         return try ModelContainer(for: schema, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
     }
 
+    @MainActor
     static func openStore(
         recorder: Recorder,
         counter: Counter,
@@ -86,6 +87,7 @@ enum DataFactory {
         return try KitchenStore.open(content: content, sink: recorder.record, makeId: counter.next, makeContainer: { made })
     }
 
+    @MainActor
     static func openMemory(recorder: Recorder, counter: Counter) throws -> KitchenStore {
         try openStore(recorder: recorder, counter: counter, container: try memoryContainer())
     }
