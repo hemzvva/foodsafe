@@ -1,12 +1,13 @@
 import Foundation
 import SwiftData
+import Synchronization
 import Testing
 import FoodSafeCore
 @testable import FoodSafeData
 
 /// A recording sink: every event the store sends, as `code detail` lines.
 final class Recorder: Sendable {
-    private let storage = OSAllocatedUnfairLock<[String]>(initialState: [])
+    private let storage = Mutex<[String]>([])
 
     var lines: [String] {
         storage.withLock { $0 }
@@ -22,7 +23,7 @@ final class Recorder: Sendable {
 
 /// A counting id maker that still produces lower-case UUID shapes (I-11).
 final class Counter: Sendable {
-    private let storage = OSAllocatedUnfairLock<Int>(initialState: 0)
+    private let storage = Mutex<Int>(0)
 
     func next() -> String {
         let n = storage.withLock { state in
@@ -76,13 +77,13 @@ enum DataFactory {
         recorder: Recorder,
         counter: Counter,
         container: @autoclosure () throws -> ModelContainer,
-        commit: (@escaping (ModelContext) throws -> Void)? = nil
+        commit: ((ModelContext) throws -> Void)? = nil
     ) throws -> KitchenStore {
         let made = try container()
         if let commit {
-            return try KitchenStore.open(content: content, sink: recorder.record, makeId: counter.next, commit: commit) { made }
+            return try KitchenStore.open(content: content, sink: recorder.record, makeId: counter.next, commit: commit, makeContainer: { made })
         }
-        return try KitchenStore.open(content: content, sink: recorder.record, makeId: counter.next) { made }
+        return try KitchenStore.open(content: content, sink: recorder.record, makeId: counter.next, makeContainer: { made })
     }
 
     static func openMemory(recorder: Recorder, counter: Counter) throws -> KitchenStore {
