@@ -33,9 +33,11 @@ struct Vector: Sendable {
     }
 
     /// The content of the vector: its own when it has one, else `c1.json`.
+    /// An inline content is parsed without the invariants (`TESTING.md` §3.2):
+    /// two of them break I-10 on purpose, to test a member without a factor.
     func content() throws -> ContentBundle {
         if let inline = input["content"] {
-            return try Fixtures.bundle(from: inline, validating: true)
+            return try Fixtures.bundle(from: inline, validating: false)
         }
         return try Fixtures.c1
     }

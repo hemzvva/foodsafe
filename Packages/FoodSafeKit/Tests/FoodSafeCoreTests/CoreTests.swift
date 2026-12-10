@@ -217,7 +217,8 @@ struct ContentTests {
             ("I-04 a base of 0", recipeChange(0, "baseServings", 0), "badRecipe"),
             ("I-04 no step", recipeChange(0, "steps", [Any]()), "badRecipe"),
             ("I-05 an empty instruction", stepChange(0, "instruction", " "), "badStep"),
-            ("I-05 a timed step of 0 seconds", stepChange(1, "timerSeconds", 0), "badTimer"),
+            ("I-05 a timed step of 0 seconds", stepChange(1, "timerSeconds", 0), "badStep"),
+            ("I-19 a timer of an hour and a second", stepChange(1, "timerSeconds", 3601), "badTimer"),
             ("I-06 an art id without a dot", recipeChange(0, "heroArtId", "recipe"), "badArtId"),
             ("I-07 a cluster of one member", { raw in
                 var clusters = raw["swapClusters"] as? [[String: Any]] ?? []
