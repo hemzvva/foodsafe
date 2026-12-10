@@ -7,6 +7,8 @@ struct VectorTests {
     private static let suites: [RuleSuite] = [
         ExpirySuite(), AmountsSuite(), StockSuite(), AvailabilitySuite(), PickerSuite(),
         ReminderSuite(), OutcomesSuite(), StepperSuite(), StarterSuite(),
+        MatchingSuite(), SubstitutionSuite(), CookingSuite(), HomeSuite(), ShareSuite(),
+        TimerSuite(), FieldSuite(),
     ]
 
     private static let allVectors: [Vector] = Fixtures.vectors.values.flatMap { $0 }

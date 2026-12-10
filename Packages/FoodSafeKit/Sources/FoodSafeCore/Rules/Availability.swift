@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-07: which rows of an ingredient may count, and whether a line is available.
 public enum Availability {
     /// B-07: the rows of the ingredient that expire today or later, in the order they were given.

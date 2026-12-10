@@ -1,3 +1,5 @@
+import Foundation
+
 /// One stock entry as the rules see it (`CORE-API.md` §2.5). The stored record holds more; no rule reads it.
 public struct Row: Sendable, Equatable, Identifiable {
     public let id: String

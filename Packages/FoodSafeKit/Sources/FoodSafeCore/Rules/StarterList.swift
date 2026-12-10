@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-19, B-20: the row of a starter ingredient.
 public enum StarterList {
     /// B-20: one row for an ingredient of the starter list, written as an estimate of the catalog's shelf life.

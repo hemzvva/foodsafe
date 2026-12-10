@@ -107,6 +107,21 @@ enum JSONValue: Decodable, Equatable, Sendable {
         guard let value = self[key] else { throw VectorError.missingKey(key) }
         return value
     }
+
+    /// A number, whether the file writes it as an integer or as a fraction.
+    func number() -> Double? {
+        switch self {
+        case .int(let value): return Double(value)
+        case .double(let value): return value
+        default: return nil
+        }
+    }
+
+    /// A strict integer: a boolean or a fraction is not one.
+    func strictInt() -> Int? {
+        if case .int(let value) = self { return value }
+        return nil
+    }
 }
 
 /// A failure of a vector: reported as a test issue, never as a trap.

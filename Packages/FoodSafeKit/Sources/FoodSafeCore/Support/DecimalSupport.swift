@@ -61,6 +61,12 @@ public enum DecimalSupport {
         return Decimal(numerator) / Decimal(denominator)
     }
 
+    /// A value rounded half up to two decimals, computed with integers so that no binary fraction enters (B-16).
+    static func twoDecimals(_ value: Decimal) -> Decimal {
+        let hundredths = scaledInt(value, scale: 2) ?? 0
+        return Decimal(hundredths) / Decimal(100)
+    }
+
     /// 10^exponent for a small non-negative exponent.
     static func powerOfTen(_ exponent: Int) -> Decimal {
         var result = Decimal(1)

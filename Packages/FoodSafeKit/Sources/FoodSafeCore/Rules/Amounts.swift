@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-04, B-05, B-06: scaling a line, writing an amount, and the units.
 public enum Amounts {
     /// B-04: the amount of a line for `servings` servings of a recipe for `base`. Multiplied first and divided last.

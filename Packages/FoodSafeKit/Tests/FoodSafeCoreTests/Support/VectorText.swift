@@ -33,4 +33,23 @@ enum VectorText {
         object["rescueCount"] = .int(match.rescued.count)
         return .object(object)
     }
+
+    /// The call of an alarm plan as the vectors write it.
+    static func call(_ call: AlarmCall) -> JSONValue {
+        switch call {
+        case .requestAuthorization:
+            return .object(["op": .string("requestAuthorization")])
+        case .cancel(let id):
+            return .object(["op": .string("cancel"), "id": .string(id)])
+        case .forget(let stepPosition):
+            return .object(["op": .string("forget"), "stepPosition": .int(stepPosition)])
+        case .schedule(let stepPosition, let fireDate, let title):
+            return .object([
+                "op": .string("schedule"),
+                "stepPosition": .int(stepPosition),
+                "fireDate": .double(fireDate),
+                "title": .string(title),
+            ])
+        }
+    }
 }

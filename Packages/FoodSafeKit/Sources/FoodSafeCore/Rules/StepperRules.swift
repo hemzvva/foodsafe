@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-24: the plus and minus controls of an amount.
 public enum StepperRules {
     /// B-24: one step up.
