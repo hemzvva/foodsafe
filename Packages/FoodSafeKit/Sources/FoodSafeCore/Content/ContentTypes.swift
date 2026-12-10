@@ -1,3 +1,5 @@
+import Foundation
+
 /// One ingredient of the catalog (`CORE-API.md` §3).
 public struct Ingredient: Sendable, Equatable, Identifiable {
     public let id: String

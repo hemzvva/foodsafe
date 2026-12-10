@@ -1,3 +1,5 @@
+import Foundation
+
 /// B-11, B-12: the stock state of a row, the inventory order and the inventory search.
 public enum StockRules {
     /// B-11: `Almost Empty` at a fifth or less of the starting quantity, `Low Stock` at a half or less.

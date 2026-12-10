@@ -30,6 +30,9 @@ public enum Substitution {
         guard let factor = content.factor(from: line.ingredientId, unit: line.unit, to: substituteId) else {
             return nil
         }
-        return Quantity(amount: scaledAmount * factor.amountPerFromUnit / Decimal(max(base, 1)), unit: factor.toUnit)
+        return Quantity(
+            amount: scaledAmount * factor.amountPerFromUnit / Decimal(max(base, 1)),
+            unit: factor.toUnit
+        )
     }
 }
