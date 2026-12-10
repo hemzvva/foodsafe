@@ -121,8 +121,9 @@ struct StepperSuite: RuleSuite {
         let expected = try vector.expected.object()
         let up = try decimal(try expected["up"]?.string() ?? "")
         #expect(StepperRules.up(value, unit: measure) == up, "\(vector.label) up")
-        let downValue = try expected["down"]
-        let down: Decimal? = downValue == nil || downValue?.isNull == true ? nil : (try downValue.map { try decimal(try $0.string()) })
+        let downValue = expected["down"]
+        var down: Decimal?
+        if let downValue, !downValue.isNull { down = try decimal(try downValue.string()) }
         #expect(StepperRules.down(value, unit: measure) == down, "\(vector.label) down")
     }
 }

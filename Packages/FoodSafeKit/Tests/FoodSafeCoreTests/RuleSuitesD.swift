@@ -50,7 +50,7 @@ struct TimerSuite: RuleSuite {
         case "alarmPlan":
             var timers = [PlannedTimer]()
             for entry in try vector.input.required("timers").array() {
-                let alarmValue = try entry["alarmId"]
+                let alarmValue = entry["alarmId"]
                 let alarmId: String? = alarmValue == nil || alarmValue?.isNull == true ? nil : (try alarmValue?.string())
                 timers.append(
                     PlannedTimer(
@@ -63,7 +63,7 @@ struct TimerSuite: RuleSuite {
             }
             var alarms = [SystemAlarm]()
             for entry in try vector.input.required("system").array() {
-                let fireValue = try entry["fireDate"]
+                let fireValue = entry["fireDate"]
                 let fire: Double? = fireValue == nil || fireValue?.isNull == true ? nil : (try fireValue?.double())
                 alarms.append(SystemAlarm(id: try entry.required("id").string(), fireDate: fire))
             }

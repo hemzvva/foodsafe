@@ -48,7 +48,9 @@ struct MatchingSuite: RuleSuite {
         let expected = try vector.expected.object()
         let lines = try expected["lines"]?.stringList() ?? []
         #expect(match.statuses.map(VectorText.status) == lines, "\(vector.label) lines")
-        #expect(match.tier?.rawValue == (try expected["tier"].flatMap { $0.isNull ? nil : $0.string() }), "\(vector.label) tier")
+        var tierText: String?
+        if let tierValue = expected["tier"], !tierValue.isNull { tierText = try tierValue.string() }
+        #expect(match.tier?.rawValue == tierText, "\(vector.label) tier")
         #expect(match.rescued.count == (try expected["rescueCount"]?.int()), "\(vector.label) rescued")
         #expect(Matching.statusLine(match, content: content) == (try expected["statusLine"]?.string()), "\(vector.label) status line")
     }
@@ -116,7 +118,7 @@ struct CookingSuite: RuleSuite {
                 "youHave": .string(Cooking.stockLine(for: proposal, rows: rows, today: today)),
             ])
         }
-        #expect(.array(proposed) == (try expected["proposals"]), "\(vector.label) proposals")
+        #expect(.array(proposed) == expected["proposals"], "\(vector.label) proposals")
 
         var presenceOn = Set<String>()
         if let list = vector.input["presenceOn"] {
@@ -135,7 +137,7 @@ struct CookingSuite: RuleSuite {
             .sorted { left, right in
                 (left["id"]?.debugText ?? "") < (right["id"]?.debugText ?? "")
             }
-        #expect(.array(after) == (try expected["after"]), "\(vector.label) after")
+        #expect(.array(after) == expected["after"], "\(vector.label) after")
         let events = result.events.map { event in
             JSONValue.object([
                 "outcome": .string(event.outcome.rawValue),
@@ -146,7 +148,7 @@ struct CookingSuite: RuleSuite {
                 "daysLeftAtEvent": .int(event.daysLeftAtEvent),
             ])
         }
-        #expect(.array(events) == (try expected["events"]), "\(vector.label) events")
+        #expect(.array(events) == expected["events"], "\(vector.label) events")
     }
 
     /// The recipe of a vector: its lines and base, with the title and one step that B-16 never reads.

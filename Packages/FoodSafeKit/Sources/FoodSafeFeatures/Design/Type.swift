@@ -142,11 +142,11 @@ public struct FSText: View {
 
     /// `TYPOGRAPHY.md` §6: Bold Text maps Kalam Light to Kalam Regular and Kalam Regular to Kalam Bold.
     private var faceName: Face {
-        guard legibilityWeight == .bold else { return role.face }
+        if legibilityWeight != .bold { return role.face }
         switch role.face {
-        case .kalamLight: .kalamRegular
-        case .kalamRegular: .kalamBold
-        default: role.face
+        case Face.kalamLight: return Face.kalamRegular
+        case Face.kalamRegular: return Face.kalamBold
+        default: return role.face
         }
     }
 

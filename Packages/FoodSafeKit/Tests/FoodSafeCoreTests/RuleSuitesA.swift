@@ -23,7 +23,7 @@ struct ExpirySuite: RuleSuite {
             let expected = try vector.expected.object()
             #expect(Expiry.isInAlert(daysLeft: daysLeft) == (try expected["alert"]?.bool()), "\(vector.label)")
             #expect(Expiry.isInExpiringCard(daysLeft: daysLeft) == (try expected["expiringSoonCard"]?.bool()), "\(vector.label)")
-            let badgeValue = try expected["badge"]
+            let badgeValue = expected["badge"]
             let badge: String? = badgeValue == nil || badgeValue?.isNull == true ? nil : (try badgeValue?.string())
             #expect(Expiry.badge(daysLeft: daysLeft)?.rawValue == badge, "\(vector.label)")
             return
