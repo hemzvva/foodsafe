@@ -56,18 +56,12 @@ public struct CalendarDay: Sendable, Hashable, Comparable {
 
     /// The day as `YYYY-MM-DD`, zero padded.
     public var iso: String {
-        var text = ""
-        for (value, width) in [(year, 4), (month, 2), (day, 2)] {
+        func pad(_ value: Int, _ width: Int) -> String {
             let digits = String(value)
-            if digits.count < width {
-                text += String(repeating: "0", count: width - digits.count)
-            }
-            if !text.isEmpty && width == 2 {
-                text += "-"
-            }
-            text += digits
+            guard digits.count < width else { return digits }
+            return String(repeating: "0", count: width - digits.count) + digits
         }
-        return text
+        return "\(pad(year, 4))-\(pad(month, 2))-\(pad(day, 2))"
     }
 
     /// `days` clamped to ±4 000 000, then read as a day number.
