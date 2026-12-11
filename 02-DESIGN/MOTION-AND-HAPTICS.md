@@ -45,6 +45,18 @@ The values are defaults. They live in one file of `Design/`, and a surface uses 
 | M-14 | S-13 Settings | The reminder time row expands with `Motion.standard` when the switch turns on, and collapses when it turns off. | The row appears where it is needed. | `Motion.fade`. |
 | M-15 | S-18 Data problem | The picture is still. The `still` line appears with `Motion.fade` after a failed retry. | A problem screen stays calm. | The same. |
 | M-16 | The Undo bar and the toast (R-00-5, R-00-6) | They rise from the bottom edge (`Motion.standard`) and leave downward. | They are temporary and belong to the edge. | `Motion.fade`. |
+| M-17 | Every card, row and chip that is a button | Pressed: scale to 0.97 while the finger is down (`Motion.quick`), back to 1.0 on release. | The press answers the finger before the action runs. | No scale; the selected state still shows. |
+| M-18 | Scrolling lists (S-02, S-04, S-05, S-15) | A row or card fades and rises 8 pt as it enters the visible area (`scrollTransition`, `Motion.standard`). The screen title of S-02 and S-04 moves 4 pt against the scroll. | The page has depth as the person moves through it, like paper sliding under a finger. | No transition; the title stays still. |
+| M-19 | S-06 and S-07 empty art, and the cooking timer ring while it is idle | A slow breath: the art scales between 1.0 and 1.02 over 4 seconds and the ring's pale track moves a few degrees. It runs only while the screen is on and visible, and stops when the app leaves the foreground. | The page is alive when nothing is pressed, and the drift is slow enough to read past. | Stopped at rest. |
+| M-20 | S-02 cards and the wordmark (tilt) | The paper cards and the wordmark shift up to 3 pt with the phone's tilt, following the device's motion sensors. The shift is smoothed and clamped. The sensors run only while S-02 is on screen. | The paper feels like it sits on a real table that the phone is tilted over. | Off; the cards stay still. |
+| M-21 | S-13 Settings, a page of its own: Level | A bubble level for a shelf. The bubble moves to the device's tilt, and a steady, centred bubble gives one light haptic (H-08). The reading in degrees is text for VoiceOver. | A shelf can be checked for a fridge or a pantry without a second app. | The bubble jumps to its position; no haptic loop. |
+| M-22 | S-14 Starter and S-15 Picker: a ticked row | A pencil stroke draws through the name of an ingredient that is ticked off (`Motion.quick`). | The tick reads as a note taken on paper. | The strike appears at once. |
+| M-23 | S-07 Cooking: the timer finishes | The sound `timer-done` plays once when a timer reaches zero while the app is open and the switch of Settings is on. The sound follows the silent switch. | A cook at the stove hears a timer that is out of sight. | Sound only, no change to motion. |
+| M-24 | Sounds of actions: an item saved (S-03), an item removed (S-04), a cook finished (S-16) | The sounds `tick`, `chime` and `page` play once with the result, when the sound switch is on. They follow the silent switch. | Each sound confirms one result, never a tap. | Same sounds; they are not motion. |
+
+## 3a. Sound
+
+Sound is a decision that overturns D-X-83 for the four UI sounds of M-23 and M-24 only, and is off by default. The owner's choice of 2026-12 is recorded in `05-PLAN/QUESTIONS.md`. Sounds are short bundled files (`.caf`), played through `AVAudioSession` with the `ambient` category, so the silent switch mutes them and they never interrupt music. The alarm of a timer stays the system's alarm (COOKING-TIMERS-AND-ALARMS). The switch is one small file, `sound-preference.json`, in `Application Support/FoodSafe/` (ARCHITECTURE §8), not in the store, so the data model does not change (`DATA-MODEL.md` §1 still holds). `UserDefaults` is not used (X-08).
 
 ## 4. Haptics
 
@@ -57,6 +69,10 @@ Haptics are given with the system's sensory feedback of SwiftUI and are never re
 | H-03 | `success` | an item saved, a cook finished (with M-12), an Undo done |
 | H-04 | `warning` | an item thrown away; a save that failed (E-06) |
 | H-05 | `impact` (medium) | a timer reaches zero while the app is open (`Time's up`) |
+| H-06 | `impact` (light) | a button press lands (M-17) |
+| H-07 | `selection` | a row is ticked with the pencil stroke (M-22) |
+| H-08 | `impact` (soft) | the level bubble settles centred (M-21) |
+| H-09 | `selection` | a shelf-tilt edge is reached in the level (M-21) |
 
 No haptic accompanies scrolling, typing text, or any movement that needs no decision from the person.
 
